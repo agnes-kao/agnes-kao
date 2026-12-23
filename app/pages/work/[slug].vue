@@ -116,12 +116,13 @@ const contentSections = computed<MinimarkSection[]>(() => {
 
     for (const node of rawNodes) {
       const isHeading = Array.isArray(node) && node[0] === 'h2'
+      const isDivider = Array.isArray(node) && node[0] === 'hr'
 
       if (isHeading) {
         pushCurrentSection()
         currentTitle = extractNodeText(node)
         currentNodes = []
-      } else {
+      } else if (!isDivider) {
         currentNodes.push(node)
       }
     }
@@ -143,10 +144,32 @@ function buildSectionDoc(nodes: unknown[]) {
   }
 }
 
-function isLastOddSection(index: number): boolean {
-  const total = contentSections.value.length
-  const shouldSpanFull = total % 2 === 1 && index === total - 1
-  return shouldSpanFull
+// 第二個區塊固定為架構／核心貢獻，內容最長，桌面版獨佔右側寬欄
+const MAIN_SECTION_INDEX = 1
+
+// 第四個區塊起屬於補充資訊，橫跨整列放在最下方，避免左欄疊得比右欄長太多
+const FULL_SECTION_START_INDEX = 3
+
+const hasMainSection = computed(() => contentSections.value.length > MAIN_SECTION_INDEX)
+
+// 最後一列用 1fr 吸收右欄多出的高度，避免左欄短卡之間被撐開
+const sectionGridRows = computed(() => {
+  const splitCount = Math.min(contentSections.value.length, FULL_SECTION_START_INDEX)
+  const sideCount = Math.max(splitCount - 1, 1)
+  const rows = [...Array<string>(sideCount - 1).fill('auto'), '1fr'].join(' ')
+  return rows
+})
+
+function getSectionLayoutClass(index: number): string {
+  let layoutClass = 'section-side'
+
+  if (index === MAIN_SECTION_INDEX) {
+    layoutClass = 'section-main'
+  } else if (index >= FULL_SECTION_START_INDEX) {
+    layoutClass = 'section-full'
+  }
+
+  return layoutClass
 }
 
 const titleRef = ref<HTMLElement | null>(null)
@@ -324,16 +347,18 @@ useSeoMeta({
       </div>
     </div>
 
-    <!-- Modular Case Study Section Cards (matching work_detail.jpeg 2-column rhythm) -->
+    <!-- Modular Case Study Section Cards (desktop: narrow side stack + wide main column) -->
     <section
       v-if="contentSections.length > 0"
-      class="mt-8 grid gap-6 md:grid-cols-2"
+      class="section-grid mt-8 grid items-start gap-6"
+      :class="{ 'has-main': hasMainSection }"
+      :style="{ '--section-rows': sectionGridRows }"
     >
       <div
         v-for="(section, index) in contentSections"
         :key="`${section.title}-${index}`"
-        class="flex flex-col rounded-2xl border border-line bg-white p-6 md:p-7"
-        :class="isLastOddSection(index) ? 'md:col-span-2' : ''"
+        class="flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6"
+        :class="getSectionLayoutClass(index)"
       >
         <div
           v-if="section.title"
@@ -341,7 +366,7 @@ useSeoMeta({
           :class="section.accentClass"
         >
           <div class="flex items-center gap-2.5">
-            <span class="h-4 w-1 shrink-0 rounded-full" :class="section.barClass" aria-hidden="true" />
+            <span class="w-1 shrink-0 self-stretch rounded-full" :class="section.barClass" aria-hidden="true" />
             <h2 class="text-sm font-bold leading-snug text-navy md:text-base">
               {{ section.title }}
             </h2>
@@ -413,7 +438,7 @@ useSeoMeta({
         </div>
 
         <div
-          v-if="index === 1 && project.tags.length > 0"
+          v-if="index === MAIN_SECTION_INDEX && project.tags.length > 0"
           class="mt-5 flex flex-wrap gap-2 border-t border-line/70 pt-4"
         >
           <span
@@ -460,6 +485,26 @@ useSeoMeta({
 </template>
 
 <style scoped>
+@media (min-width: 1024px) {
+  .section-grid.has-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: var(--section-rows);
+  }
+
+  .has-main .section-side {
+    grid-column: 1;
+  }
+
+  .has-main .section-main {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+
+  .has-main .section-full {
+    grid-column: 1 / -1;
+  }
+}
+
 .section-prose {
   font-size: 0.9375rem;
   line-height: 1.75;
@@ -504,12 +549,20 @@ useSeoMeta({
   margin-bottom: 0.4rem;
 }
 
+/* 只歸零卡片結尾的清單（含最後一項的巢狀清單），保留中間項目的間距 */
+.section-prose :deep(li:last-child),
+.section-prose > :deep(div > :is(ul, ol):last-child),
+.section-prose > :deep(div > :is(ul, ol):last-child > li:last-child > :is(ul, ol):last-child) {
+  margin-bottom: 0;
+}
+
 .section-prose :deep(code) {
   padding: 0.1rem 0.35rem;
   border-radius: 0.3rem;
   background-color: #f3f1ea;
   font-size: 0.85em;
   color: var(--color-navy);
+  white-space: nowrap;
 }
 
 .section-prose :deep(hr) {
