@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 180" fill="none">
+  <!-- Left subtle blue dot -->
+  <circle cx="12" cy="58" r="3.5" fill="#9bc0e6" opacity="0.85" />
+
+  <!-- Faint architectural hairline grid (#) -->
+  <g stroke="#192b45" stroke-opacity="0.09" stroke-width="1">
+    <path d="M510 18 V114" />
+    <path d="M538 18 V114" />
+    <path d="M566 18 V114" />
+    <path d="M482 42 H594" />
+    <path d="M482 68 H594" />
+    <path d="M482 94 H594" />
+  </g>
+
+  <!-- Soft yellow 4-point sparkle above grid -->
+  <path
+    d="M448 22 C448 27 450 29 455 29 C450 29 448 31 448 36 C448 31 446 29 441 29 C446 29 448 27 448 22 Z"
+    fill="#f5d588"
+    opacity="0.8"
+  />
+
+  <!-- Soft green dot -->
+  <circle cx="604" cy="118" r="4" fill="#9cc6b2" opacity="0.85" />
+
+  <!-- Blue & yellow double right-triangle motif -->
+  <g transform="translate(502 124)">
+    <path d="M0 32 L30 2 V32 H0 Z" fill="#c7dcf4" opacity="0.9" />
+    <path d="M8 28 L26 10 V28 H8 Z" fill="#fbedca" opacity="0.95" />
+    <circle cx="34" cy="4" r="2.5" fill="#e6c4b6" opacity="0.7" />
+  </g>
+
+  <!-- Far right subtle floating geometry -->
+  <g opacity="0.7">
+    <rect x="976" y="34" width="52" height="52" rx="12" stroke="#dde0e3" stroke-width="1.2" fill="#ffffff" fill-opacity="0.45" />
+    <circle cx="1044" cy="84" r="14" fill="#eee5f7" opacity="0.75" />
+    <rect x="952" y="72" width="12" height="12" rx="3" fill="#e4f0e8" />
+    <circle cx="1086" cy="46" r="3" fill="#f5d588" />
+  </g>
+</svg>

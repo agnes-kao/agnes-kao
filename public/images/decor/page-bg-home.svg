@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1600" fill="none" preserveAspectRatio="xMidYMin slice">
+  <!-- Upper-right warm glow -->
+  <circle cx="1180" cy="210" r="320" fill="#fbedca" opacity="0.32" />
+  <!-- Upper-left faint blush wash -->
+  <circle cx="160" cy="420" r="240" fill="#f4e2da" opacity="0.24" />
+  <!-- Mid-right explorer blue gentle wave -->
+  <path
+    d="M980 760 C1120 680 1290 700 1440 780 L1440 1080 C1280 1020 1110 960 980 880 Z"
+    fill="#dce8f8"
+    opacity="0.36"
+  />
+  <!-- Lower-left soft green wash -->
+  <circle cx="180" cy="1180" r="280" fill="#e4f0e8" opacity="0.38" />
+  <!-- Lower-right faint purple wash -->
+  <circle cx="1320" cy="1420" r="260" fill="#eee5f7" opacity="0.36" />
+</svg>

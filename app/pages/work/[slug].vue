@@ -200,15 +200,14 @@ useSeoMeta({
         <span>返回作品列表 Work</span>
       </NuxtLink>
 
-      <!-- Header with subtle geometric accents matching work_detail.jpeg -->
-      <header class="relative mt-6">
-        <div class="pointer-events-none absolute -top-4 right-0 hidden h-28 w-44 md:block" aria-hidden="true">
-          <span class="absolute right-8 top-0 h-14 w-14 rounded-lg border border-line/70" />
-          <span class="absolute right-12 top-4 h-px w-20 bg-line/80" />
-          <span class="absolute bottom-6 left-6 h-2.5 w-2.5 rounded-full bg-[#a8cdb7]" />
-          <span class="absolute right-24 top-2 h-2 w-2 rounded-full bg-soft-yellow" />
-          <span class="absolute bottom-2 right-16 h-6 w-6 rotate-12 rounded-md bg-explorer-blue/80" />
-        </div>
+      <!-- Header with exported SVG background matching work_detail.jpeg -->
+      <header class="relative isolate mt-6">
+        <img
+          src="/images/decor/header-bg-work-detail.svg"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-8 left-0 -z-10 h-52 w-full select-none object-cover object-left"
+        >
 
         <div class="flex flex-wrap items-center gap-2.5">
           <span

@@ -25,12 +25,26 @@ const recentPosts = computed(() => latestWriting.value ?? [])
 </script>
 
 <template>
-  <div>
+  <div class="relative isolate overflow-x-clip">
+    <!-- Subtle organic pastel background matching home.jpeg -->
+    <img
+      src="/images/decor/page-bg-home.svg"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-top"
+    >
+
     <!-- Hero -->
     <section class="mx-auto max-w-6xl px-6 pb-16 pt-16 md:px-10 md:pb-24 md:pt-24">
-      <div class="grid items-center gap-12 md:grid-cols-12">
-        <div class="md:col-span-7">
-          <h1 class="text-5xl font-bold tracking-tight text-navy md:text-6xl">
+      <div class="grid items-center gap-10 md:grid-cols-12">
+        <div class="md:col-span-6">
+          <h1 class="relative inline-block text-5xl font-bold tracking-tight text-navy md:text-6xl">
+            <img
+              src="/images/decor/hero-ticks.svg"
+              alt=""
+              aria-hidden="true"
+              class="pointer-events-none absolute -left-8 -top-6 h-10 w-10 select-none"
+            >
             Agnes Kao.
           </h1>
           <p class="mt-5 max-w-lg text-base leading-relaxed text-navy-muted md:text-lg">
@@ -54,16 +68,13 @@ const recentPosts = computed(() => latestWriting.value ?? [])
           </div>
         </div>
 
-        <!-- Geometric abstract visual (no character/cat illustrations) -->
-        <div class="hidden md:col-span-5 md:flex md:justify-end" aria-hidden="true">
-          <div class="relative h-64 w-80">
-            <div class="absolute bottom-6 left-4 h-36 w-36 rounded-full bg-explorer-blue" />
-            <div class="absolute bottom-6 left-24 h-28 w-44 rounded-t-full bg-navy" />
-            <div class="absolute right-6 top-6 h-16 w-16 rotate-12 rounded-2xl bg-soft-yellow" />
-            <div class="absolute bottom-4 right-4 h-20 w-20 rounded-full bg-soft-green" />
-            <div class="absolute left-12 top-10 h-10 w-10 rounded-full bg-coral" />
-            <div class="absolute right-24 top-16 h-6 w-6 rounded-sm bg-soft-purple" />
-          </div>
+        <!-- Hero geometric abstract visual matching home.jpeg -->
+        <div class="hidden md:col-span-6 md:flex md:justify-end" aria-hidden="true">
+          <img
+            src="/images/decor/hero-visual.svg"
+            alt=""
+            class="h-auto w-full max-w-[460px] select-none"
+          >
         </div>
       </div>
     </section>

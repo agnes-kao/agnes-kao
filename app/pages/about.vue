@@ -24,16 +24,22 @@ const experienceItems = [
 
 <template>
   <div class="mx-auto max-w-6xl px-6 pb-20 pt-14 md:px-10 md:pt-20">
-    <!-- AK. Geometric Badge + Intro -->
-    <section class="flex flex-col gap-8 sm:flex-row sm:items-center">
+    <!-- AK. Geometric Badge + Intro with exported SVG background matching about.jpeg -->
+    <section class="relative flex flex-col gap-8 sm:flex-row sm:items-center">
+      <img
+        src="/images/decor/header-bg-about.svg"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-8 left-0 h-48 w-full max-w-6xl select-none object-cover object-left"
+      >
       <div
-        class="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-line bg-white shadow-sm"
+        class="relative z-10 flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-line bg-white shadow-sm"
         aria-hidden="true"
       >
         <span class="text-2xl font-bold tracking-tight text-navy">AK.</span>
       </div>
 
-      <div>
+      <div class="relative z-10">
         <h1 class="text-4xl font-bold tracking-tight text-navy md:text-5xl">
           About
         </h1>

@@ -84,15 +84,19 @@ function getCategoryLabel(category: string): string {
 <template>
   <div class="mx-auto max-w-6xl px-6 pb-20 pt-14 md:px-10 md:pt-20">
     <header class="relative pb-10">
-      <h1 class="text-4xl font-bold tracking-tight text-navy md:text-5xl">
-        Writing
-      </h1>
-      <p class="mt-3 text-base text-navy-muted">
-        技術筆記、AI 協作工作流與日常工具探索的思考紀錄。
-      </p>
-      <div class="pointer-events-none absolute right-2 top-0 hidden h-16 w-16 md:block" aria-hidden="true">
-        <span class="absolute right-0 top-0 h-10 w-10 rounded-xl border border-line bg-white/60" />
-        <span class="absolute bottom-0 left-0 h-5 w-5 rounded-full bg-soft-purple/80" />
+      <img
+        src="/images/decor/header-bg-writing.svg"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-8 left-0 h-44 w-full max-w-6xl select-none object-cover object-left"
+      >
+      <div class="relative z-10">
+        <h1 class="text-4xl font-bold tracking-tight text-navy md:text-5xl">
+          Writing
+        </h1>
+        <p class="mt-3 text-base text-navy-muted">
+          技術筆記、AI 協作工作流與日常工具探索的思考紀錄。
+        </p>
       </div>
     </header>
 

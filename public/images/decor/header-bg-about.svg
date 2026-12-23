@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 190" fill="none">
+  <!-- Left subtle blue dot & sparkle -->
+  <circle cx="14" cy="62" r="3.5" fill="#9bc0e6" opacity="0.85" />
+  <path
+    d="M36 142 C36 147 38 149 43 149 C38 149 36 151 36 156 C36 151 34 149 29 149 C34 149 36 147 36 142 Z"
+    fill="#f5d588"
+    opacity="0.8"
+  />
+  <circle cx="10" cy="170" r="3" fill="#e8c3b4" opacity="0.8" />
+
+  <!-- Faint architectural hairline grid (#) -->
+  <g stroke="#192b45" stroke-opacity="0.09" stroke-width="1">
+    <path d="M518 16 V112" />
+    <path d="M546 16 V112" />
+    <path d="M574 16 V112" />
+    <path d="M490 40 H602" />
+    <path d="M490 66 H602" />
+    <path d="M490 92 H602" />
+  </g>
+
+  <!-- Soft green dot -->
+  <circle cx="622" cy="110" r="3.5" fill="#9cc6b2" opacity="0.85" />
+
+  <!-- Right subtle floating geometry -->
+  <g opacity="0.7">
+    <rect x="978" y="34" width="48" height="48" rx="12" stroke="#dde0e3" stroke-width="1.2" fill="#ffffff" fill-opacity="0.45" />
+    <circle cx="1044" cy="84" r="13" fill="#e4f0e8" opacity="0.8" />
+    <circle cx="958" cy="76" r="4" fill="#c7dcf4" />
+  </g>
+</svg>

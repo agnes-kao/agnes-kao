@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
+  <defs>
+    <clipPath id="hero-ground-clip">
+      <rect x="0" y="0" width="560" height="278" />
+    </clipPath>
+    <linearGradient id="halo-yellow" x1="360" y1="0" x2="540" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbedca" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#f4e2da" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="blue-wave-back" x1="40" y1="120" x2="260" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d5e5f7" />
+      <stop offset="100%" stop-color="#e4eef9" />
+    </linearGradient>
+    <linearGradient id="blue-wave-front" x1="90" y1="100" x2="290" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7eb2e4" />
+      <stop offset="100%" stop-color="#699fd6" />
+    </linearGradient>
+    <linearGradient id="green-wave" x1="280" y1="160" x2="520" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8ec7b0" />
+      <stop offset="100%" stop-color="#a8d5c2" />
+    </linearGradient>
+    <linearGradient id="navy-mound" x1="180" y1="90" x2="360" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#213859" />
+      <stop offset="100%" stop-color="#192b45" />
+    </linearGradient>
+  </defs>
+
+  <!-- Soft background halo behind right half -->
+  <circle cx="442" cy="128" r="126" fill="url(#halo-yellow)" />
+
+  <!-- Subtle 5x4 coral dot matrix on far right -->
+  <g fill="#e8c8ba" opacity="0.75">
+    <circle cx="448" cy="112" r="3" />
+    <circle cx="468" cy="112" r="3" />
+    <circle cx="488" cy="112" r="3" />
+    <circle cx="508" cy="112" r="3" />
+    <circle cx="528" cy="112" r="3" />
+    <circle cx="448" cy="130" r="3" />
+    <circle cx="468" cy="130" r="3" />
+    <circle cx="488" cy="130" r="3" />
+    <circle cx="508" cy="130" r="3" />
+    <circle cx="528" cy="130" r="3" />
+    <circle cx="448" cy="148" r="3" />
+    <circle cx="468" cy="148" r="3" />
+    <circle cx="488" cy="148" r="3" />
+    <circle cx="508" cy="148" r="3" />
+    <circle cx="528" cy="148" r="3" />
+    <circle cx="448" cy="166" r="3" />
+    <circle cx="468" cy="166" r="3" />
+    <circle cx="488" cy="166" r="3" />
+    <circle cx="508" cy="166" r="3" />
+    <circle cx="528" cy="166" r="3" />
+  </g>
+
+  <!-- Floating geometric accents -->
+  <g transform="translate(362 66) rotate(14)">
+    <rect x="-22" y="-22" width="44" height="44" rx="8" fill="#f5c962" />
+  </g>
+  <path
+    d="M448 22 C448 34 452 38 464 38 C452 38 448 42 448 54 C448 42 444 38 432 38 C444 38 448 34 448 22 Z"
+    fill="#8eb8e5"
+  />
+  <circle cx="316" cy="40" r="5" fill="#9ccab5" />
+  <circle cx="212" cy="82" r="4.5" fill="#f0d5c8" />
+  <circle cx="102" cy="134" r="3.5" fill="#9dc0e8" />
+  <circle cx="412" cy="112" r="3.5" fill="#c9bce8" opacity="0.9" />
+
+  <!-- Ground shadow line -->
+  <ellipse cx="284" cy="282" rx="242" ry="11" fill="#e5e1d5" opacity="0.65" />
+
+  <!-- Layered geometric hills clipped cleanly to baseline -->
+  <g clip-path="url(#hero-ground-clip)">
+    <!-- Back soft blue sweeping wave -->
+    <path
+      d="M16 278 C46 210 108 116 196 116 C258 116 296 168 332 278 Z"
+      fill="url(#blue-wave-back)"
+    />
+
+    <!-- Soft lavender wave peeking behind navy hill on right -->
+    <path
+      d="M276 278 C312 184 366 138 428 148 C466 154 494 208 512 278 Z"
+      fill="#d3c7ed"
+      opacity="0.9"
+    />
+
+    <!-- Main deep navy rounded mound -->
+    <path
+      d="M144 278 C154 156 212 96 294 96 C376 96 428 164 440 278 Z"
+      fill="url(#navy-mound)"
+    />
+
+    <!-- Front sky-blue sweeping arc overlapping left side of navy mound -->
+    <path
+      d="M52 278 C78 194 128 148 188 158 C236 166 266 214 294 278 Z"
+      fill="url(#blue-wave-front)"
+    />
+
+    <!-- Front pale sky-blue smaller curve at far left base -->
+    <path
+      d="M26 278 C46 236 86 214 126 226 C152 234 170 256 184 278 Z"
+      fill="#dce8f8"
+    />
+
+    <!-- Soft yellow accent wedge curving on bottom-left edge -->
+    <path
+      d="M12 278 C24 252 50 244 76 258 C88 264 96 272 102 278 Z"
+      fill="#f6da92"
+    />
+
+    <!-- Sage-green rolling wave on right -->
+    <path
+      d="M262 278 C306 206 376 176 448 194 C488 204 516 238 538 278 Z"
+      fill="url(#green-wave)"
+    />
+
+    <!-- Deeper mint rounded foreground mound -->
+    <path
+      d="M328 278 C354 228 398 208 446 224 C472 232 490 254 504 278 Z"
+      fill="#6fb39c"
+    />
+
+    <!-- Subtle cream curve slicing right tip -->
+    <path
+      d="M424 278 C448 242 486 230 526 244 C538 248 548 262 554 278 Z"
+      fill="#fbedca"
+      opacity="0.85"
+    />
+  </g>
+</svg>
