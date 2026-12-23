@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f7f5ef;
+  --color-navy: #192b45;
+  --color-navy-muted: #4b5c74;
+  --color-surface: #ffffff;
+  --color-line: #dde0e3;
+  --color-explorer-blue: #dce8f8;
+  --color-soft-green: #e4f0e8;
+  --color-soft-yellow: #fbedca;
+  --color-soft-purple: #eee5f7;
+  --color-coral: #f4e2da;
+
+  --font-sans: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  background-color: var(--color-ivory);
+  color: var(--color-navy);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-ivory);
+  color: var(--color-navy);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-ivory);
+  color: var(--color-navy);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial prose styling for Work Case Study & Writing detail */
+.editorial-prose {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--color-navy);
+}
+
+.editorial-prose h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  scroll-margin-top: 5.5rem;
+}
+
+.editorial-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  scroll-margin-top: 5.5rem;
+}
+
+.editorial-prose p {
+  margin-bottom: 1.15rem;
+  color: #2c3e58;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.4rem;
+  color: #2c3e58;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.editorial-prose a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #93a8c4;
+}
+
+.editorial-prose hr {
+  margin: 2rem 0;
+  border-color: var(--color-line);
+}
+
+.editorial-prose code:not(pre code) {
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  background-color: #eceae3;
+  font-size: 0.9em;
+  color: var(--color-navy);
+}
+
+.editorial-prose pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.editorial-prose blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid #b5c6dc;
+  color: var(--color-navy-muted);
+}

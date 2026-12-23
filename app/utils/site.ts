@@ -1,0 +1,86 @@
+export type WorkCategory = 'all' | 'web-design' | 'frontend' | 'personal-projects'
+
+export interface WorkCategoryOption {
+  value: WorkCategory
+  label: string
+  shortLabel: string
+  badgeClass: string
+}
+
+export const SITE_CONTACT_EMAIL = 'contact@agnes-kao.cc'
+export const SITE_GITHUB_URL = 'https://github.com/agnes-kao'
+export const SITE_TITLE = 'Agnes Kao.'
+
+export const WORK_CATEGORIES: WorkCategoryOption[] = [
+  {
+    value: 'all',
+    label: 'All Projects',
+    shortLabel: 'All Projects',
+    badgeClass: 'bg-navy text-white border-navy'
+  },
+  {
+    value: 'web-design',
+    label: '01｜Web Design',
+    shortLabel: 'Web Design',
+    badgeClass: 'bg-explorer-blue text-navy border-explorer-blue'
+  },
+  {
+    value: 'frontend',
+    label: '02｜Frontend',
+    shortLabel: 'Frontend',
+    badgeClass: 'bg-soft-green text-navy border-soft-green'
+  },
+  {
+    value: 'personal-projects',
+    label: '03｜Personal Projects',
+    shortLabel: 'Personal Projects',
+    badgeClass: 'bg-soft-yellow text-navy border-soft-yellow'
+  }
+]
+
+export const WRITING_CATEGORIES = [
+  'All',
+  'AI 協作',
+  '技術筆記',
+  '工具探索',
+  '個人隨筆'
+] as const
+
+export function getWorkCategoryMeta(category: string): WorkCategoryOption {
+  let matched = WORK_CATEGORIES[0] as WorkCategoryOption
+
+  for (const option of WORK_CATEGORIES) {
+    if (option.value === category) {
+      matched = option
+    }
+  }
+
+  return matched
+}
+
+export function getWritingCategoryClass(category: string): string {
+  let className = 'bg-explorer-blue text-navy'
+
+  if (category === 'AI 協作') {
+    className = 'bg-explorer-blue text-navy'
+  } else if (category === '技術筆記') {
+    className = 'bg-soft-green text-navy'
+  } else if (category === '工具探索') {
+    className = 'bg-soft-yellow text-navy'
+  } else if (category === '個人隨筆') {
+    className = 'bg-soft-purple text-navy'
+  }
+
+  return className
+}
+
+export function getStartYear(yearText: string): number {
+  const match = yearText.match(/\d{4}/)
+  let parsedYear = 0
+
+  if (match && match[0]) {
+    parsedYear = Number(match[0])
+  }
+
+  return parsedYear
+}
