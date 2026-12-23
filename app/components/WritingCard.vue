@@ -89,7 +89,7 @@ const cardLayoutClass = computed(() => {
   let layoutClass = 'flex-col p-5'
 
   if (props.row) {
-    layoutClass = 'flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between'
+    layoutClass = 'flex-row items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-5'
   } else if (props.featured) {
     layoutClass = 'flex-col gap-6 p-6 md:flex-row md:items-center'
   }
@@ -209,32 +209,35 @@ const bodyMarginClass = computed(() => {
       :class="cardLayoutClass"
     >
       <template v-if="props.row">
-        <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-6">
-          <span class="w-20 shrink-0 pt-0.5 text-xs font-medium text-navy-muted">
+        <div class="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-6">
+          <span class="hidden w-20 shrink-0 pt-0.5 text-xs font-medium text-navy-muted sm:block">
             {{ displayDate }}
           </span>
-          <div>
-            <h3 class="text-base font-semibold leading-snug text-navy underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-line">
+          <div class="min-w-0">
+            <h3 class="line-clamp-2 text-sm font-semibold leading-snug text-navy underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-line sm:line-clamp-none sm:text-base">
               {{ props.item.title }}
             </h3>
-            <p v-if="props.item.summary" class="mt-1.5 line-clamp-1 text-sm text-navy-muted">
+            <p v-if="props.item.summary" class="mt-1.5 hidden line-clamp-1 text-sm text-navy-muted sm:block">
               {{ props.item.summary }}
             </p>
-            <div class="mt-2.5 flex flex-wrap items-center gap-2">
+            <div class="mt-1.5 flex flex-wrap items-center gap-2 sm:mt-2.5">
               <span
-                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
+                class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium sm:px-2.5 sm:text-xs"
                 :class="categoryMeta.badgeClass"
               >
                 {{ props.item.category }}
               </span>
-              <span v-if="metaLabel" class="text-xs text-navy-muted">
+              <span class="text-[11px] text-navy-muted sm:hidden">
+                {{ displayDate }}
+              </span>
+              <span v-if="metaLabel" class="hidden text-xs text-navy-muted sm:inline">
                 {{ metaLabel }}
               </span>
             </div>
           </div>
         </div>
-        <span class="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-navy sm:self-center">
-          <span>{{ actionText }}</span>
+        <span class="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-navy sm:self-center sm:text-xs">
+          <span class="hidden sm:inline">{{ actionText }}</span>
           <span aria-hidden="true" :class="actionSymbolClass">
             {{ actionSymbol }}
           </span>
