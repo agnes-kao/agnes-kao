@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { SITE_CONTACT_EMAIL } from '~/utils/site'
-
 useSeoMeta({
   title: 'Agnes Kao.',
   description: '網頁設計、前端開發、個人專案與技術筆記。'
@@ -22,6 +20,42 @@ const { data: latestWriting } = await useAsyncData('home-latest-writing', () =>
 
 const topWorks = computed(() => (featuredWorks.value ?? []).slice(0, 3))
 const recentPosts = computed(() => latestWriting.value ?? [])
+
+const careerStages = [
+  {
+    step: '01',
+    title: '網頁設計與視覺設計',
+    description: '多媒體與網頁視覺、品牌網站',
+    dotClass: 'bg-[#7aa7df]'
+  },
+  {
+    step: '02',
+    title: '網頁設計 × 前端開發',
+    description: 'UI 實作、RWD 與前後端串接',
+    dotClass: 'bg-[#78b895]'
+  },
+  {
+    step: '03',
+    title: '跨領域專案與系統開發',
+    description: '企業後台、TaxBI 與 CodeCert',
+    dotClass: 'bg-[#dfb663]'
+  },
+  {
+    step: '04',
+    title: '個人產品與 AI 協作',
+    description: 'Nuxt 全端開發、AI 協作工作流',
+    dotClass: 'bg-[#a993d2]'
+  }
+]
+
+const aboutSkills = [
+  'Vue / Nuxt',
+  'UI/UX',
+  'AI Workflow',
+  'Design System',
+  'TypeScript',
+  'Tailwind CSS'
+]
 </script>
 
 <template>
@@ -35,7 +69,7 @@ const recentPosts = computed(() => latestWriting.value ?? [])
     >
 
     <!-- Hero -->
-    <section class="mx-auto max-w-6xl px-6 pb-16 pt-16 md:px-10 md:pb-24 md:pt-24">
+    <section class="mx-auto max-w-6xl px-6 pb-14 pt-14 md:px-10 md:pb-20 md:pt-20">
       <div class="grid items-center gap-10 md:grid-cols-12">
         <div class="md:col-span-6">
           <h1 class="relative inline-block text-5xl font-bold tracking-tight text-navy md:text-6xl">
@@ -47,10 +81,7 @@ const recentPosts = computed(() => latestWriting.value ?? [])
             >
             Agnes Kao.
           </h1>
-          <p class="mt-5 max-w-lg text-base leading-relaxed text-navy-muted md:text-lg">
-            記錄網頁設計、前端開發、個人專案與技術隨筆。
-          </p>
-          <div class="mt-8 flex flex-wrap items-center gap-3">
+          <div class="mt-9 flex flex-wrap items-center gap-3">
             <NuxtLink
               to="/work"
               class="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
@@ -59,10 +90,10 @@ const recentPosts = computed(() => latestWriting.value ?? [])
               <span aria-hidden="true">&rarr;</span>
             </NuxtLink>
             <NuxtLink
-              to="/writing"
-              class="inline-flex items-center gap-2 rounded-full border border-navy/30 bg-white px-6 py-2.5 text-sm font-medium text-navy transition-colors hover:border-navy hover:bg-ivory"
+              to="/about"
+              class="inline-flex items-center gap-2 rounded-full border border-navy/30 bg-white/80 px-6 py-2.5 text-sm font-medium text-navy transition-colors hover:border-navy hover:bg-white"
             >
-              <span>閱讀技術文章</span>
+              <span>關於我</span>
               <span aria-hidden="true">&rarr;</span>
             </NuxtLink>
           </div>
@@ -79,8 +110,8 @@ const recentPosts = computed(() => latestWriting.value ?? [])
       </div>
     </section>
 
-    <!-- Selected Works (1x3) -->
-    <section class="mx-auto max-w-6xl px-6 py-12 md:px-10">
+    <!-- Selected Works (1x3 tinted horizontal cards) -->
+    <section class="mx-auto max-w-6xl px-6 py-10 md:px-10">
       <div class="mb-6 flex items-end justify-between gap-4">
         <div class="flex items-center gap-3">
           <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
@@ -98,17 +129,68 @@ const recentPosts = computed(() => latestWriting.value ?? [])
         </NuxtLink>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-3">
+      <div class="grid gap-5 md:grid-cols-3">
         <WorkCard
           v-for="item in topWorks"
           :key="item.slug"
           :item="item"
+          horizontal
         />
       </div>
     </section>
 
-    <!-- Latest Writing -->
+    <!-- Career Experience (4-stage horizontal timeline matching home.jpeg) -->
     <section class="mx-auto max-w-6xl px-6 py-12 md:px-10">
+      <div class="mb-8 flex items-end justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
+          <h2 class="text-lg font-bold text-navy md:text-xl">
+            工作經歷
+            <span class="ml-1.5 text-sm font-normal text-navy-muted">Career Experience</span>
+          </h2>
+        </div>
+        <NuxtLink
+          to="/about"
+          class="inline-flex items-center gap-1 text-xs font-semibold text-navy-muted transition-colors hover:text-navy md:text-sm"
+        >
+          <span>完整經歷</span>
+          <span aria-hidden="true">&rarr;</span>
+        </NuxtLink>
+      </div>
+
+      <div class="relative">
+        <div
+          class="pointer-events-none absolute left-[12.5%] right-[12.5%] top-5 hidden h-px bg-line md:block"
+          aria-hidden="true"
+        />
+
+        <ol class="grid gap-8 md:grid-cols-4 md:gap-5">
+          <li
+            v-for="stage in careerStages"
+            :key="stage.step"
+            class="relative flex flex-col items-start md:items-center md:text-center"
+          >
+            <div class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/90 text-xs font-bold tracking-wider text-navy shadow-xs">
+              {{ stage.step }}
+              <span
+                class="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full"
+                :class="stage.dotClass"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 class="mt-4 text-sm font-bold text-navy md:text-[15px]">
+              {{ stage.title }}
+            </h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-navy-muted">
+              {{ stage.description }}
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Latest Writing (compact borderless 1x3 cards matching home.jpeg) -->
+    <section class="mx-auto max-w-6xl px-6 py-10 md:px-10">
       <div class="mb-6 flex items-end justify-between gap-4">
         <div class="flex items-center gap-3">
           <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
@@ -126,16 +208,17 @@ const recentPosts = computed(() => latestWriting.value ?? [])
         </NuxtLink>
       </div>
 
-      <div v-if="recentPosts.length > 0" class="grid gap-6 md:grid-cols-3">
+      <div v-if="recentPosts.length > 0" class="grid gap-5 md:grid-cols-3">
         <WritingCard
           v-for="post in recentPosts"
           :key="post.slug"
           :item="post"
+          compact
         />
       </div>
       <div
         v-else
-        class="rounded-2xl border border-dashed border-line bg-white/60 px-6 py-10 text-center"
+        class="rounded-2xl border border-dashed border-line bg-white/50 px-6 py-10 text-center"
       >
         <p class="text-sm text-navy-muted">
           文章陸續整理中，歡迎先瀏覽精選作品。
@@ -143,8 +226,8 @@ const recentPosts = computed(() => latestWriting.value ?? [])
       </div>
     </section>
 
-    <!-- About Preview -->
-    <section class="mx-auto max-w-6xl px-6 py-12 md:px-10">
+    <!-- About Preview (translucent airy surface matching home.jpeg) -->
+    <section class="mx-auto max-w-6xl px-6 pb-20 pt-10 md:px-10">
       <div class="mb-6 flex items-center gap-3">
         <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
         <h2 class="text-lg font-bold text-navy md:text-xl">
@@ -153,48 +236,42 @@ const recentPosts = computed(() => latestWriting.value ?? [])
         </h2>
       </div>
 
-      <div class="grid gap-6 rounded-2xl border border-line bg-white p-6 md:grid-cols-12 md:items-center md:p-8">
-        <div class="md:col-span-6">
-          <p class="text-sm leading-relaxed text-navy-muted md:text-base">
-            從網頁與視覺設計出發，延伸至前端工程與產品開發。喜歡用清晰的架構、柔和的視覺語言，把複雜需求整理成好用的數位工具。
-          </p>
+      <div class="relative overflow-hidden rounded-2xl border border-line/70 bg-white/50 p-6 backdrop-blur-[2px] md:p-8">
+        <!-- Geometric pastel accents on far right matching home.jpeg -->
+        <div class="pointer-events-none hidden md:block" aria-hidden="true">
+          <span class="absolute -bottom-6 right-12 h-16 w-16 rounded-full bg-[#7bc0a6]/45" />
+          <span class="absolute -top-5 right-28 h-12 w-12 rotate-12 rounded-xl bg-[#8eb8e5]/45" />
+          <span class="absolute bottom-3 right-3 h-7 w-7 rounded-full bg-[#a993d2]/55" />
+          <span class="absolute right-5 top-4 h-3 w-3 rounded-sm bg-[#f5c962]" />
         </div>
 
-        <div class="flex flex-wrap gap-2 md:col-span-4">
-          <span class="rounded-full bg-ivory px-3 py-1 text-xs font-medium text-navy">Vue / Nuxt</span>
-          <span class="rounded-full bg-ivory px-3 py-1 text-xs font-medium text-navy">TypeScript</span>
-          <span class="rounded-full bg-ivory px-3 py-1 text-xs font-medium text-navy">Tailwind CSS</span>
-          <span class="rounded-full bg-ivory px-3 py-1 text-xs font-medium text-navy">UI/UX</span>
-          <span class="rounded-full bg-ivory px-3 py-1 text-xs font-medium text-navy">AI Workflow</span>
-        </div>
+        <div class="relative z-10 grid gap-6 md:grid-cols-12 md:items-center">
+          <div class="md:col-span-5">
+            <p class="text-sm leading-relaxed text-navy-muted md:text-base">
+              從網頁與視覺設計出發，延伸至前端工程與產品開發。喜歡用清晰的架構、柔和的視覺語言，把複雜需求整理成好用的數位工具。
+            </p>
+          </div>
 
-        <div class="md:col-span-2 md:text-right">
-          <NuxtLink
-            to="/about"
-            class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition-opacity hover:opacity-75"
-          >
-            <span>了解更多</span>
-            <span aria-hidden="true">&rarr;</span>
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
+          <div class="flex flex-wrap gap-2 md:col-span-5">
+            <span
+              v-for="skill in aboutSkills"
+              :key="skill"
+              class="rounded-full border border-line/80 bg-white/75 px-3.5 py-1 text-xs font-medium text-navy"
+            >
+              {{ skill }}
+            </span>
+          </div>
 
-    <!-- Contact -->
-    <section class="mx-auto max-w-6xl px-6 pb-20 pt-8 md:px-10">
-      <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-white px-6 py-8 sm:flex-row sm:items-center md:px-8">
-        <div>
-          <h2 class="text-base font-bold text-navy">Contact</h2>
-          <p class="mt-1 text-sm text-navy-muted">
-            歡迎透過 Email 聯繫合作或技術交流。
-          </p>
+          <div class="md:col-span-2 md:text-right">
+            <NuxtLink
+              to="/about"
+              class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/85 px-4 py-2 text-xs font-semibold text-navy transition-colors hover:border-navy hover:bg-white"
+            >
+              <span>了解更多</span>
+              <span aria-hidden="true">&rarr;</span>
+            </NuxtLink>
+          </div>
         </div>
-        <a
-          :href="`mailto:${SITE_CONTACT_EMAIL}`"
-          class="inline-flex items-center rounded-full border border-navy/25 bg-ivory px-5 py-2 text-sm font-medium text-navy transition-colors hover:border-navy hover:bg-white"
-        >
-          {{ SITE_CONTACT_EMAIL }}
-        </a>
       </div>
     </section>
   </div>

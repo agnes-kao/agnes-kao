@@ -7,7 +7,13 @@ function scrollToTop(): void {
 </script>
 
 <template>
-  <footer class="border-t border-line/80 bg-ivory">
+  <footer class="relative isolate overflow-hidden border-t border-line/70">
+    <img
+      src="/images/decor/footer-bg.svg"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-cover object-bottom"
+    >
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-8 md:px-10">
       <p class="text-xs text-navy-muted">
         Agnes Kao. &copy; 2026

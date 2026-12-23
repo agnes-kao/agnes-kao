@@ -14,18 +14,76 @@ interface WorkCardItem {
 const props = defineProps<{
   item: WorkCardItem
   compact?: boolean
+  horizontal?: boolean
 }>()
 
 const categoryMeta = computed(() => getWorkCategoryMeta(props.item.category))
 const placeholderBgClass = computed(() => getWorkCoverBgClass(props.item.category))
+const targetPath = computed(() =>
+  props.item.hasDetail ? `/work/${props.item.slug}` : '/work'
+)
 </script>
 
 <template>
+  <!-- Horizontal tinted card variant for Home Selected Works matching home.jpeg -->
   <article
+    v-if="props.horizontal"
+    class="group overflow-hidden rounded-2xl border border-line/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/20"
+    :class="placeholderBgClass"
+  >
+    <NuxtLink
+      :to="targetPath"
+      class="flex h-full items-center gap-4 p-4"
+    >
+      <div
+        class="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/55 sm:w-28"
+      >
+        <img
+          v-if="props.item.cover"
+          :src="props.item.cover"
+          :alt="props.item.title"
+          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          loading="lazy"
+        >
+        <div
+          v-else
+          class="relative flex h-12 w-12 items-center justify-center"
+          aria-hidden="true"
+        >
+          <span class="absolute -left-1.5 top-1 h-7 w-7 rounded-full bg-white/80" />
+          <span class="relative h-8 w-8 rounded-lg border border-navy/15 bg-white/95" />
+        </div>
+      </div>
+
+      <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch py-0.5">
+        <div>
+          <h3 class="line-clamp-2 text-sm font-bold leading-snug text-navy md:text-[15px]">
+            {{ props.item.title }}
+          </h3>
+          <p class="mt-1 text-xs text-navy-muted">
+            {{ categoryMeta.shortLabel }}
+          </p>
+        </div>
+
+        <div class="mt-2 flex justify-end">
+          <span
+            class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-navy/10 bg-white/90 text-xs text-navy transition-colors group-hover:border-navy/30 group-hover:bg-white"
+            aria-hidden="true"
+          >
+            &rarr;
+          </span>
+        </div>
+      </div>
+    </NuxtLink>
+  </article>
+
+  <!-- Default vertical card for Work List -->
+  <article
+    v-else
     class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/25"
   >
     <NuxtLink
-      :to="props.item.hasDetail ? `/work/${props.item.slug}` : '/work'"
+      :to="targetPath"
       class="flex h-full flex-col p-5"
     >
       <div

@@ -16,6 +16,7 @@ const props = defineProps<{
   item: WritingCardItem
   featured?: boolean
   row?: boolean
+  compact?: boolean
 }>()
 
 const NuxtLinkComponent = resolveComponent('NuxtLink')
@@ -86,7 +87,67 @@ const actionText = computed(() => {
 </script>
 
 <template>
+  <!-- Compact horizontal variant for Home Latest Writing matching home.jpeg -->
   <article
+    v-if="props.compact"
+    class="group"
+  >
+    <component
+      :is="linkTag"
+      v-bind="linkProps"
+      class="flex h-full items-start gap-4 rounded-2xl p-2 transition-colors hover:bg-white/60"
+    >
+      <div
+        class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line/50"
+        :class="placeholderBgClass"
+      >
+        <img
+          v-if="props.item.cover"
+          :src="props.item.cover"
+          :alt="props.item.title"
+          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          loading="lazy"
+        >
+        <div v-else class="relative flex h-12 w-12 items-center justify-center" aria-hidden="true">
+          <span class="absolute -left-1.5 top-1 h-7 w-7 rounded-full bg-white/75" />
+          <span class="relative h-8 w-8 rounded-lg border border-navy/15 bg-white/90" />
+        </div>
+      </div>
+
+      <div class="flex min-w-0 flex-1 flex-col py-0.5">
+        <span
+          class="inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium"
+          :class="badgeClass"
+        >
+          {{ props.item.category }}
+        </span>
+
+        <h3 class="mt-2 line-clamp-2 text-sm font-bold leading-snug text-navy group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
+          {{ props.item.title }}
+        </h3>
+
+        <div class="mt-2.5 flex flex-wrap items-center gap-3 text-[11px] text-navy-muted">
+          <span class="inline-flex items-center gap-1">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M3 10h18" />
+            </svg>
+            <span>{{ displayDate }}</span>
+          </span>
+          <span v-if="metaLabel" class="inline-flex items-center gap-1">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <span>{{ metaLabel }}</span>
+          </span>
+        </div>
+      </div>
+    </component>
+  </article>
+
+  <article
+    v-else
     class="group overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/25"
   >
     <component

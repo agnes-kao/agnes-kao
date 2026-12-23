@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" fill="none" preserveAspectRatio="xMidYMax slice">
+  <circle cx="116" cy="118" r="68" fill="#fbedca" opacity="0.42" />
+  <path
+    d="M1140 120 C1185 52 1265 36 1350 74 C1388 90 1416 106 1440 120 Z"
+    fill="#e4f0e8"
+    opacity="0.48"
+  />
+  <circle cx="1310" cy="46" r="18" fill="#dce8f8" opacity="0.45" />
+</svg>
