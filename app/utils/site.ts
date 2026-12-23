@@ -101,3 +101,27 @@ export function getStartYear(yearText: string): number {
 
   return parsedYear
 }
+
+export interface TocLink {
+  id: string
+  text: string
+  depth: number
+  children?: TocLink[]
+}
+
+const TOC_MIN_HEADINGS = 3
+
+export function flattenTocLinks(links: TocLink[]): TocLink[] {
+  const collected: TocLink[] = []
+
+  for (const item of links) {
+    collected.push(item, ...(item.children ?? []))
+  }
+
+  return collected
+}
+
+export function hasEnoughTocLinks(links: TocLink[]): boolean {
+  const hasEnough = flattenTocLinks(links).length >= TOC_MIN_HEADINGS
+  return hasEnough
+}

@@ -173,34 +173,6 @@ function getSectionLayoutClass(index: number): string {
 }
 
 const titleRef = ref<HTMLElement | null>(null)
-const isSubHeaderVisible = ref(false)
-let headingObserver: IntersectionObserver | null = null
-
-onMounted(() => {
-  const target = titleRef.value
-  if (target && 'IntersectionObserver' in window) {
-    headingObserver = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0]
-        if (entry) {
-          isSubHeaderVisible.value = !entry.isIntersecting
-        }
-      },
-      {
-        rootMargin: '-64px 0px 0px 0px',
-        threshold: 0
-      }
-    )
-    headingObserver.observe(target)
-  }
-})
-
-onBeforeUnmount(() => {
-  if (headingObserver) {
-    headingObserver.disconnect()
-    headingObserver = null
-  }
-})
 
 useSeoMeta({
   title: () => `${project.value?.title ?? 'Work'} — Agnes Kao.`,
@@ -210,30 +182,14 @@ useSeoMeta({
 
 <template>
   <div v-if="project">
-    <!-- Sticky Sub-header below SiteHeader when scrolling past H1 -->
-    <div
-      class="sticky top-16 z-30 border-b border-line/80 bg-ivory/95 backdrop-blur-sm transition-all duration-200"
-      :class="isSubHeaderVisible
-        ? 'pointer-events-auto translate-y-0 opacity-100'
-        : 'pointer-events-none -translate-y-2 opacity-0'"
-      :aria-hidden="!isSubHeaderVisible"
-    >
-      <div class="mx-auto flex h-12 max-w-6xl items-center gap-3 px-6 md:px-10">
-        <NuxtLink
-          to="/work"
-          class="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-navy-muted transition-colors hover:text-navy md:text-sm"
-          :tabindex="isSubHeaderVisible ? 0 : -1"
-        >
-          <span aria-hidden="true">&larr;</span>
-          <span class="hidden sm:inline">返回作品列表 Work</span>
-          <span class="sm:hidden">Work</span>
-        </NuxtLink>
-        <span class="h-4 w-px shrink-0 bg-line" aria-hidden="true" />
-        <p class="truncate text-xs font-semibold text-navy md:text-sm">
-          {{ project.title }}
-        </p>
-      </div>
-    </div>
+    <!-- Sticky back bar below SiteHeader when scrolling past H1 -->
+    <StickyBackBar
+      to="/work"
+      label="返回作品列表 Work"
+      short-label="Work"
+      :title="project.title"
+      :target="titleRef"
+    />
 
     <article class="relative mx-auto max-w-6xl px-6 pb-20 pt-2 md:px-10 md:pt-4">
       <NuxtLink
