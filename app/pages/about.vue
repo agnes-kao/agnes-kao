@@ -205,8 +205,9 @@ const interestItems = [
     <!-- 02 Career Journey (open vertical timeline directly on Warm Ivory canvas) -->
     <section class="mt-14">
       <div class="mb-6 flex items-center gap-3">
+        <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
         <h2 class="text-lg font-bold text-navy md:text-xl">
-          02 <span class="mx-1.5 font-normal text-line">|</span> 職涯歷程
+          職涯歷程
           <span class="ml-1.5 text-sm font-normal text-navy-muted">Career Journey</span>
         </h2>
       </div>
@@ -257,8 +258,9 @@ const interestItems = [
     <!-- 03 Skills & Tools (2x2 Grid) -->
     <section class="mt-14">
       <div class="mb-6 flex items-center gap-3">
+        <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
         <h2 class="text-lg font-bold text-navy md:text-xl">
-          03 <span class="mx-1.5 font-normal text-line">|</span> 專業技能
+          專業技能
           <span class="ml-1.5 text-sm font-normal text-navy-muted">Skills &amp; Tools</span>
         </h2>
       </div>
@@ -289,8 +291,9 @@ const interestItems = [
     <!-- 04 Focus & Interests (3 Columns) -->
     <section class="mt-14">
       <div class="mb-6 flex items-center gap-3">
+        <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
         <h2 class="text-lg font-bold text-navy md:text-xl">
-          04 <span class="mx-1.5 font-normal text-line">|</span> 關注與探索
+          關注與探索
           <span class="ml-1.5 text-sm font-normal text-navy-muted">Interests</span>
         </h2>
       </div>

@@ -122,7 +122,7 @@ const actionText = computed(() => {
           {{ props.item.category }}
         </span>
 
-        <h3 class="mt-2 line-clamp-2 text-sm font-bold leading-snug text-navy group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
+        <h3 class="mt-2 line-clamp-2 text-sm font-bold leading-snug text-navy underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-line">
           {{ props.item.title }}
         </h3>
 
@@ -148,7 +148,7 @@ const actionText = computed(() => {
 
   <article
     v-else
-    class="group overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/25"
+    class="group overflow-hidden rounded-2xl border border-line bg-white transition-all hover:-translate-y-0.5 hover:border-navy/25"
   >
     <component
       :is="linkTag"
@@ -164,7 +164,7 @@ const actionText = computed(() => {
             {{ displayDate }}
           </span>
           <div>
-            <h3 class="text-base font-semibold leading-snug text-navy group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
+            <h3 class="text-base font-semibold leading-snug text-navy underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-line">
               {{ props.item.title }}
             </h3>
             <p v-if="props.item.summary" class="mt-1.5 line-clamp-1 text-sm text-navy-muted">

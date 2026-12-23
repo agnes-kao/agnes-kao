@@ -28,7 +28,7 @@ const targetPath = computed(() =>
   <!-- Horizontal tinted card variant for Home Selected Works matching home.jpeg -->
   <article
     v-if="props.horizontal"
-    class="group overflow-hidden rounded-2xl border border-line/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/20"
+    class="group overflow-hidden rounded-2xl border border-line/70 transition-all hover:-translate-y-0.5 hover:border-navy/20"
     :class="placeholderBgClass"
   >
     <NuxtLink
@@ -80,7 +80,7 @@ const targetPath = computed(() =>
   <!-- Default vertical card for Work List -->
   <article
     v-else
-    class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/25"
+    class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all hover:-translate-y-0.5 hover:border-navy/25"
   >
     <NuxtLink
       :to="targetPath"
