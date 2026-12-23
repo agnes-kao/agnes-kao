@@ -6,7 +6,6 @@ interface WritingCardItem {
   slug: string
   date: string
   category: string
-  readingTime: string
   summary: string
   cover: string
   externalUrl?: string
@@ -52,7 +51,7 @@ const linkProps = computed(() => {
 const displayDate = computed(() => formatDisplayDate(props.item.date))
 
 const metaLabel = computed(() => {
-  let label = props.item.readingTime
+  let label = ''
 
   if (isExternal.value) {
     label = '外部文章'

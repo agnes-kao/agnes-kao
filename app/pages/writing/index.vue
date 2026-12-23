@@ -13,8 +13,6 @@ const { data: allPosts } = await useAsyncData('writing-list', () =>
   queryCollection('writing').order('date', 'DESC').all()
 )
 
-const totalCount = computed(() => (allPosts.value ?? []).length)
-
 const filteredPosts = computed(() => {
   const list = allPosts.value ?? []
   let result = list
@@ -89,15 +87,6 @@ function toggleSortDirection(): void {
   sortDirection.value = sortDirection.value === 'desc' ? 'asc' : 'desc'
 }
 
-function getCategoryLabel(category: string): string {
-  let label = category
-
-  if (category === 'All') {
-    label = `All (${totalCount.value})`
-  }
-
-  return label
-}
 </script>
 
 <template>
@@ -130,7 +119,7 @@ function getCategoryLabel(category: string): string {
           :class="getCategoryButtonClass(category)"
           @click="selectCategory(category)"
         >
-          {{ getCategoryLabel(category) }}
+          {{ category }}
         </button>
       </div>
 

@@ -120,9 +120,6 @@ useSeoMeta({
             {{ post.category }}
           </span>
           <span class="text-xs text-navy-muted">{{ displayDate }}</span>
-          <span v-if="post.readingTime" class="text-xs text-navy-muted">
-            {{ post.readingTime }}
-          </span>
         </div>
 
         <h1

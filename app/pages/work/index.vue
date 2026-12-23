@@ -85,7 +85,7 @@ function toggleSortDirection(): void {
           Work
         </h1>
         <p class="mt-3 text-base text-navy-muted">
-          網站設計、前端開發與個人專案的累積軌跡。
+          網頁設計、前端開發與個人專案的累積軌跡。
         </p>
       </div>
     </header>
@@ -130,7 +130,7 @@ function toggleSortDirection(): void {
       class="rounded-2xl border border-dashed border-line bg-white/60 px-6 py-12 text-center"
     >
       <p class="text-sm text-navy-muted">
-        此分類目前尚未收錄精選專案。
+        此分類目前尚未收錄精選作品。
       </p>
     </section>
 

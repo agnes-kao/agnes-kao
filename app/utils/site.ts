@@ -20,27 +20,27 @@ export const SITE_TITLE = 'Agnes Kao.'
 export const WORK_CATEGORIES: WorkCategoryOption[] = [
   {
     value: 'all',
-    label: 'All Projects',
-    shortLabel: 'All Projects',
+    label: 'All',
+    shortLabel: 'All',
     badgeClass: 'bg-navy text-white border-navy'
   },
   {
-    value: 'web-design',
-    label: '01｜Web Design',
-    shortLabel: 'Web Design',
-    badgeClass: 'bg-explorer-blue text-navy border-explorer-blue'
-  },
-  {
     value: 'frontend',
-    label: '02｜Frontend',
+    label: 'Frontend',
     shortLabel: 'Frontend',
     badgeClass: 'bg-soft-green text-navy border-soft-green'
   },
   {
     value: 'personal-projects',
-    label: '03｜Personal Projects',
+    label: 'Personal Projects',
     shortLabel: 'Personal Projects',
     badgeClass: 'bg-soft-yellow text-navy border-soft-yellow'
+  },
+  {
+    value: 'web-design',
+    label: 'Web Design',
+    shortLabel: 'Web Design',
+    badgeClass: 'bg-explorer-blue text-navy border-explorer-blue'
   }
 ]
 

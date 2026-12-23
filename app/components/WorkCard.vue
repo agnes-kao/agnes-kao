@@ -134,7 +134,7 @@ const targetPath = computed(() =>
         v-if="props.item.hasDetail"
         class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-navy"
       >
-        <span>查看專案</span>
+        <span>查看作品</span>
         <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
       </div>
     </NuxtLink>
