@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { WRITING_CATEGORIES, getWritingCategoryClass } from '~/utils/site'
+import { WRITING_CATEGORIES, getWritingCategoryMeta } from '~/utils/site'
 
 useSeoMeta({
   title: 'Writing — Agnes Kao.',
@@ -62,6 +62,25 @@ const groupedByYear = computed(() => {
   }))
 })
 
+const sortArrow = computed(() => {
+  const arrow = sortDirection.value === 'desc' ? '↓' : '↑'
+  return arrow
+})
+
+function getCategoryButtonClass(category: string): string {
+  let className = 'border-line bg-white text-navy-muted hover:border-navy/30 hover:text-navy'
+
+  if (selectedCategory.value === category) {
+    if (category === 'All') {
+      className = 'border-navy bg-navy text-white'
+    } else {
+      className = `border-transparent ${getWritingCategoryMeta(category).badgeClass}`
+    }
+  }
+
+  return className
+}
+
 function selectCategory(category: string): void {
   selectedCategory.value = category
 }
@@ -108,9 +127,7 @@ function getCategoryLabel(category: string): string {
           :key="category"
           type="button"
           class="rounded-full border px-4 py-1.5 text-xs font-medium transition-colors md:text-sm"
-          :class="selectedCategory === category
-            ? (category === 'All' ? 'border-navy bg-navy text-white' : `border-transparent ${getWritingCategoryClass(category)}`)
-            : 'border-line bg-white text-navy-muted hover:border-navy/30 hover:text-navy'"
+          :class="getCategoryButtonClass(category)"
           @click="selectCategory(category)"
         >
           {{ getCategoryLabel(category) }}
@@ -123,7 +140,7 @@ function getCategoryLabel(category: string): string {
         @click="toggleSortDirection"
       >
         <span>依時間排序</span>
-        <span aria-hidden="true">{{ sortDirection === 'desc' ? '↓' : '↑' }}</span>
+        <span aria-hidden="true">{{ sortArrow }}</span>
       </button>
     </div>
 

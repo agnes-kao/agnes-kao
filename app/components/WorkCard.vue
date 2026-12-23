@@ -13,7 +13,6 @@ interface WorkCardItem {
 
 const props = defineProps<{
   item: WorkCardItem
-  compact?: boolean
   horizontal?: boolean
 }>()
 
@@ -87,8 +86,8 @@ const targetPath = computed(() =>
       class="flex h-full flex-col p-5"
     >
       <div
-        class="relative flex items-center justify-center overflow-hidden rounded-xl border border-line/60"
-        :class="[placeholderBgClass, props.compact ? 'aspect-[16/10]' : 'aspect-[16/10]']"
+        class="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl border border-line/60"
+        :class="placeholderBgClass"
       >
         <img
           v-if="props.item.cover"

@@ -7,6 +7,12 @@ export interface WorkCategoryOption {
   badgeClass: string
 }
 
+export interface WritingCategoryMeta {
+  value: string
+  badgeClass: string
+  coverBgClass: string
+}
+
 export const SITE_CONTACT_EMAIL = 'contact@agnes-kao.cc'
 export const SITE_GITHUB_URL = 'https://github.com/agnes-kao'
 export const SITE_TITLE = 'Agnes Kao.'
@@ -46,6 +52,29 @@ export const WRITING_CATEGORIES = [
   '個人隨筆'
 ] as const
 
+export const WRITING_CATEGORY_META: WritingCategoryMeta[] = [
+  {
+    value: 'AI 協作',
+    badgeClass: 'bg-explorer-blue text-navy',
+    coverBgClass: 'bg-explorer-blue'
+  },
+  {
+    value: '技術筆記',
+    badgeClass: 'bg-soft-green text-navy',
+    coverBgClass: 'bg-soft-green'
+  },
+  {
+    value: '工具探索',
+    badgeClass: 'bg-soft-yellow text-navy',
+    coverBgClass: 'bg-soft-yellow'
+  },
+  {
+    value: '個人隨筆',
+    badgeClass: 'bg-soft-purple text-navy',
+    coverBgClass: 'bg-soft-purple'
+  }
+]
+
 export function getWorkCategoryMeta(category: string): WorkCategoryOption {
   let matched = WORK_CATEGORIES[0] as WorkCategoryOption
 
@@ -58,20 +87,21 @@ export function getWorkCategoryMeta(category: string): WorkCategoryOption {
   return matched
 }
 
-export function getWritingCategoryClass(category: string): string {
-  let className = 'bg-explorer-blue text-navy'
+export function getWritingCategoryMeta(category: string): WritingCategoryMeta {
+  let matched = WRITING_CATEGORY_META[0] as WritingCategoryMeta
 
-  if (category === 'AI 協作') {
-    className = 'bg-explorer-blue text-navy'
-  } else if (category === '技術筆記') {
-    className = 'bg-soft-green text-navy'
-  } else if (category === '工具探索') {
-    className = 'bg-soft-yellow text-navy'
-  } else if (category === '個人隨筆') {
-    className = 'bg-soft-purple text-navy'
+  for (const option of WRITING_CATEGORY_META) {
+    if (option.value === category) {
+      matched = option
+    }
   }
 
-  return className
+  return matched
+}
+
+export function getWritingCategoryClass(category: string): string {
+  const badgeClass = getWritingCategoryMeta(category).badgeClass
+  return badgeClass
 }
 
 export function getWorkCoverBgClass(category: string): string {

@@ -26,25 +26,25 @@ const careerStages = [
     step: '01',
     title: '網頁設計與視覺設計',
     description: '多媒體與網頁視覺、品牌網站',
-    dotClass: 'bg-[#7aa7df]'
+    dotClass: 'bg-accent-blue'
   },
   {
     step: '02',
     title: '網頁設計 × 前端開發',
     description: 'UI 實作、RWD 與前後端串接',
-    dotClass: 'bg-[#78b895]'
+    dotClass: 'bg-accent-green'
   },
   {
     step: '03',
     title: '跨領域專案與系統開發',
     description: '企業後台、TaxBI 與 CodeCert',
-    dotClass: 'bg-[#dfb663]'
+    dotClass: 'bg-accent-yellow'
   },
   {
     step: '04',
     title: '個人產品與 AI 協作',
     description: 'Nuxt 全端開發、AI 協作工作流',
-    dotClass: 'bg-[#a993d2]'
+    dotClass: 'bg-accent-purple'
   }
 ]
 
@@ -112,22 +112,17 @@ const aboutSkills = [
 
     <!-- Selected Works (1x3 tinted horizontal cards) -->
     <section class="mx-auto max-w-6xl px-6 py-10 md:px-10">
-      <div class="mb-6 flex items-end justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
-          <h2 class="text-lg font-bold text-navy md:text-xl">
-            精選作品
-            <span class="ml-1.5 text-sm font-normal text-navy-muted">Selected Works</span>
-          </h2>
-        </div>
-        <NuxtLink
-          to="/work"
-          class="inline-flex items-center gap-1 text-xs font-semibold text-navy-muted transition-colors hover:text-navy md:text-sm"
-        >
-          <span>看更多作品</span>
-          <span aria-hidden="true">&rarr;</span>
-        </NuxtLink>
-      </div>
+      <SectionHeading title="精選作品" subtitle="Selected Works">
+        <template #action>
+          <NuxtLink
+            to="/work"
+            class="inline-flex items-center gap-1 text-xs font-semibold text-navy-muted transition-colors hover:text-navy md:text-sm"
+          >
+            <span>看更多作品</span>
+            <span aria-hidden="true">&rarr;</span>
+          </NuxtLink>
+        </template>
+      </SectionHeading>
 
       <div class="grid gap-5 md:grid-cols-3">
         <WorkCard
@@ -141,22 +136,17 @@ const aboutSkills = [
 
     <!-- Career Experience (4-stage horizontal timeline matching home.jpeg) -->
     <section class="mx-auto max-w-6xl px-6 py-12 md:px-10">
-      <div class="mb-8 flex items-end justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
-          <h2 class="text-lg font-bold text-navy md:text-xl">
-            工作經歷
-            <span class="ml-1.5 text-sm font-normal text-navy-muted">Career Experience</span>
-          </h2>
-        </div>
-        <NuxtLink
-          to="/about"
-          class="inline-flex items-center gap-1 text-xs font-semibold text-navy-muted transition-colors hover:text-navy md:text-sm"
-        >
-          <span>完整經歷</span>
-          <span aria-hidden="true">&rarr;</span>
-        </NuxtLink>
-      </div>
+      <SectionHeading title="工作經歷" subtitle="Career Experience" margin-class="mb-8">
+        <template #action>
+          <NuxtLink
+            to="/about"
+            class="inline-flex items-center gap-1 text-xs font-semibold text-navy-muted transition-colors hover:text-navy md:text-sm"
+          >
+            <span>完整經歷</span>
+            <span aria-hidden="true">&rarr;</span>
+          </NuxtLink>
+        </template>
+      </SectionHeading>
 
       <div class="relative">
         <div
@@ -191,22 +181,17 @@ const aboutSkills = [
 
     <!-- Latest Writing (compact borderless 1x3 cards matching home.jpeg) -->
     <section class="mx-auto max-w-6xl px-6 py-10 md:px-10">
-      <div class="mb-6 flex items-end justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
-          <h2 class="text-lg font-bold text-navy md:text-xl">
-            最新文章
-            <span class="ml-1.5 text-sm font-normal text-navy-muted">Latest Writing</span>
-          </h2>
-        </div>
-        <NuxtLink
-          to="/writing"
-          class="inline-flex items-center gap-1 text-xs font-semibold text-navy-muted transition-colors hover:text-navy md:text-sm"
-        >
-          <span>看更多文章</span>
-          <span aria-hidden="true">&rarr;</span>
-        </NuxtLink>
-      </div>
+      <SectionHeading title="最新文章" subtitle="Latest Writing">
+        <template #action>
+          <NuxtLink
+            to="/writing"
+            class="inline-flex items-center gap-1 text-xs font-semibold text-navy-muted transition-colors hover:text-navy md:text-sm"
+          >
+            <span>看更多文章</span>
+            <span aria-hidden="true">&rarr;</span>
+          </NuxtLink>
+        </template>
+      </SectionHeading>
 
       <div v-if="recentPosts.length > 0" class="grid gap-5 md:grid-cols-3">
         <WritingCard
@@ -228,21 +213,15 @@ const aboutSkills = [
 
     <!-- About Preview (translucent airy surface matching home.jpeg) -->
     <section class="mx-auto max-w-6xl px-6 pb-20 pt-10 md:px-10">
-      <div class="mb-6 flex items-center gap-3">
-        <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
-        <h2 class="text-lg font-bold text-navy md:text-xl">
-          關於我
-          <span class="ml-1.5 text-sm font-normal text-navy-muted">About</span>
-        </h2>
-      </div>
+      <SectionHeading title="關於我" subtitle="About" />
 
       <div class="relative overflow-hidden rounded-2xl border border-line/70 bg-white/50 p-6 backdrop-blur-[2px] md:p-8">
         <!-- Geometric pastel accents on far right matching home.jpeg -->
         <div class="pointer-events-none hidden md:block" aria-hidden="true">
-          <span class="absolute -bottom-6 right-12 h-16 w-16 rounded-full bg-[#7bc0a6]/45" />
-          <span class="absolute -top-5 right-28 h-12 w-12 rotate-12 rounded-xl bg-[#8eb8e5]/45" />
-          <span class="absolute bottom-3 right-3 h-7 w-7 rounded-full bg-[#a993d2]/55" />
-          <span class="absolute right-5 top-4 h-3 w-3 rounded-sm bg-[#f5c962]" />
+          <span class="absolute -bottom-6 right-12 h-16 w-16 rounded-full bg-accent-green-soft/45" />
+          <span class="absolute -top-5 right-28 h-12 w-12 rotate-12 rounded-xl bg-accent-blue-soft/45" />
+          <span class="absolute bottom-3 right-3 h-7 w-7 rounded-full bg-accent-purple/55" />
+          <span class="absolute right-5 top-4 h-3 w-3 rounded-sm bg-accent-yellow-bright" />
         </div>
 
         <div class="relative z-10 grid gap-6 md:grid-cols-12 md:items-center">

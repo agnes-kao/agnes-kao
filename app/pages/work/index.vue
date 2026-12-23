@@ -3,7 +3,8 @@ import {
   WORK_CATEGORIES,
   getStartYear,
   getWorkCategoryMeta,
-  type WorkCategory
+  type WorkCategory,
+  type WorkCategoryOption
 } from '~/utils/site'
 
 useSeoMeta({
@@ -18,8 +19,8 @@ const { data: allWorks } = await useAsyncData('work-list', () =>
   queryCollection('work').order('order', 'ASC').all()
 )
 
-const filteredFeatured = computed(() => {
-  const list = (allWorks.value ?? []).filter(item => item.workFeatured)
+function filterAndSortWorks(isFeatured: boolean) {
+  const list = (allWorks.value ?? []).filter(item => item.workFeatured === isFeatured)
   let filtered = list
 
   if (selectedCategory.value !== 'all') {
@@ -39,30 +40,25 @@ const filteredFeatured = computed(() => {
   })
 
   return sorted
+}
+
+const filteredFeatured = computed(() => filterAndSortWorks(true))
+const timelineItems = computed(() => filterAndSortWorks(false))
+
+const sortArrow = computed(() => {
+  const arrow = sortDirection.value === 'desc' ? '↓' : '↑'
+  return arrow
 })
 
-const timelineItems = computed(() => {
-  const list = (allWorks.value ?? []).filter(item => !item.workFeatured)
-  let filtered = list
+function getCategoryButtonClass(option: WorkCategoryOption): string {
+  let className = 'border-line bg-white text-navy-muted hover:border-navy/30 hover:text-navy'
 
-  if (selectedCategory.value !== 'all') {
-    filtered = list.filter(item => item.category === selectedCategory.value)
+  if (selectedCategory.value === option.value) {
+    className = option.badgeClass
   }
 
-  const sorted = [...filtered].sort((a, b) => {
-    const yearA = getStartYear(a.year)
-    const yearB = getStartYear(b.year)
-    let diff = a.order - b.order
-
-    if (yearA !== yearB) {
-      diff = sortDirection.value === 'desc' ? yearB - yearA : yearA - yearB
-    }
-
-    return diff
-  })
-
-  return sorted
-})
+  return className
+}
 
 function selectCategory(category: WorkCategory): void {
   selectedCategory.value = category
@@ -102,9 +98,7 @@ function toggleSortDirection(): void {
           :key="option.value"
           type="button"
           class="rounded-full border px-4 py-1.5 text-xs font-medium transition-all md:text-sm"
-          :class="selectedCategory === option.value
-            ? option.badgeClass
-            : 'border-line bg-white text-navy-muted hover:border-navy/30 hover:text-navy'"
+          :class="getCategoryButtonClass(option)"
           @click="selectCategory(option.value)"
         >
           {{ option.label }}
@@ -117,7 +111,7 @@ function toggleSortDirection(): void {
         @click="toggleSortDirection"
       >
         <span>依時間排序</span>
-        <span aria-hidden="true">{{ sortDirection === 'desc' ? '↓' : '↑' }}</span>
+        <span aria-hidden="true">{{ sortArrow }}</span>
       </button>
     </div>
 
@@ -142,13 +136,7 @@ function toggleSortDirection(): void {
 
     <!-- Timeline (workFeatured: false) -->
     <section v-if="timelineItems.length > 0" class="mt-16">
-      <div class="mb-6 flex items-center gap-3">
-        <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
-        <h2 class="text-lg font-bold text-navy">
-          更多經歷與作品
-          <span class="ml-1.5 text-sm font-normal text-navy-muted">Timeline</span>
-        </h2>
-      </div>
+      <SectionHeading title="更多經歷與作品" subtitle="Timeline" />
 
       <ul class="divide-y divide-line rounded-2xl border border-line bg-white">
         <li

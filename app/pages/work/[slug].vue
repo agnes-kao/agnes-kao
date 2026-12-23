@@ -56,25 +56,35 @@ const sectionThemes: Array<{
 }> = [
   {
     accentClass: 'bg-explorer-blue/50 text-navy',
-    barClass: 'bg-[#7aa7df]',
+    barClass: 'bg-accent-blue',
     iconName: 'doc'
   },
   {
     accentClass: 'bg-soft-green/60 text-navy',
-    barClass: 'bg-[#78b895]',
+    barClass: 'bg-accent-green',
     iconName: 'layers'
   },
   {
     accentClass: 'bg-soft-yellow/60 text-navy',
-    barClass: 'bg-[#dfb663]',
+    barClass: 'bg-accent-yellow',
     iconName: 'check'
   },
   {
     accentClass: 'bg-soft-purple/60 text-navy',
-    barClass: 'bg-[#a993d2]',
+    barClass: 'bg-accent-purple',
     iconName: 'link'
   }
 ]
+
+const coverFrameClass = computed(() => {
+  let frameClass = `${coverBgClass.value} flex aspect-[16/8] items-center justify-center`
+
+  if (project.value?.cover) {
+    frameClass = 'bg-ivory'
+  }
+
+  return frameClass
+})
 
 function extractNodeText(node: unknown): string {
   let text = ''
@@ -286,7 +296,7 @@ useSeoMeta({
     >
       <div
         class="overflow-hidden rounded-xl border border-line/60"
-        :class="project.cover ? 'bg-ivory' : `${coverBgClass} flex aspect-[16/8] items-center justify-center`"
+        :class="coverFrameClass"
       >
         <img
           v-if="project.cover"
@@ -463,7 +473,7 @@ useSeoMeta({
 .section-prose {
   font-size: 0.9375rem;
   line-height: 1.75;
-  color: #2c3e58;
+  color: var(--color-navy-body);
 }
 
 .section-prose :deep(h3) {
@@ -514,7 +524,7 @@ useSeoMeta({
 .section-prose :deep(code) {
   padding: 0.1rem 0.35rem;
   border-radius: 0.3rem;
-  background-color: #f3f1ea;
+  background-color: var(--color-code-bg);
   font-size: 0.85em;
   color: var(--color-navy);
   white-space: nowrap;

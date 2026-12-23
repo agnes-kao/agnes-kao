@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatDisplayDate, getWritingCategoryClass } from '~/utils/site'
+import { formatDisplayDate, getWritingCategoryMeta } from '~/utils/site'
 
 interface WritingCardItem {
   title: string
@@ -21,7 +21,7 @@ const props = defineProps<{
 
 const NuxtLinkComponent = resolveComponent('NuxtLink')
 
-const badgeClass = computed(() => getWritingCategoryClass(props.item.category))
+const categoryMeta = computed(() => getWritingCategoryMeta(props.item.category))
 
 const isExternal = computed(() => {
   const hasExternalUrl = Boolean(props.item.externalUrl && props.item.externalUrl.length > 0)
@@ -61,20 +61,6 @@ const metaLabel = computed(() => {
   return label
 })
 
-const placeholderBgClass = computed(() => {
-  let className = 'bg-explorer-blue'
-
-  if (props.item.category === '技術筆記') {
-    className = 'bg-soft-green'
-  } else if (props.item.category === '工具探索') {
-    className = 'bg-soft-yellow'
-  } else if (props.item.category === '個人隨筆') {
-    className = 'bg-soft-purple'
-  }
-
-  return className
-})
-
 const actionText = computed(() => {
   let text = props.row ? '閱讀' : '閱讀文章'
 
@@ -83,6 +69,73 @@ const actionText = computed(() => {
   }
 
   return text
+})
+
+const actionSymbol = computed(() => {
+  const symbol = isExternal.value ? '↗' : '→'
+  return symbol
+})
+
+const actionSymbolClass = computed(() => {
+  let className = 'transition-transform group-hover:translate-x-0.5'
+
+  if (isExternal.value) {
+    className = ''
+  }
+
+  return className
+})
+
+const cardLayoutClass = computed(() => {
+  let layoutClass = 'flex-col p-5'
+
+  if (props.row) {
+    layoutClass = 'flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between'
+  } else if (props.featured) {
+    layoutClass = 'flex-col gap-6 p-6 md:flex-row md:items-center'
+  }
+
+  return layoutClass
+})
+
+const coverSizeClass = computed(() => {
+  let sizeClass = 'aspect-[16/10] w-full'
+
+  if (props.featured) {
+    sizeClass = 'aspect-[16/10] w-full shrink-0 md:w-80'
+  }
+
+  return sizeClass
+})
+
+const categoryLabel = computed(() => {
+  let label = props.item.category
+
+  if (props.featured) {
+    label = `精選文章 · ${props.item.category}`
+  }
+
+  return label
+})
+
+const titleSizeClass = computed(() => {
+  let sizeClass = 'text-base'
+
+  if (props.featured) {
+    sizeClass = 'text-xl md:text-2xl'
+  }
+
+  return sizeClass
+})
+
+const bodyMarginClass = computed(() => {
+  let marginClass = 'mt-4'
+
+  if (props.featured) {
+    marginClass = ''
+  }
+
+  return marginClass
 })
 </script>
 
@@ -99,7 +152,7 @@ const actionText = computed(() => {
     >
       <div
         class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line/50"
-        :class="placeholderBgClass"
+        :class="categoryMeta.coverBgClass"
       >
         <img
           v-if="props.item.cover"
@@ -117,7 +170,7 @@ const actionText = computed(() => {
       <div class="flex min-w-0 flex-1 flex-col py-0.5">
         <span
           class="inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium"
-          :class="badgeClass"
+          :class="categoryMeta.badgeClass"
         >
           {{ props.item.category }}
         </span>
@@ -154,9 +207,7 @@ const actionText = computed(() => {
       :is="linkTag"
       v-bind="linkProps"
       class="flex h-full"
-      :class="props.row
-        ? 'flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between'
-        : (props.featured ? 'flex-col gap-6 p-6 md:flex-row md:items-center' : 'flex-col p-5')"
+      :class="cardLayoutClass"
     >
       <template v-if="props.row">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-6">
@@ -173,7 +224,7 @@ const actionText = computed(() => {
             <div class="mt-2.5 flex flex-wrap items-center gap-2">
               <span
                 class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-                :class="badgeClass"
+                :class="categoryMeta.badgeClass"
               >
                 {{ props.item.category }}
               </span>
@@ -185,11 +236,8 @@ const actionText = computed(() => {
         </div>
         <span class="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-navy sm:self-center">
           <span>{{ actionText }}</span>
-          <span
-            aria-hidden="true"
-            :class="isExternal ? '' : 'transition-transform group-hover:translate-x-0.5'"
-          >
-            {{ isExternal ? '↗' : '→' }}
+          <span aria-hidden="true" :class="actionSymbolClass">
+            {{ actionSymbol }}
           </span>
         </span>
       </template>
@@ -197,10 +245,7 @@ const actionText = computed(() => {
       <template v-else>
         <div
           class="flex items-center justify-center overflow-hidden rounded-xl border border-line/60"
-          :class="[
-            placeholderBgClass,
-            props.featured ? 'aspect-[16/10] w-full shrink-0 md:w-80' : 'aspect-[16/10] w-full'
-          ]"
+          :class="[categoryMeta.coverBgClass, coverSizeClass]"
         >
           <img
             v-if="props.item.cover"
@@ -216,13 +261,13 @@ const actionText = computed(() => {
           </div>
         </div>
 
-        <div class="flex flex-1 flex-col" :class="props.featured ? '' : 'mt-4'">
+        <div class="flex flex-1 flex-col" :class="bodyMarginClass">
           <div class="flex flex-wrap items-center gap-2.5">
             <span
               class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-              :class="badgeClass"
+              :class="categoryMeta.badgeClass"
             >
-              {{ props.featured ? `精選文章 · ${props.item.category}` : props.item.category }}
+              {{ categoryLabel }}
             </span>
             <span class="text-xs text-navy-muted">{{ displayDate }}</span>
             <span v-if="metaLabel" class="text-xs text-navy-muted">
@@ -230,10 +275,7 @@ const actionText = computed(() => {
             </span>
           </div>
 
-          <h3
-            class="mt-3 font-semibold leading-snug text-navy"
-            :class="props.featured ? 'text-xl md:text-2xl' : 'text-base'"
-          >
+          <h3 class="mt-3 font-semibold leading-snug text-navy" :class="titleSizeClass">
             {{ props.item.title }}
           </h3>
 
@@ -246,11 +288,8 @@ const actionText = computed(() => {
 
           <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-navy">
             <span>{{ actionText }}</span>
-            <span
-              aria-hidden="true"
-              :class="isExternal ? '' : 'transition-transform group-hover:translate-x-0.5'"
-            >
-              {{ isExternal ? '↗' : '→' }}
+            <span aria-hidden="true" :class="actionSymbolClass">
+              {{ actionSymbol }}
             </span>
           </span>
         </div>

@@ -40,7 +40,7 @@
 
 全站統一 Header：`Agnes Kao.`、`Work`、`Writing`、`About`、`Search`。
 
-- **Home (`/`)**：Hero（字標 + 簡短網站介紹 + 雙 CTA）→ Selected Works（`homeFeatured: true`，依 `order` 排序，1×3）→ Latest Writing → About Preview → Contact。
+- **Home (`/`)**：Hero（字標 + 雙 CTA + 幾何主視覺 SVG）→ Selected Works（`homeFeatured: true`，依 `order` 排序，1×3 橫式淡彩卡）→ Career Experience（4 階段橫向時間軸）→ Latest Writing（1×3 精簡橫式）→ About Preview（半透明卡片；不另設獨立 Contact 區塊）。
 - **Work 列表 (`/work`)**：精選區（`workFeatured: true`，2×3）；分類篩選 `category`（`web-design` → `01｜Web Design`、`frontend` → `02｜Frontend`、`personal-projects` → `03｜Personal Projects`，外加 `All Projects`）；下方 Timeline（`workFeatured: false`）。
 - **Work 詳情 (`/work/[slug]`)**：`hasDetail: true` 時可進入，呈現年份、角色、技術棧、狀態、封面圖、內文 `##` 區塊（標題不加數字編號；桌面版左窄右寬約 1:2，第二個區塊固定為架構／核心貢獻並置於右側寬欄，第一、三個區塊疊於左欄，第四個起橫跨整列置於下方；`<1024px` 為單欄）與預留的 `relatedWriting`。
 - **Writing 列表 (`/writing`)**：分類 `All`、`AI 協作`、`技術筆記`、`工具探索`、`個人隨筆`；年份分組垂直列表、無分頁；自適應排版（`≤3` 篇大卡片，`≥4` 篇頂部置頂精選卡）；封面圖僅限列表卡片。

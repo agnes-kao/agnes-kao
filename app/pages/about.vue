@@ -30,7 +30,7 @@ const experienceItems = [
     title: '個人產品與 AI 協作',
     tag: 'Personal Projects',
     tagClass: 'bg-soft-yellow text-navy',
-    dotClass: 'bg-[#dfb663]',
+    dotClass: 'bg-accent-yellow',
     summary: '探索需求規劃、原型設計與全端實作，開發 CoverMap、Meowgic Snap 等個人專案，並持續優化 AI 協作工作流。'
   },
   {
@@ -38,7 +38,7 @@ const experienceItems = [
     title: '前端工程師',
     tag: '一零四人力銀行',
     tagClass: 'bg-soft-green text-navy',
-    dotClass: 'bg-[#78b895]',
+    dotClass: 'bg-accent-green',
     summary: '參與招募管理（VIP）產品核心模組開發、後台系統重構與履歷點數分配功能。'
   },
   {
@@ -46,7 +46,7 @@ const experienceItems = [
     title: '前端工程師',
     tag: '系統與數據平台專案',
     tagClass: 'bg-explorer-blue text-navy',
-    dotClass: 'bg-[#7aa7df]',
+    dotClass: 'bg-accent-blue',
     summary: '從 0 到 1 建置印尼稅務系統 TaxBI、證書管理系統 CodeCert 與 LuckyDraw 開獎管理介面。'
   },
   {
@@ -54,7 +54,7 @@ const experienceItems = [
     title: '網頁設計與多媒體視覺設計',
     tag: 'Design & Web',
     tagClass: 'bg-coral text-navy',
-    dotClass: 'bg-[#d9a490]',
+    dotClass: 'bg-accent-coral-soft',
     summary: '累積品牌視覺、網站版面與互動介面設計經驗，建立對字體、色彩、版面與響應式設計的敏感度。'
   }
 ]
@@ -86,17 +86,17 @@ const interestItems = [
   {
     title: '產品與工具實驗',
     description: '把日常遇到的重複流程或痛點整理成小工具，從小範圍 MVP 開始驗證。',
-    dotClass: 'bg-[#78b895]'
+    dotClass: 'bg-accent-green'
   },
   {
     title: '文字與日常觀察',
     description: '透過技術筆記與隨筆紀錄開發脈絡、問題排查過程與工具探索心得。',
-    dotClass: 'bg-[#dfb663]'
+    dotClass: 'bg-accent-yellow'
   },
   {
     title: '技術與架構閱讀',
     description: '持續關注前端架構、設計系統與 AI 協作流程的實務整理與演進。',
-    dotClass: 'bg-[#a993d2]'
+    dotClass: 'bg-accent-purple'
   }
 ]
 </script>
@@ -147,7 +147,7 @@ const interestItems = [
 
         <div class="mt-6 flex flex-wrap items-center gap-2.5">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-ivory/70 px-3.5 py-1.5 text-xs font-medium text-navy">
-            <svg class="h-3.5 w-3.5 text-[#d97b66]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="h-3.5 w-3.5 text-accent-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
@@ -157,10 +157,7 @@ const interestItems = [
             :href="`mailto:${SITE_CONTACT_EMAIL}`"
             class="inline-flex items-center gap-1.5 rounded-full border border-line bg-ivory/70 px-3.5 py-1.5 text-xs font-medium text-navy transition-colors hover:border-navy/40 hover:bg-white"
           >
-            <svg class="h-3.5 w-3.5 text-navy-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m3 7 9 6 9-6" />
-            </svg>
+            <SocialIcon name="mail" size-class="h-3.5 w-3.5 text-navy-muted" />
             <span>{{ SITE_CONTACT_EMAIL }}</span>
           </a>
           <a
@@ -169,9 +166,7 @@ const interestItems = [
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1.5 rounded-full border border-line bg-ivory/70 px-3.5 py-1.5 text-xs font-medium text-navy transition-colors hover:border-navy/40 hover:bg-white"
           >
-            <svg class="h-3.5 w-3.5 text-navy-muted" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" />
-            </svg>
+            <SocialIcon name="github" size-class="h-3.5 w-3.5 text-navy-muted" />
             <span>GitHub</span>
             <span aria-hidden="true" class="text-navy-muted">↗</span>
           </a>
@@ -204,13 +199,7 @@ const interestItems = [
 
     <!-- 02 Career Journey (open vertical timeline directly on Warm Ivory canvas) -->
     <section class="mt-14">
-      <div class="mb-6 flex items-center gap-3">
-        <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
-        <h2 class="text-lg font-bold text-navy md:text-xl">
-          職涯歷程
-          <span class="ml-1.5 text-sm font-normal text-navy-muted">Career Journey</span>
-        </h2>
-      </div>
+      <SectionHeading title="職涯歷程" subtitle="Career Journey" />
 
       <ol class="space-y-6">
         <li
@@ -257,13 +246,7 @@ const interestItems = [
 
     <!-- 03 Skills & Tools (2x2 Grid) -->
     <section class="mt-14">
-      <div class="mb-6 flex items-center gap-3">
-        <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
-        <h2 class="text-lg font-bold text-navy md:text-xl">
-          專業技能
-          <span class="ml-1.5 text-sm font-normal text-navy-muted">Skills &amp; Tools</span>
-        </h2>
-      </div>
+      <SectionHeading title="專業技能" subtitle="Skills & Tools" />
 
       <div class="grid gap-5 md:grid-cols-2">
         <div
@@ -290,13 +273,7 @@ const interestItems = [
 
     <!-- 04 Focus & Interests (3 Columns) -->
     <section class="mt-14">
-      <div class="mb-6 flex items-center gap-3">
-        <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
-        <h2 class="text-lg font-bold text-navy md:text-xl">
-          關注與探索
-          <span class="ml-1.5 text-sm font-normal text-navy-muted">Interests</span>
-        </h2>
-      </div>
+      <SectionHeading title="關注與探索" subtitle="Interests" />
 
       <div class="grid gap-5 md:grid-cols-3">
         <div
