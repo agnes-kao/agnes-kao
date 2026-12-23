@@ -15,7 +15,10 @@ summary: "從瀏覽器本地 PWA（幫你算兌 Money Snap）演進至 Nuxt 4 + 
 cover: "/images/projects/meowgic-snap.png"
 demoUrl: "https://meowgic-snap.agnes-kao.cc"
 repoUrl: ""
-relatedWriting: []
+relatedWriting:
+  - "money-snap-v040-workflow"
+  - "money-snap-v040-context"
+  - "money-snap-v010"
 ---
 
 ## 01｜產品理念與背景痛點

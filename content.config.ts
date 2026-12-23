@@ -37,6 +37,7 @@ export default defineContentConfig({
         summary: z.string().default(''),
         cover: z.string().default(''),
         tags: z.array(z.string()).default([]),
+        externalUrl: z.string().default(''),
         relatedWork: z.array(z.string()).default([])
       })
     })

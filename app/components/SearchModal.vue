@@ -124,19 +124,31 @@ function handleClose(): void {
               Writing
             </h3>
             <div v-if="matchedWriting.length > 0" class="space-y-1.5">
-              <NuxtLink
-                v-for="item in matchedWriting"
-                :key="item.slug"
-                :to="`/writing/${item.slug}`"
-                class="block rounded-xl px-3 py-2.5 transition-colors hover:bg-ivory"
-                @click="handleClose"
-              >
-                <p class="text-sm font-medium text-navy">{{ item.title }}</p>
-                <p class="mt-0.5 line-clamp-1 text-xs text-navy-muted">{{ item.summary }}</p>
-              </NuxtLink>
+              <template v-for="item in matchedWriting" :key="item.slug">
+                <a
+                  v-if="item.externalUrl"
+                  :href="item.externalUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block rounded-xl px-3 py-2.5 transition-colors hover:bg-ivory"
+                  @click="handleClose"
+                >
+                  <p class="text-sm font-medium text-navy">{{ item.title }} ↗</p>
+                  <p class="mt-0.5 line-clamp-1 text-xs text-navy-muted">{{ item.summary }}</p>
+                </a>
+                <NuxtLink
+                  v-else
+                  :to="`/writing/${item.slug}`"
+                  class="block rounded-xl px-3 py-2.5 transition-colors hover:bg-ivory"
+                  @click="handleClose"
+                >
+                  <p class="text-sm font-medium text-navy">{{ item.title }}</p>
+                  <p class="mt-0.5 line-clamp-1 text-xs text-navy-muted">{{ item.summary }}</p>
+                </NuxtLink>
+              </template>
             </div>
             <p v-else class="px-3 py-2 text-xs text-navy-muted">
-              目前尚未有文章。
+              沒有符合的文章。
             </p>
           </section>
         </div>
