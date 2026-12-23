@@ -1,0 +1,181 @@
+<script setup lang="ts">
+import {
+  WORK_CATEGORIES,
+  getStartYear,
+  getWorkCategoryMeta,
+  type WorkCategory
+} from '~/utils/site'
+
+useSeoMeta({
+  title: 'Work — Agnes Kao.',
+  description: '網頁設計、前端開發與個人專案的累積軌跡。'
+})
+
+const selectedCategory = ref<WorkCategory>('all')
+const sortDirection = ref<'desc' | 'asc'>('desc')
+
+const { data: allWorks } = await useAsyncData('work-list', () =>
+  queryCollection('work').order('order', 'ASC').all()
+)
+
+const filteredFeatured = computed(() => {
+  const list = (allWorks.value ?? []).filter(item => item.workFeatured)
+  let filtered = list
+
+  if (selectedCategory.value !== 'all') {
+    filtered = list.filter(item => item.category === selectedCategory.value)
+  }
+
+  const sorted = [...filtered].sort((a, b) => {
+    const yearA = getStartYear(a.year)
+    const yearB = getStartYear(b.year)
+    let diff = a.order - b.order
+
+    if (yearA !== yearB) {
+      diff = sortDirection.value === 'desc' ? yearB - yearA : yearA - yearB
+    }
+
+    return diff
+  })
+
+  return sorted
+})
+
+const timelineItems = computed(() => {
+  const list = (allWorks.value ?? []).filter(item => !item.workFeatured)
+  let filtered = list
+
+  if (selectedCategory.value !== 'all') {
+    filtered = list.filter(item => item.category === selectedCategory.value)
+  }
+
+  const sorted = [...filtered].sort((a, b) => {
+    const yearA = getStartYear(a.year)
+    const yearB = getStartYear(b.year)
+    let diff = a.order - b.order
+
+    if (yearA !== yearB) {
+      diff = sortDirection.value === 'desc' ? yearB - yearA : yearA - yearB
+    }
+
+    return diff
+  })
+
+  return sorted
+})
+
+function selectCategory(category: WorkCategory): void {
+  selectedCategory.value = category
+}
+
+function toggleSortDirection(): void {
+  sortDirection.value = sortDirection.value === 'desc' ? 'asc' : 'desc'
+}
+</script>
+
+<template>
+  <div class="mx-auto max-w-6xl px-6 pb-20 pt-14 md:px-10 md:pt-20">
+    <!-- Page Heading -->
+    <header class="pb-10">
+      <h1 class="text-4xl font-bold tracking-tight text-navy md:text-5xl">
+        Work
+      </h1>
+      <p class="mt-3 text-base text-navy-muted">
+        網站設計、前端開發與個人專案的累積軌跡。
+      </p>
+    </header>
+
+    <!-- Filters & Sort -->
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          v-for="option in WORK_CATEGORIES"
+          :key="option.value"
+          type="button"
+          class="rounded-full border px-4 py-1.5 text-xs font-medium transition-all md:text-sm"
+          :class="selectedCategory === option.value
+            ? option.badgeClass
+            : 'border-line bg-white text-navy-muted hover:border-navy/30 hover:text-navy'"
+          @click="selectCategory(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-1.5 text-xs font-medium text-navy transition-colors hover:border-navy/30"
+        @click="toggleSortDirection"
+      >
+        <span>依時間排序</span>
+        <span aria-hidden="true">{{ sortDirection === 'desc' ? '↓' : '↑' }}</span>
+      </button>
+    </div>
+
+    <!-- Featured Works (2x3) -->
+    <section v-if="filteredFeatured.length > 0">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <WorkCard
+          v-for="item in filteredFeatured"
+          :key="item.slug"
+          :item="item"
+        />
+      </div>
+    </section>
+    <section
+      v-else
+      class="rounded-2xl border border-dashed border-line bg-white/60 px-6 py-12 text-center"
+    >
+      <p class="text-sm text-navy-muted">
+        此分類目前尚未收錄精選專案。
+      </p>
+    </section>
+
+    <!-- Timeline (workFeatured: false) -->
+    <section v-if="timelineItems.length > 0" class="mt-16">
+      <div class="mb-6 flex items-center gap-3">
+        <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
+        <h2 class="text-lg font-bold text-navy">
+          更多經歷與作品
+          <span class="ml-1.5 text-sm font-normal text-navy-muted">Timeline</span>
+        </h2>
+      </div>
+
+      <ul class="divide-y divide-line rounded-2xl border border-line bg-white">
+        <li
+          v-for="item in timelineItems"
+          :key="item.slug"
+          class="flex flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+            <span class="w-24 shrink-0 text-xs font-medium text-navy-muted">
+              {{ item.year }}
+            </span>
+            <div>
+              <NuxtLink
+                v-if="item.hasDetail"
+                :to="`/work/${item.slug}`"
+                class="text-sm font-semibold text-navy underline decoration-line underline-offset-4 transition-colors hover:decoration-navy"
+              >
+                {{ item.title }}
+              </NuxtLink>
+              <p v-else class="text-sm font-semibold text-navy">
+                {{ item.title }}
+              </p>
+              <p v-if="item.summary" class="mt-1 text-xs leading-relaxed text-navy-muted">
+                {{ item.summary }}
+              </p>
+            </div>
+          </div>
+
+          <span
+            class="inline-flex w-fit shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
+            :class="getWorkCategoryMeta(item.category).badgeClass"
+          >
+            {{ getWorkCategoryMeta(item.category).shortLabel }}
+          </span>
+        </li>
+      </ul>
+    </section>
+  </div>
+</template>
