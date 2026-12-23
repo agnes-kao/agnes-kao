@@ -82,7 +82,7 @@ function getCategoryLabel(category: string): string {
 </script>
 
 <template>
-  <div class="mx-auto max-w-5xl px-6 pb-20 pt-14 md:px-10 md:pt-20">
+  <div class="mx-auto max-w-6xl px-6 pb-20 pt-14 md:px-10 md:pt-20">
     <header class="relative pb-10">
       <h1 class="text-4xl font-bold tracking-tight text-navy md:text-5xl">
         Writing

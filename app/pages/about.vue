@@ -23,7 +23,7 @@ const experienceItems = [
 </script>
 
 <template>
-  <div class="mx-auto max-w-4xl px-6 pb-20 pt-14 md:px-10 md:pt-20">
+  <div class="mx-auto max-w-6xl px-6 pb-20 pt-14 md:px-10 md:pt-20">
     <!-- AK. Geometric Badge + Intro -->
     <section class="flex flex-col gap-8 sm:flex-row sm:items-center">
       <div

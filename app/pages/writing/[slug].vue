@@ -81,7 +81,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <article v-if="post" class="mx-auto max-w-5xl px-6 pb-20 pt-10 md:px-10 md:pt-14">
+  <article v-if="post" class="mx-auto max-w-6xl px-6 pb-20 pt-10 md:px-10 md:pt-14">
     <NuxtLink
       to="/writing"
       class="inline-flex items-center gap-1.5 text-sm text-navy-muted transition-colors hover:text-navy"
