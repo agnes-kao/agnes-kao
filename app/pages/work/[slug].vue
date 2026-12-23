@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getWorkCategoryMeta, getWritingCategoryClass } from '~/utils/site'
+import { getWorkCategoryMeta, getWorkCoverBgClass } from '~/utils/site'
 
 interface MinimarkSection {
   title: string
@@ -45,17 +45,9 @@ const categoryMeta = computed(() =>
   getWorkCategoryMeta(project.value?.category ?? 'all')
 )
 
-const coverBgClass = computed(() => {
-  let className = 'bg-soft-yellow'
-
-  if (project.value?.category === 'web-design') {
-    className = 'bg-explorer-blue'
-  } else if (project.value?.category === 'frontend') {
-    className = 'bg-soft-green'
-  }
-
-  return className
-})
+const coverBgClass = computed(() =>
+  getWorkCoverBgClass(project.value?.category ?? 'all')
+)
 
 const sectionThemes: Array<{
   accentClass: string
@@ -445,7 +437,7 @@ useSeoMeta({
       </div>
     </section>
 
-    <!-- Related Writing (matching work_detail.jpeg horizontal white card) -->
+    <!-- Related Writing (reusing WritingCard row mode) -->
     <section
       v-if="relatedPosts.length > 0"
       class="mt-14"
@@ -455,62 +447,12 @@ useSeoMeta({
         <span class="ml-1.5 text-sm font-normal text-navy-muted">Related Writing</span>
       </h2>
       <div class="space-y-3">
-        <template v-for="post in relatedPosts" :key="post.slug">
-          <a
-            v-if="post.externalUrl"
-            :href="post.externalUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex flex-col justify-between gap-3 rounded-2xl border border-line bg-white px-6 py-5 transition-all hover:border-navy/25 sm:flex-row sm:items-center"
-          >
-            <div>
-              <h3 class="text-sm font-semibold text-navy group-hover:underline group-hover:decoration-line group-hover:underline-offset-4 md:text-base">
-                {{ post.title }}
-              </h3>
-              <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span
-                  class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-                  :class="getWritingCategoryClass(post.category)"
-                >
-                  {{ post.category }}
-                </span>
-                <span class="rounded-full bg-ivory px-2.5 py-0.5 text-xs text-navy-muted">
-                  外部文章
-                </span>
-                <span class="text-xs text-navy-muted">{{ post.date.replace(/-/g, '/') }}</span>
-              </div>
-            </div>
-            <span class="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-navy md:text-sm">
-              <span>前往閱讀</span>
-              <span aria-hidden="true">↗</span>
-            </span>
-          </a>
-
-          <NuxtLink
-            v-else
-            :to="`/writing/${post.slug}`"
-            class="group flex flex-col justify-between gap-3 rounded-2xl border border-line bg-white px-6 py-5 transition-all hover:border-navy/25 sm:flex-row sm:items-center"
-          >
-            <div>
-              <h3 class="text-sm font-semibold text-navy group-hover:underline group-hover:decoration-line group-hover:underline-offset-4 md:text-base">
-                {{ post.title }}
-              </h3>
-              <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span
-                  class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-                  :class="getWritingCategoryClass(post.category)"
-                >
-                  {{ post.category }}
-                </span>
-                <span class="text-xs text-navy-muted">{{ post.date.replace(/-/g, '/') }}</span>
-              </div>
-            </div>
-            <span class="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-navy md:text-sm">
-              <span>閱讀文章</span>
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
-            </span>
-          </NuxtLink>
-        </template>
+        <WritingCard
+          v-for="post in relatedPosts"
+          :key="post.slug"
+          :item="post"
+          row
+        />
       </div>
     </section>
   </article>

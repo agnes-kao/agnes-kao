@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getWritingCategoryClass } from '~/utils/site'
+import { formatDisplayDate, getWritingCategoryClass } from '~/utils/site'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug ?? ''))
@@ -22,7 +22,7 @@ const badgeClass = computed(() =>
   getWritingCategoryClass(post.value?.category ?? '')
 )
 
-const displayDate = computed(() => (post.value?.date ?? '').replace(/-/g, '.'))
+const displayDate = computed(() => formatDisplayDate(post.value?.date ?? ''))
 
 const tocLinks = computed(() => post.value?.body?.toc?.links ?? [])
 

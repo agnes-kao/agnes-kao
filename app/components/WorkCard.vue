@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getWorkCategoryMeta } from '~/utils/site'
+import { getWorkCategoryMeta, getWorkCoverBgClass } from '~/utils/site'
 
 interface WorkCardItem {
   title: string
@@ -17,18 +17,7 @@ const props = defineProps<{
 }>()
 
 const categoryMeta = computed(() => getWorkCategoryMeta(props.item.category))
-
-const placeholderBgClass = computed(() => {
-  let className = 'bg-soft-yellow'
-
-  if (props.item.category === 'web-design') {
-    className = 'bg-explorer-blue'
-  } else if (props.item.category === 'frontend') {
-    className = 'bg-soft-green'
-  }
-
-  return className
-})
+const placeholderBgClass = computed(() => getWorkCoverBgClass(props.item.category))
 </script>
 
 <template>

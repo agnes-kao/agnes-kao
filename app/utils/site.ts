@@ -74,6 +74,23 @@ export function getWritingCategoryClass(category: string): string {
   return className
 }
 
+export function getWorkCoverBgClass(category: string): string {
+  let className = 'bg-soft-yellow'
+
+  if (category === 'web-design') {
+    className = 'bg-explorer-blue'
+  } else if (category === 'frontend') {
+    className = 'bg-soft-green'
+  }
+
+  return className
+}
+
+export function formatDisplayDate(dateText: string): string {
+  const formatted = dateText.replace(/-/g, '.')
+  return formatted
+}
+
 export function getStartYear(yearText: string): number {
   const match = yearText.match(/\d{4}/)
   let parsedYear = 0
