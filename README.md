@@ -1,16 +1,20 @@
-## Hi there 👋
+# Agnes Kao.
 
-<!--
-**agnes-kao/agnes-kao** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+網頁設計、前端開發、個人專案與技術筆記。
 
-Here are some ideas to get you started:
+- **Website**：[agnes-kao.cc](https://agnes-kao.cc)
+- **Email**：[contact@agnes-kao.cc](mailto:contact@agnes-kao.cc)
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Selected Projects
+
+| Project | Description | Status |
+| --- | --- | --- |
+| [拾財探集 Mapfolio · CoverMap](https://mapfolio-cover.agnes-kao.cc) | 保單視覺化與 AI 辨識系統，將繁雜的保險條款轉化為直覺的保障圖鑑。 | 已上線 |
+| [神機喵算 Meowgic Snap](https://meowgic-snap.agnes-kao.cc) | 從本地 PWA（幫你算兌 Money Snap）演進至 Nuxt 4 + Supabase 的現金面額與對帳工具。 | 已上線 |
+| 預約簿 Bookdex | 場館與健身工作室預約 SaaS 平台，主導前端架構、頁面分類與設計規範制定。 | 開發中 |
+
+## Focus
+
+- Frontend Engineering（Vue / Nuxt、TypeScript、Tailwind CSS）
+- Web & UI/UX Design
+- AI-assisted Development Workflow
