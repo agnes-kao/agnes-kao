@@ -285,7 +285,7 @@ useSeoMeta({
         <img
           :src="project.heroImage"
           :alt="project.title"
-          class="w-full object-cover"
+          class="mx-auto object-cover"
         >
       </div>
     </div>
