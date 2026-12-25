@@ -10,7 +10,7 @@ hasDetail: true
 status: "已上線"
 role: ["產品規劃", "視覺識別", "前端架構"]
 company: "個人專案"
-tags: ["Vue", "Cloudflare Pages", "Workers AI", "Design System"]
+tags: ["Vue", "Cloudflare Pages", "Workers AI", "Design System", "Claude Design", "Claude Code", "Gemini", "ChatGPT",]
 summary: "保單視覺化與 AI 辨識系統，將繁雜的保險條款轉化為直覺的保障圖鑑。"
 cover: "/images/projects/mapfolio-cover.png"
 demoUrl: "https://mapfolio-cover.agnes-kao.cc"
