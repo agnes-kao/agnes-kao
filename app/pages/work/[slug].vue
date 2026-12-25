@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getWorkCategoryMeta, getWorkCoverBgClass } from '~/utils/site'
+import { getWorkCategoryMeta } from '~/utils/site'
 
 interface MinimarkSection {
   title: string
@@ -43,10 +43,6 @@ const relatedPosts = computed(() => {
 
 const categoryMeta = computed(() =>
   getWorkCategoryMeta(project.value?.category ?? 'all')
-)
-
-const coverBgClass = computed(() =>
-  getWorkCoverBgClass(project.value?.category ?? 'all')
 )
 
 const sectionThemes: Array<{
@@ -280,27 +276,20 @@ useSeoMeta({
       </dl>
     </header>
 
-    <!-- Full-width Cover Showcase Frame -->
+    <!-- Full-width Hero Showcase Frame (hidden when heroImage is empty) -->
     <div
+      v-if="project.heroImage"
       class="mt-8 overflow-hidden rounded-2xl border border-line bg-white p-2.5 md:p-3"
     >
-      <div
-        class="overflow-hidden rounded-xl border border-line/60"
-        :class="project.cover ? 'bg-ivory' : `${coverBgClass} flex aspect-[16/8] items-center justify-center`"
-      >
+      <div class="overflow-hidden rounded-xl border border-line/60 bg-ivory">
         <img
-          v-if="project.cover"
-          :src="project.cover"
+          :src="project.heroImage"
           :alt="project.title"
           class="w-full object-cover"
         >
-        <div v-else class="relative flex h-24 w-24 items-center justify-center" aria-hidden="true">
-          <span class="absolute -left-5 top-2 h-14 w-14 rounded-full bg-white/80" />
-          <span class="relative h-16 w-16 rounded-2xl border border-navy/15 bg-white/95" />
-          <span class="absolute -bottom-2 -right-4 h-8 w-8 rounded-md bg-navy/15" />
-        </div>
       </div>
     </div>
+
 
     <!-- Modular Case Study Section Cards (desktop: narrow side stack + wide main column) -->
     <section

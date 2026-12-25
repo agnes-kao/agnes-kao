@@ -19,7 +19,8 @@ export default defineContentConfig({
         company: z.string().default(''),
         tags: z.array(z.string()).default([]),
         summary: z.string().default(''),
-        cover: z.string().default(''),
+        cover: z.string().optional().default(''),
+        heroImage: z.string().optional().default(''),
         demoUrl: z.string().default(''),
         repoUrl: z.string().default(''),
         relatedWriting: z.array(z.string()).default([])
