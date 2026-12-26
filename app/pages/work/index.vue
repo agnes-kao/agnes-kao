@@ -45,6 +45,11 @@ function filterAndSortWorks(isFeatured: boolean) {
 const filteredFeatured = computed(() => filterAndSortWorks(true))
 const timelineItems = computed(() => filterAndSortWorks(false))
 
+const timelineSectionClass = computed(() => {
+  const marginClass = filteredFeatured.value.length > 0 ? 'mt-16' : 'mt-2'
+  return marginClass
+})
+
 const sortArrow = computed(() => {
   const arrow = sortDirection.value === 'desc' ? '↓' : '↑'
   return arrow
@@ -126,7 +131,7 @@ function toggleSortDirection(): void {
       </div>
     </section>
     <section
-      v-else
+      v-else-if="timelineItems.length === 0"
       class="rounded-2xl border border-dashed border-line bg-white/60 px-6 py-12 text-center"
     >
       <p class="text-sm text-navy-muted">
@@ -135,7 +140,10 @@ function toggleSortDirection(): void {
     </section>
 
     <!-- Timeline (workFeatured: false) -->
-    <section v-if="timelineItems.length > 0" class="mt-16">
+    <section
+      v-if="timelineItems.length > 0"
+      :class="timelineSectionClass"
+    >
       <SectionHeading title="更多經歷與作品" subtitle="Timeline" />
 
       <ul class="divide-y divide-line rounded-2xl border border-line bg-white">
