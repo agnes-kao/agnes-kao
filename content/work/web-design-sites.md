@@ -25,7 +25,7 @@ relatedWriting: []
 不同類型的網站各自面對不同的資訊密度與閱讀目標：內容平台需要在大量文章、分類與廣告版位之間維持清楚的視覺動線；企業官網則需要在有限篇幅內建立品牌信任感與明確的聯絡轉換路徑。
 
 ## 核心設計與實作重點
-- **大型營運平台視覺與改版**：負責 WalkerLand、JapanWalker 與 POPO 等平台的版面視覺設計，調整資訊層級與閱讀節奏，讓高密度內容在不同頁面間維持一致的瀏覽體驗。
+- **大型營運平台視覺與改版**：大型營運平台視覺、改版與維護：參與 WalkerLand 與 JapanWalker 的版面視覺設計，以及愛逛街、POPO 與起點中文網台灣分站的網站改版及頁面維護，讓高密度內容在不同頻道間維持一致的瀏覽體驗。
 - **企業官網風格定調**：針對科技、生活與品牌客戶的需求，規劃對應的色彩、字級與圖文版型，呈現品牌定位並引導訪客快速掌握核心服務。
 - **RWD 響應式佈局與跨裝置測試**：配合行動裝置瀏覽趨勢規劃響應式版面，並執行跨瀏覽器與跨裝置相容性測試，降低不同螢幕尺寸下的破版與閱讀落差。
 - **UI/UX 介面優化**：在設計與實作交界階段同步檢視操作流程與視覺細節，確保介面不只好看，也能兼顧實際操作順暢度。
@@ -61,7 +61,7 @@ relatedWriting: []
 </div>
 
 ### 說走就走，去日本旅行吧！（台灣角川 2017/05–2018/02）
-負責 **Japan Walker** 情報頻道網站頁面設計與介面風格規劃，依照需求整合、制定並維護 HTML 與 CSS 網頁設計規範，讓高密度的旅遊情報與地圖索引維持清楚的視覺層級。
+負責 **JapanWalker** 情報頻道網站頁面設計與介面風格規劃，依照需求整合、制定並維護 HTML 與 CSS 網頁設計規範，讓高密度的旅遊情報與地圖索引維持清楚的視覺層級。
 
 <div class="gallery-grid gallery-4 gallery-portrait mb-8">
   <figure>
@@ -120,7 +120,7 @@ relatedWriting: []
   </figure>
 </div>
 
-### 愛逛街 — 台灣站及馬來西亞站（嚮網科技 2013/06–2015/05）
+### iGuang 愛逛街 — 台灣站及馬來西亞站（嚮網科技 2013/06–2015/05）
 整合、規劃並維護 HTML 與 CSS 網頁規範及跨平台樣式，配合網站改版執行 **RWD 響應式設計**、SEO 內容優化與多裝置相容性測試；開發 O2O 商家櫥窗前後台、搜尋列表、活動頁與功能區塊 iframe，並製作網站推廣視覺影片。
 
 <div class="gallery-grid gallery-2 gallery-landscape mb-8">
@@ -180,8 +180,9 @@ relatedWriting: []
   </figure>
 </div>
 
-### 凌尚照明 Luxsent（星炫 2010/04–2012/02）
-訂定品牌視覺識別系統（VI），並負責企業官方網站的視覺設計與前端開發，從標誌概念、色彩規範一路延伸至產品規格頁面與實體通路包裝。
+<h3 id="luxsent">凌尚照明 Luxsent（星炫 2010/04–2012/02）</h3>
+
+訂定品牌視覺識別系統（VI），並負責企業官方網站的視覺設計與前端開發，從首頁導覽、品牌理念與應用情境一路規劃至產品光電規格頁面。品牌識別與實體通路包裝請見 [品牌識別與平面延伸 — 凌尚照明 →](/work/web-design-branding#luxsent)。
 
 <div class="gallery-grid gallery-2 gallery-landscape mb-8">
   <figure>
@@ -191,27 +192,28 @@ relatedWriting: []
     <figcaption>官方網站首頁視覺與導覽架構</figcaption>
   </figure>
   <figure>
+    <a href="/images/projects/detail/web-design-sites/luxsent-2.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/web-design-sites/luxsent-2.jpg" alt="Luxsent About 品牌理念與燈泡結構圖解" loading="lazy">
+    </a>
+    <figcaption>About — 品牌理念與燈泡結構圖解</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/web-design-sites/luxsent-4.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/web-design-sites/luxsent-4.jpg" alt="Luxsent Application 戶外應用案例與影片" loading="lazy">
+    </a>
+    <figcaption>Application — 戶外應用影片與情境案例</figcaption>
+  </figure>
+  <figure>
     <a href="/images/projects/detail/web-design-sites/luxsent-7.jpg" target="_blank" rel="noopener noreferrer">
       <img src="/images/projects/detail/web-design-sites/luxsent-7.jpg" alt="Luxsent 產品詳情與光電規格表" loading="lazy">
     </a>
     <figcaption>產品詳情與光電規格表頁面</figcaption>
   </figure>
-  <figure>
-    <a href="/images/projects/detail/web-design-sites/luxsent-12.jpg" target="_blank" rel="noopener noreferrer">
-      <img src="/images/projects/detail/web-design-sites/luxsent-12.jpg" alt="Luxsent 品牌識別標誌意義與色彩規範" loading="lazy">
-    </a>
-    <figcaption>視覺識別系統（VI）標誌意義與色彩規範</figcaption>
-  </figure>
-  <figure>
-    <a href="/images/projects/detail/web-design-sites/luxsent-14.jpg" target="_blank" rel="noopener noreferrer">
-      <img src="/images/projects/detail/web-design-sites/luxsent-14.jpg" alt="Luxsent LED 燈泡實體通路包裝實拍" loading="lazy">
-    </a>
-    <figcaption>實體通路產品包裝延伸實拍</figcaption>
-  </figure>
 </div>
 
-### 醫碩科技 eSoft（星炫 2010/04–2012/02）
-考量後台可彈性增設與修改的功能需求並呼應企業理念，規劃網站架構與設計頁面交付程式開發；同時執行產品所附說明書與醫用口罩包裝設計。
+<h3 id="esoft">醫碩科技 eSoft（星炫 2010/04–2012/02）</h3>
+
+考量後台可彈性增設與修改的功能需求並呼應企業理念，規劃網站架構與設計頁面交付程式開發。口罩包裝與產品說明書延伸請見 [品牌識別與平面延伸 — 醫碩科技 →](/work/web-design-branding#esoft)。
 
 <div class="gallery-grid gallery-2 gallery-landscape">
   <figure>
@@ -225,17 +227,5 @@ relatedWriting: []
       <img src="/images/projects/detail/web-design-sites/esoft-2.jpg" alt="醫碩科技 關於醫碩內頁" loading="lazy">
     </a>
     <figcaption>關於醫碩內頁與雙層導覽配置</figcaption>
-  </figure>
-  <figure class="gallery-contain">
-    <a href="/images/projects/detail/web-design-sites/esoft-6.jpg" target="_blank" rel="noopener noreferrer">
-      <img src="/images/projects/detail/web-design-sites/esoft-6.jpg" alt="藍鷹牌 NP-12P 高效能醫用活性碳口罩包裝設計" loading="lazy">
-    </a>
-    <figcaption>NP-12P 醫用活性碳口罩包裝設計</figcaption>
-  </figure>
-  <figure class="gallery-contain">
-    <a href="/images/projects/detail/web-design-sites/esoft-10.jpg" target="_blank" rel="noopener noreferrer">
-      <img src="/images/projects/detail/web-design-sites/esoft-10.jpg" alt="ATG-1515 逃生防火毯產品說明書設計" loading="lazy">
-    </a>
-    <figcaption>ATG-1515 逃生防火毯產品說明書設計</figcaption>
   </figure>
 </div>
