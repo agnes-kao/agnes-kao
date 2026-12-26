@@ -9,7 +9,7 @@ order: 7
 hasDetail: true
 status: "團隊專案（專案已停止開發）"
 role: ["前端工程師"]
-company: "酷堤康科技有限公司"
+company: "酷堤康科技股份有限公司"
 tags: ["Vue 3", "Vue 2", "Quasar", "Composition API", "Node.js", "Google Maps API", "Tokopedia", "OAuth", "vue-advanced-cropper", "CSV"]
 summary: "整合通訊應用營運與權限管理的中控後台，將分散的功能操作與資料庫設定收斂為一致的網頁管理介面。"
 cover: ""
@@ -19,7 +19,7 @@ relatedWriting: []
 ---
 
 ## 專案背景與痛點
-中控管理後台由兩套系統組成，服務的對象與要解決的問題各不相同：
+任職於**酷堤康科技股份有限公司**期間參與的中控管理後台由兩套系統組成，服務的對象與要解決的問題各不相同：
 
 - **IndoChat 功能管理系統**：供後台人員集中管理 IndoChat APP 的用戶、廣告版位、地標、推播、貼圖與商品。部分功能原本以 Vue 2 寫在權限管理系統中，搬遷時需面對文件遺漏、接手同仁負責的項目與時程壓力；既有文件與 API 又是以 APP 使用者端為出發點，不能直接照搬成網頁後台的操作。
 - **權限管理系統**：OAuth 的 Client 與 Scope 資料原本仰賴後端人員手動操作資料庫，因此由後端發起需求，改以介面完成設定。
