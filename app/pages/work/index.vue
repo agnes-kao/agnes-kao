@@ -132,16 +132,19 @@ function toggleSortDirection(): void {
       </div>
     </section>
     <section
-      v-else
+      v-else-if="timelineItems.length === 0"
       class="rounded-2xl border border-dashed border-line bg-white/60 px-6 py-12 text-center"
     >
       <p class="text-sm text-navy-muted">
-        此分類目前尚未收錄精選專案。
+        此分類目前尚未收錄作品。
       </p>
     </section>
 
     <!-- Timeline (workFeatured: false) -->
-    <section v-if="timelineItems.length > 0" class="mt-16">
+    <section
+      v-if="timelineItems.length > 0"
+      :class="filteredFeatured.length > 0 ? 'mt-16' : 'mt-2'"
+    >
       <div class="mb-6 flex items-center gap-3">
         <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
         <h2 class="text-lg font-bold text-navy">
