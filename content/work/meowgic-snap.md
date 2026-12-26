@@ -11,7 +11,7 @@ status: "已上線"
 role: ["產品規劃", "UI/UX", "全端開發"]
 company: "個人專案"
 tags: ["Nuxt 4", "Tailwind CSS", "Shadcn Vue", "Supabase", "Resend", "Cloudflare Pages", "Claude Code", "Copilot", "ChatGPT", "Gemini"]
-summary: "從瀏覽器本地 PWA（幫你算兌 Money Snap）演進至 Nuxt 4 + Supabase 的現金面額與對帳工具。"
+summary: "為現金發薪設計的面額拆解與對帳工具，將繁瑣的換鈔計算轉化為防錯、可回查的發薪流程。"
 cover: "/images/projects/meowgic-snap.png"
 demoUrl: "https://meowgic-snap.agnes-kao.cc"
 repoUrl: ""

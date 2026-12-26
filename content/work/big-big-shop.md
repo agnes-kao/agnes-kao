@@ -11,7 +11,7 @@ status: "團隊專案（專案已整併／停運）"
 role: ["前端工程師"]
 company: "紅鬍子數位有限公司"
 tags: ["Vue 1", "Vue CLI 3", "Axios", "RESTful API", "Stripe API", "GTM", "Google Maps API", "Scrum"]
-summary: "於紅鬍子數位有限公司期間，主要負責香港電商網站 big big shop（Vue.js 1.0）介面優化、搜尋與購物車改版及 Stripe 金流介接，並協助 Boutir 自動化物流訂單追蹤與 CLUB Travel 搜尋列表開發。"
+summary: "香港電商核心流程改版與跨地專案協作，在既有服務穩定運作下優化搜尋、購物車與多裝置瀏覽體驗。"
 cover: ""
 heroImage: ""
 demoUrl: ""

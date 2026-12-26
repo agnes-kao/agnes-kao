@@ -11,7 +11,7 @@ status: "團隊專案（去識別化展示）"
 role: ["前端工程師"]
 company: "一零四資訊科技股份有限公司"
 tags: ["Vue 3", "Quasar", "Jest", "Storybook", "Agile"]
-summary: "參與招募管理（VIP）產品核心模組開發，涵蓋加值自動預約、獵頭與派遣履歷點數分配及後台系統漸進式重構。"
+summary: "企業級招募管理平台的前端開發與維護，將招募加值預約與履歷點數分配等複雜操作轉化為清晰的互動流程。"
 cover: "/images/projects/104-vip.png"
 demoUrl: ""
 repoUrl: ""

@@ -11,7 +11,7 @@ status: "已上線"
 role: ["需求訪談", "設計規範", "前端架構"]
 company: "協作專案"
 tags: ["Claude Design", "Claude Code", "Copilot", "ChatGPT", "React", "TypeScript", "Ant Design", "FastAPI", "Docker"]
-summary: "健身工作室與美容美體店的預約 SaaS 平台，主導前端架構、頁面分類與設計規範制定。"
+summary: "專為健身工作室與美容美體店打造的預約管理平台，將課程、堂數與排程整合為直覺的日常營運流程。"
 cover: "/images/projects/bookdex.png"
 demoUrl: "https://bookdex.cc"
 repoUrl: ""
