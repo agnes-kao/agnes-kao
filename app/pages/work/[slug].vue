@@ -152,23 +152,17 @@ const MAIN_SECTION_INDEX = 1
 // 第四個區塊起屬於補充資訊，橫跨整列放在最下方，避免左欄疊得比右欄長太多
 const FULL_SECTION_START_INDEX = 3
 
-const hasMainSection = computed(() => contentSections.value.length > MAIN_SECTION_INDEX)
-
-// 最後一列用 1fr 吸收右欄多出的高度，避免左欄短卡之間被撐開
-const sectionGridRows = computed(() => {
-  const splitCount = Math.min(contentSections.value.length, FULL_SECTION_START_INDEX)
-  const sideCount = Math.max(splitCount - 1, 1)
-  const rows = [...Array<string>(sideCount - 1).fill('auto'), '1fr'].join(' ')
-  return rows
-})
+const hasMainSection = computed(() => contentSections.value.length > 2)
 
 function getSectionLayoutClass(index: number): string {
-  let layoutClass = 'section-side'
+  let layoutClass = 'section-full'
 
-  if (index === MAIN_SECTION_INDEX) {
+  if (index === 0) {
+    layoutClass = 'section-pair-left'
+  } else if (index === MAIN_SECTION_INDEX) {
     layoutClass = 'section-main'
-  } else if (index >= FULL_SECTION_START_INDEX) {
-    layoutClass = 'section-full'
+  } else if (index === 2) {
+    layoutClass = 'section-pair-right'
   }
 
   return layoutClass
@@ -384,9 +378,8 @@ useSeoMeta({
     <!-- Modular Case Study Section Cards (desktop: narrow side stack + wide main column) -->
     <section
       v-if="contentSections.length > 0"
-      class="section-grid mt-8 grid items-start gap-6"
+      class="section-grid mt-8 grid items-stretch gap-6"
       :class="{ 'has-main': hasMainSection }"
-      :style="{ '--section-rows': sectionGridRows }"
       @click="handleContentClick"
     >
       <div
@@ -583,17 +576,22 @@ useSeoMeta({
 <style scoped>
 @media (min-width: 1024px) {
   .section-grid.has-main {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    grid-template-rows: var(--section-rows);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .has-main .section-side {
+  .has-main .section-pair-left {
     grid-column: 1;
+    grid-row: 1;
+  }
+
+  .has-main .section-pair-right {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .has-main .section-main {
-    grid-column: 2;
-    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .has-main .section-full {
