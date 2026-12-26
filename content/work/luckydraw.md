@@ -9,7 +9,7 @@ order: 10
 hasDetail: true
 status: "團隊專案（專案已停止開發）"
 role: ["前端工程師"]
-company: "酷堤康科技有限公司"
+company: "酷堤康科技股份有限公司"
 tags: ["React", "Lottie", "APP 實機測試"]
 summary: "APP 內建抽獎輪盤活動的前端調整，聚焦於轉動節奏、動畫呈現與實際手機操作體驗的驗證。"
 cover: ""
@@ -21,7 +21,7 @@ relatedWriting: []
 ---
 
 ## 專案背景
-LuckyDraw 是 IndoChat APP 內的抽獎輪盤活動。使用者掃描交易明細上的 SID9 代碼，符合消費門檻即可獲得遊玩次數，轉動輪盤抽取 ChatPoint 點數。
+LuckyDraw 是任職於**酷堤康科技股份有限公司**期間參與的 IndoChat APP 內抽獎輪盤活動。使用者掃描交易明細上的 SID9 代碼，符合消費門檻即可獲得遊玩次數，轉動輪盤抽取 ChatPoint 點數。
 
 專案最初由技術主管以 React 建置，後續由我接手，負責調整輪盤與動畫效果。
 

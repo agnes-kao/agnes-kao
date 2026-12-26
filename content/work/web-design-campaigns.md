@@ -59,8 +59,8 @@ relatedWriting: []
   </figure>
 </div>
 
-### 我在世界閱讀日，已讀 Book 回。（台灣角川 2017/03–2017/05）
-負責一頁式網站設計與 **RWD 自適應開發**，執行首屏 **CSS3 動畫**製作，將設計 PSD 轉換為 HTML、CSS、JavaScript 與 jQuery 框架頁面，完成多裝置瀏覽器相容測試並與後端工程師一同參與專案討論。
+### 我在世界閱讀日，已讀 Book 回。（台灣角川 2017/05–2018/02）
+負責一頁式網站設計與 **RWD 響應式開發**，執行首屏 **CSS3 動畫**製作，將設計 PSD 轉換為 HTML、CSS、JavaScript 與 jQuery 框架頁面，完成多裝置瀏覽器相容測試並與後端工程師一同參與專案討論。
 
 <div class="gallery-grid gallery-2 gallery-landscape mb-8">
   <figure class="gallery-contain">
@@ -90,7 +90,7 @@ relatedWriting: []
 </div>
 
 ### 淘寶贊社團 社團讚淘寶（嚮網科技 2013/06–2015/05）
-負責活動視覺設計、Banner 製作與多螢裝置網站開發，執行 **RWD 自適應設計**及各種裝置與瀏覽器相容測試。
+負責活動視覺設計、Banner 製作與多螢裝置網站開發，執行 **RWD 響應式設計**及各種裝置與瀏覽器相容測試。
 
 <div class="gallery-grid gallery-2 gallery-landscape mb-8">
   <figure>
