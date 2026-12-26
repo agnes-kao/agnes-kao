@@ -13,6 +13,8 @@ company: "酷堤康科技有限公司"
 tags: ["React", "Lottie", "APP 實機測試"]
 summary: "接手技術主管建置的 React 專案，調整 IndoChat APP 內的抽獎輪盤與 Lottie 動畫效果，並於手機 APP 進行實機測試。"
 cover: ""
+heroVideo: "/videos/luckydraw-demo.mp4"
+heroPoster: "/images/projects/detail/luckydraw/luckydraw-poster.jpg"
 demoUrl: ""
 repoUrl: ""
 relatedWriting: []
@@ -31,3 +33,4 @@ LuckyDraw 是 IndoChat APP 內的抽獎輪盤活動。使用者掃描交易明�
 
 ## 成果與反思
 輪盤的體驗取決於轉動與動畫的節奏，只在電腦瀏覽器上檢查並不足夠，最終仍要回到使用者實際操作的手機 APP 中驗證。這個專案也讓我在 Vue 之外，累積了接手 React 專案與整合 Lottie 動畫的經驗。
+

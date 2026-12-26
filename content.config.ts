@@ -21,6 +21,8 @@ export default defineContentConfig({
         summary: z.string().default(''),
         cover: z.string().optional().default(''),
         heroImage: z.string().optional().default(''),
+        heroVideo: z.string().optional().default(''),
+        heroPoster: z.string().optional().default(''),
         demoUrl: z.string().default(''),
         repoUrl: z.string().default(''),
         relatedWriting: z.array(z.string()).default([])
