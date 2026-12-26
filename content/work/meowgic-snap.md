@@ -41,3 +41,76 @@ heroImage: "/images/projects/detail/meowgic-snap/hero.png"
 相較於初代 Money Snap 幾乎將畫面與技術交由 AI 執行來快速驗證流程，重構為 Meowgic Snap 除了挑戰更完整的全端架構，也刻意投入時間調校操作上的過渡動畫與介面細節，去掉 AI 生成介面的制式感，讓工具用起來更有人味。
 
 同時，這個專案也改變了我與 AI 協作的方式：不急著寫程式，而是先釐清真正的使用者與 MVP 範疇，將共識寫進 PRD、開發規格書、Design Tokens 與專案指令（Instructions），再交由 AI 依規則逐步實作。把「希望 AI 記住的工作習慣」直接寫進專案，讓跨工具與跨對話都能接上最新狀態；也讓我更確認，AI 能快速產出第一版，但真正影響工具好不好用的，依然是人對流程防錯、使用情境與細節的把關。
+
+## 關鍵畫面與品牌視覺演進
+### 產品核心介面（Light 橘白貓／Dark 黑貓）
+<div class="gallery-grid gallery-2 gallery-landscape mb-8">
+  <figure>
+    <a href="/images/projects/detail/meowgic-snap/meowgic-snap-1.png" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/meowgic-snap/meowgic-snap-1.png" alt="Meowgic Snap Dark 黑貓主題首頁與空白狀態" loading="lazy">
+    </a>
+    <figcaption>首頁輸入與空白狀態（Dark 黑貓主題）</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/meowgic-snap/meowgic-snap-3.png" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/meowgic-snap/meowgic-snap-3.png" alt="Meowgic Snap 紀錄頁與現金面額拆解" loading="lazy">
+    </a>
+    <figcaption>紀錄頁 — 區間篩選與現金面額拆解</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/meowgic-snap/meowgic-snap-4.png" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/meowgic-snap/meowgic-snap-4.png" alt="Meowgic Snap 紀錄頁客製化日期選擇器" loading="lazy">
+    </a>
+    <figcaption>紀錄頁 — 客製化自訂日期選擇器</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/meowgic-snap/meowgic-snap-2.png" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/meowgic-snap/meowgic-snap-2.png" alt="Meowgic Snap 設定頁面額開關與防呆提醒" loading="lazy">
+    </a>
+    <figcaption>設定頁 — 面額開關與防呆提醒</figcaption>
+  </figure>
+</div>
+
+### 品牌視覺演進（Money Snap → Meowgic Snap）
+<div class="gallery-grid gallery-3 gallery-landscape mb-8">
+  <figure class="gallery-contain">
+    <a href="/images/projects/detail/meowgic-snap/money-snap-1.png" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/meowgic-snap/money-snap-1.png" alt="初代 Money Snap 幫你算兌圖示 v1" loading="lazy">
+    </a>
+    <figcaption>Money Snap（幫你算兌）圖示 v1</figcaption>
+  </figure>
+  <figure class="gallery-contain">
+    <a href="/images/projects/detail/meowgic-snap/money-snap-2.png" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/meowgic-snap/money-snap-2.png" alt="Money Snap 幫你算兌圖示 v2" loading="lazy">
+    </a>
+    <figcaption>Money Snap（幫你算兌）圖示 v2</figcaption>
+  </figure>
+  <figure class="gallery-contain">
+    <a href="/images/projects/detail/meowgic-snap/meowgic-snap-icon.svg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/meowgic-snap/meowgic-snap-icon.svg" alt="神機喵算 Meowgic Snap 三貓計算機主標誌" loading="lazy">
+    </a>
+    <figcaption>Meowgic Snap（神機喵算）主標誌</figcaption>
+  </figure>
+</div>
+
+### 標準字與設計規範
+<div class="gallery-grid gallery-3 gallery-landscape">
+  <figure class="gallery-contain">
+    <a href="/images/projects/detail/meowgic-snap/meowgic-snap-wordmark-zh.svg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/meowgic-snap/meowgic-snap-wordmark-zh.svg" alt="神機喵算中文標準字" loading="lazy">
+    </a>
+    <figcaption>中文標準字 — 神機喵算</figcaption>
+  </figure>
+  <figure class="gallery-contain">
+    <a href="/images/projects/detail/meowgic-snap/meowgic-snap-wordmark-en.svg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/meowgic-snap/meowgic-snap-wordmark-en.svg" alt="Meowgic Snap 英文標準字" loading="lazy">
+    </a>
+    <figcaption>英文標準字 — Meowgic Snap</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/meowgic-snap/meowgic-snap-design-guide.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/meowgic-snap/meowgic-snap-design-guide.jpg" alt="神機喵算設計規範：軟萌肉球 v1.0" loading="lazy">
+    </a>
+    <figcaption>設計規範 v1.0（軟萌肉球，點擊放大檢視全頁）</figcaption>
+  </figure>
+</div>

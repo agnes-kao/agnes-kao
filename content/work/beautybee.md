@@ -40,4 +40,44 @@ relatedWriting: []
 ## 成果與反思
 這個專案讓我完整參與了社群平台從 Vue SPA 演進至 Nuxt 2 SSR 的架構重構，也累積了網頁與 Native APP 透過 Schema 協定及 WebView 銜接的實務經驗。
 
-相較於單純完成頁面開發，更關鍵的收穫是理解跨職能協作如何靠系統化機制降低摩擦——透過 Storybook、ESLint、共用樣式與 Jira 任務拆分，讓設計、前後端、APP、QA 與 SRE 都能在同一個基準上推進，並藉著與 SRE 協作建立對自動化發佈流程的整體認識。
+相較於單純完成頁面開發，更關鍵的收穫是理解跨職能協作如何靠系統化機制降低摩擦——透過 Storybook、ESLint、共用樣式與 Jira 任務拆分，讓設計、前後端、APP、QA 與 SRE 都能在同一個基準上推進，並藉著與 SRE 協作建立對自動化發布流程的整體認識。
+
+## 關鍵畫面展示
+<div class="gallery-grid gallery-3 gallery-landscape">
+  <figure>
+    <a href="/images/projects/detail/beautybee/beautybee-2.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/beautybee/beautybee-2.jpg" alt="BeautyBee 登入頁與第三方登入" loading="lazy">
+    </a>
+    <figcaption>登入頁 — Google／Facebook 第三方登入串接</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/beautybee/beautybee-4.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/beautybee/beautybee-4.jpg" alt="BeautyBee 註冊興趣主題選擇" loading="lazy">
+    </a>
+    <figcaption>新用戶引導 — 興趣主題選擇</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/beautybee/beautybee-6.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/beautybee/beautybee-6.jpg" alt="BeautyBee 社群首頁瀑布流" loading="lazy">
+    </a>
+    <figcaption>社群探索首頁 — 內容瀑布流與推薦欄</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/beautybee/beautybee-8.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/beautybee/beautybee-8.jpg" alt="BeautyBee 個人主頁與貼文牆" loading="lazy">
+    </a>
+    <figcaption>個人主頁 — 貼文牆與追蹤資訊</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/beautybee/beautybee-12.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/beautybee/beautybee-12.jpg" alt="BeautyBee 搜尋結果頁" loading="lazy">
+    </a>
+    <figcaption>關鍵字搜尋結果頁</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/beautybee/beautybee-13.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/beautybee/beautybee-13.jpg" alt="BeautyBee 主題標籤專頁" loading="lazy">
+    </a>
+    <figcaption>話題標籤專頁</figcaption>
+  </figure>
+</div>

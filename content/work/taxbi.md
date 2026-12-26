@@ -31,3 +31,43 @@ heroImage: "/images/projects/detail/taxbi/hero.png"
 
 ## 跨團隊協作與收穫
 在雙週敏捷迭代節奏下，穩定與 PM、UI 設計師（Figma）、後端工程師（Swagger）及 QA（Jira / Confluence）配合推進需求；另曾與 APP 團隊協作，透過 Deep Link 的 Schema 協定實現由網頁端直接開啟行動裝置 APP 的跨端流程。這段經驗強化了我從數據視覺化、彈性看板設定到報表匯出的前端實作能力。
+
+## 關鍵畫面展示
+<div class="gallery-grid gallery-3 gallery-landscape">
+  <figure>
+    <a href="/images/projects/detail/taxbi/taxbi-2.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/taxbi/taxbi-2.jpg" alt="TaxBI SMARTAX Government 登入頁" loading="lazy">
+    </a>
+    <figcaption>SMARTAX Government 登入頁</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/taxbi/taxbi-8.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/taxbi/taxbi-8.jpg" alt="TaxBI 總覽儀表板與區域稅收趨勢圖" loading="lazy">
+    </a>
+    <figcaption>總覽儀表板 — 地圖與稅收趨勢圖表</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/taxbi/taxbi-13.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/taxbi/taxbi-13.jpg" alt="TaxBI 數據列表與欄位篩選面板" loading="lazy">
+    </a>
+    <figcaption>稅務數據列表與欄位篩選</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/taxbi/taxbi-16.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/taxbi/taxbi-16.jpg" alt="TaxBI CSV 匯入彈窗" loading="lazy">
+    </a>
+    <figcaption>CSV 資料匯入流程</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/taxbi/taxbi-29.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/taxbi/taxbi-29.jpg" alt="TaxBI 明細詳情與單據狀態檢視" loading="lazy">
+    </a>
+    <figcaption>明細詳情與單據審核狀態</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/taxbi/taxbi-30.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/taxbi/taxbi-30.jpg" alt="TaxBI 每月帳單統計頁面" loading="lazy">
+    </a>
+    <figcaption>每月帳單統計與分區彙總</figcaption>
+  </figure>
+</div>

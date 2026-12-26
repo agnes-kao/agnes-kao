@@ -32,3 +32,43 @@ relatedWriting: []
 
 ## 跨職能協作與經驗沉澱
 與後端（Swagger）、UI 設計師（Figma）、PM 與 QA（Jira / Confluence）協作完成從 0 到 1 的系統交付。這段經驗除了累積複雜表單與軟硬體整合的實戰能力，也讓我在專案期間開始協助帶領新進資淺前端工程師，透過問題排除、技術交流與實務經驗分享，把個人排查問題的方式轉化為團隊可用的經驗。
+
+## 關鍵畫面展示
+<div class="gallery-grid gallery-3 gallery-landscape">
+  <figure>
+    <a href="/images/projects/detail/codecert/codecert-1.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/codecert/codecert-1.jpg" alt="CodeCert 系統登入頁" loading="lazy">
+    </a>
+    <figcaption>系統登入頁（Company ID 與驗證碼）</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/codecert/codecert-3.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/codecert/codecert-3.jpg" alt="CodeCert 帳號與角色權限管理" loading="lazy">
+    </a>
+    <figcaption>帳號與角色權限管理列表</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/codecert/codecert-14.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/codecert/codecert-14.jpg" alt="CodeCert 步驟式動態表單建立憑證" loading="lazy">
+    </a>
+    <figcaption>建立憑證 — 步驟式動態表單</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/codecert/codecert-10.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/codecert/codecert-10.jpg" alt="CodeCert 憑證預覽與核准審核" loading="lazy">
+    </a>
+    <figcaption>憑證預覽與審核（Approve / Reject）</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/codecert/codecert-16.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/codecert/codecert-16.jpg" alt="CodeCert CSV 批次匯入流程" loading="lazy">
+    </a>
+    <figcaption>CSV 批次匯入流程（Import File）</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/codecert/codecert-18.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/codecert/codecert-18.jpg" alt="CodeCert 批次列印進度彈窗" loading="lazy">
+    </a>
+    <figcaption>批次列印 — Electron.js 印表機串接</figcaption>
+  </figure>
+</div>

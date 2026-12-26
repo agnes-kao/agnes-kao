@@ -37,3 +37,31 @@ heroImage: "/images/projects/detail/mapfolio-cover/hero.png"
 - **為系列預留擴充槓桿**：先把 `localStorage` 命名空間、JSON 交換格式、CSS 變數與 SVG 規範定下來，後續開發 FlowMap、AssetMap、RetireMap 時不必重複造輪子，也能保持整體產品一致性。
 
 後續將沿用同一套資料交換格式與設計系統，視需求依序延伸其餘三個子模組。
+
+## 關鍵流程與視覺系統
+<div class="gallery-grid gallery-2 gallery-landscape">
+  <figure>
+    <a href="/images/projects/detail/mapfolio-cover/mapfolio-cover_1.png" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/mapfolio-cover/mapfolio-cover_1.png" alt="CoverMap 加入保單步驟 2：個資遮蔽提醒與拖放上傳區" loading="lazy">
+    </a>
+    <figcaption>加入保單（步驟 2）— 個資遮蔽提醒與截圖拖放區</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/mapfolio-cover/mapfolio-cover_2.png" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/mapfolio-cover/mapfolio-cover_2.png" alt="CoverMap 加入保單步驟 3：AI 解析進度畫面" loading="lazy">
+    </a>
+    <figcaption>AI 整理中（步驟 3）— 單張解析進度與狀態回饋</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/detail/mapfolio-cover/mapfolio-cover_3.png" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/mapfolio-cover/mapfolio-cover_3.png" alt="CoverMap 我的資料抽屜：Local-First 儲存與 JSON 備份" loading="lazy">
+    </a>
+    <figcaption>我的資料抽屜 — Local-First 本機儲存與 JSON 備份</figcaption>
+  </figure>
+  <figure class="gallery-contain">
+    <a href="/images/projects/detail/mapfolio-cover/mapfolio-system-logo.png" target="_blank" rel="noopener noreferrer">
+      <img src="/images/projects/detail/mapfolio-cover/mapfolio-system-logo.png" alt="拾財探集 Mapfolio 產品系列 Logo 定案總覽" loading="lazy">
+    </a>
+    <figcaption>Mapfolio 系列視覺識別系統（VIS）— 四大子模組標誌與主色規範</figcaption>
+  </figure>
+</div>
