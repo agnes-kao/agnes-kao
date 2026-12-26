@@ -607,10 +607,25 @@ useSeoMeta({
   font-size: 1rem;
   font-weight: 700;
   color: var(--color-navy);
+  scroll-margin-top: 6.5rem;
 }
 
 .section-prose :deep(h3:first-child) {
   margin-top: 0;
+}
+
+.section-prose :deep(p a) {
+  color: #2c5b9e;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(44, 91, 158, 0.45);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.section-prose :deep(p a:hover) {
+  color: var(--color-navy);
+  text-decoration-color: var(--color-navy);
 }
 
 .section-prose :deep(p) {
