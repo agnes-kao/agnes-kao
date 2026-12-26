@@ -11,7 +11,7 @@ status: "團隊專案（專案已停止開發）"
 role: ["前端工程師"]
 company: "酷堤康科技有限公司"
 tags: ["Vue 2", "Vue Router", "Vuex", "Element-UI", "Electron.js", "Jest", "MSW"]
-summary: "從 0 到 1 建置證書管理與核發系統，涵蓋多層級權限控管、動態表單渲染、CSV 批次匯入及 Electron.js 印表機硬體串接。"
+summary: "從 0 到 1 建置官方憑證核發與管理系統，讓跨層級審核、批次匯入到實體列印維持可控且一致。"
 cover: "/images/projects/codecert.png"
 demoUrl: ""
 repoUrl: ""

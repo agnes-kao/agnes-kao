@@ -11,7 +11,7 @@ status: "團隊專案（專案已停止開發）"
 role: ["前端工程師"]
 company: "酷堤康科技有限公司"
 tags: ["Vue 3", "Vue 2", "Quasar", "Composition API", "Node.js", "Google Maps API", "Tokopedia", "OAuth", "vue-advanced-cropper", "CSV"]
-summary: "以 Vue 3 + Quasar 從零搭建 IndoChat 中控管理後台，涵蓋用戶、廣告版位、地標、推播、貼圖與 Tokopedia 商品管理；並優化權限管理系統，將 OAuth Client 與 Scope 設定改為介面操作。"
+summary: "整合通訊應用營運與權限管理的中控後台，將分散的功能操作與資料庫設定收斂為一致的網頁管理介面。"
 cover: ""
 demoUrl: ""
 repoUrl: ""

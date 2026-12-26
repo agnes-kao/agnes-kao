@@ -11,7 +11,7 @@ status: "團隊專案（專案已停止開發）"
 role: ["前端工程師"]
 company: "酷堤康科技有限公司"
 tags: ["React", "Lottie", "APP 實機測試"]
-summary: "接手技術主管建置的 React 專案，調整 IndoChat APP 內的抽獎輪盤與 Lottie 動畫效果，並於手機 APP 進行實機測試。"
+summary: "APP 內建抽獎輪盤活動的前端調整，聚焦於轉動節奏、動畫呈現與實際手機操作體驗的驗證。"
 cover: ""
 heroVideo: "/videos/luckydraw-demo.mp4"
 heroPoster: "/images/projects/detail/luckydraw/luckydraw-poster.jpg"

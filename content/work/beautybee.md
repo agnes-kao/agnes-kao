@@ -11,7 +11,7 @@ status: "團隊專案（專案已停止開發）"
 role: ["前端工程師"]
 company: "香港商台灣邏輯媒體科技有限公司台灣分公司"
 tags: ["Vue 2", "Nuxt 2", "Vuex", "Vue Router", "Element-UI", "Storybook", "RESTful API", "WebView"]
-summary: "參與 BeautyBee 社群平台前端開發與架構演進，後期與團隊共同將 Vue SPA 重構至 Nuxt 2 SSR，並負責第三方登入、WebView／Schema 跨端串接與 Storybook 元件規範化。"
+summary: "社群平台架構升級與跨端體驗整合，兼顧網頁瀏覽、快速登入與 APP 內容銜接，並收斂團隊開發規範。"
 cover: "/images/projects/beautybee.png"
 heroImage: "/images/projects/detail/beautybee/hero.png"
 demoUrl: ""

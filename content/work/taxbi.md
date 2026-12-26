@@ -11,7 +11,7 @@ status: "團隊專案（專案已停止開發）"
 role: ["前端工程師"]
 company: "酷堤康科技有限公司"
 tags: ["Vue 2", "Vue Router", "Vuex", "Highcharts.js", "Element-UI", "CSV", "Agile"]
-summary: "參與印尼稅務數據系統 TaxBI 前端開發，負責 Highcharts 圖表整合、Customize Dashboard 動態排版與 CSV 報表匯出。"
+summary: "面向管理與業務角色的稅務數據平台，將分散的原始帳務轉化為可視化趨勢與可自訂的決策看板。"
 cover: "/images/projects/taxbi.png"
 demoUrl: ""
 repoUrl: ""
