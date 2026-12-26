@@ -11,8 +11,30 @@ useSeoMeta({
   description: '網頁設計、前端開發與個人專案的累積軌跡。'
 })
 
-const selectedCategory = ref<WorkCategory>('all')
+const route = useRoute()
+const router = useRouter()
+const lastWorkCategory = useState<WorkCategory>('work-list-category', () => 'all')
+
+function parseCategoryQuery(value: unknown): WorkCategory {
+  let category: WorkCategory = 'all'
+  if (typeof value === 'string' && WORK_CATEGORIES.some(option => option.value === value)) {
+    category = value as WorkCategory
+  }
+  return category
+}
+
+const selectedCategory = ref<WorkCategory>(parseCategoryQuery(route.query.category))
 const sortDirection = ref<'desc' | 'asc'>('desc')
+
+watch(
+  () => route.query.category,
+  (value) => {
+    const parsed = parseCategoryQuery(value)
+    selectedCategory.value = parsed
+    lastWorkCategory.value = parsed
+  },
+  { immediate: true }
+)
 
 const { data: allWorks } = await useAsyncData('work-list', () =>
   queryCollection('work').order('order', 'ASC').all()
@@ -66,6 +88,10 @@ const timelineItems = computed(() => {
 
 function selectCategory(category: WorkCategory): void {
   selectedCategory.value = category
+  lastWorkCategory.value = category
+  router.replace({
+    query: category === 'all' ? {} : { category }
+  })
 }
 
 function toggleSortDirection(): void {

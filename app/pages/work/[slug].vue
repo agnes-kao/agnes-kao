@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getWorkCategoryMeta } from '~/utils/site'
+import { getWorkCategoryMeta, type WorkCategory } from '~/utils/site'
 
 interface MinimarkSection {
   title: string
@@ -11,6 +11,12 @@ interface MinimarkSection {
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug ?? ''))
+const lastWorkCategory = useState<WorkCategory>('work-list-category', () => 'all')
+const backToWorkPath = computed(() =>
+  lastWorkCategory.value !== 'all'
+    ? `/work?category=${lastWorkCategory.value}`
+    : '/work'
+)
 
 const { data: project } = await useAsyncData(
   () => `work-detail-${slug.value}`,
@@ -253,7 +259,7 @@ useSeoMeta({
   <div v-if="project">
     <!-- Sticky back bar below SiteHeader when scrolling past H1 -->
     <StickyBackBar
-      to="/work"
+      :to="backToWorkPath"
       label="返回作品列表 Work"
       short-label="Work"
       :title="project.title"
@@ -262,7 +268,7 @@ useSeoMeta({
 
     <article class="relative mx-auto max-w-6xl px-6 pb-20 pt-2 md:px-10 md:pt-4">
       <NuxtLink
-        to="/work"
+        :to="backToWorkPath"
         class="inline-flex items-center gap-1.5 text-sm text-navy-muted transition-colors hover:text-navy"
       >
         <span aria-hidden="true">&larr;</span>
