@@ -276,13 +276,24 @@ useSeoMeta({
       </dl>
     </header>
 
-    <!-- Full-width Hero Showcase Frame (hidden when heroImage is empty) -->
+    <!-- Full-width Hero Showcase Frame (hidden when both heroVideo and heroImage are empty) -->
     <div
-      v-if="project.heroImage"
+      v-if="project.heroVideo || project.heroImage"
       class="mt-8 overflow-hidden rounded-2xl border border-line bg-white p-2.5 md:p-3"
     >
       <div class="overflow-hidden rounded-xl border border-line/60 bg-ivory">
+        <video
+          v-if="project.heroVideo"
+          :src="project.heroVideo"
+          :poster="project.heroPoster || undefined"
+          controls
+          playsinline
+          muted
+          preload="metadata"
+          class="mx-auto block max-h-[560px] w-auto max-w-full"
+        />
         <img
+          v-else
           :src="project.heroImage"
           :alt="project.title"
           class="mx-auto object-cover"
