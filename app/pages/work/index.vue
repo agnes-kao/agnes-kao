@@ -9,7 +9,7 @@ import {
 
 useSeoMeta({
   title: 'Work — Agnes Kao.',
-  description: '網頁設計、前端開發與個人專案的累積軌跡。'
+  description: '網頁設計、前端開發與實驗與協作專案的累積軌跡。'
 })
 
 const route = useRoute()
@@ -116,7 +116,7 @@ function toggleSortDirection(): void {
           Work
         </h1>
         <p class="mt-3 text-base text-navy-muted">
-          網頁設計、前端開發與個人專案的累積軌跡。
+          網頁設計、前端開發與實驗與協作專案的累積軌跡。
         </p>
       </div>
     </header>

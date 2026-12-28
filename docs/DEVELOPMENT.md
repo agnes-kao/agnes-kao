@@ -96,7 +96,7 @@ agnes-kao/
 | --- | --- | --- |
 | 首頁精選 1×3 | `homeFeatured: true` | 依 `order` 排序顯示 |
 | Work 列表精選 2×3 | `workFeatured: true` | 依 `order` 排序顯示 |
-| Work 分類篩選 | `category` | `web-design` / `frontend` / `personal-projects` |
+| Work 分類篩選 | `category` | `web-design` / `frontend` / `side-projects` |
 | Work 下方 Timeline | `workFeatured: false` | 早期接案與未展開項目 |
 | Work 內頁（Case Study） | `hasDetail: true` | 啟用詳細頁並預留 `relatedWriting` |
 

@@ -2,7 +2,7 @@
 title: "預約簿 Bookdex"
 slug: "bookdex"
 year: "2026"
-category: "frontend"
+category: "side-projects"
 homeFeatured: false
 workFeatured: true
 order: 3

@@ -1,4 +1,4 @@
-export type WorkCategory = 'all' | 'web-design' | 'frontend' | 'personal-projects'
+export type WorkCategory = 'all' | 'web-design' | 'frontend' | 'side-projects'
 
 export interface WorkCategoryOption {
   value: WorkCategory
@@ -31,9 +31,9 @@ export const WORK_CATEGORIES: WorkCategoryOption[] = [
     badgeClass: 'bg-soft-green text-navy border-soft-green'
   },
   {
-    value: 'personal-projects',
-    label: 'Personal Projects',
-    shortLabel: 'Personal Projects',
+    value: 'side-projects',
+    label: 'Side Projects',
+    shortLabel: 'Side Projects',
     badgeClass: 'bg-soft-yellow text-navy border-soft-yellow'
   },
   {

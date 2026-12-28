@@ -19,7 +19,7 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
-          content: 'Agnes Kao. — 網頁設計、前端開發、個人專案與技術筆記。'
+          content: 'Agnes Kao. — 網頁設計、前端開發、實驗與協作專案與技術筆記。'
         }
       ],
       link: [

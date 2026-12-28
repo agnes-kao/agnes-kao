@@ -2,7 +2,7 @@
 title: "拾財探集 Mapfolio · CoverMap"
 slug: "mapfolio-covermap"
 year: "2026"
-category: "personal-projects"
+category: "side-projects"
 homeFeatured: true
 workFeatured: true
 order: 1
