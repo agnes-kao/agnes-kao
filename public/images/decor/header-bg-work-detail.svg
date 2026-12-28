@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 220" fill="none">
+  <!-- Upper-right hairline architectural grid (#) -->
+  <g stroke="#192b45" stroke-opacity="0.09" stroke-width="1">
+    <path d="M620 12 V108" />
+    <path d="M648 12 V108" />
+    <path d="M676 12 V108" />
+    <path d="M592 36 H704" />
+    <path d="M592 62 H704" />
+    <path d="M592 88 H704" />
+  </g>
+
+  <!-- Subtle lower-left hairline grid -->
+  <g stroke="#192b45" stroke-opacity="0.06" stroke-width="1">
+    <path d="M24 148 V208" />
+    <path d="M52 148 V208" />
+    <path d="M0 172 H84" />
+    <path d="M0 194 H84" />
+  </g>
+
+  <!-- Pastel dots & sparkle -->
+  <circle cx="412" cy="18" r="3.5" fill="#f5d588" opacity="0.85" />
+  <circle cx="716" cy="116" r="4" fill="#9cc6b2" opacity="0.85" />
+  <circle cx="14" cy="112" r="3" fill="#9bc0e6" opacity="0.8" />
+  <path
+    d="M1050 42 C1050 47 1052 49 1057 49 C1052 49 1050 51 1050 56 C1050 51 1048 49 1043 49 C1048 49 1050 47 1050 42 Z"
+    fill="#9bc0e6"
+    opacity="0.7"
+  />
+
+  <!-- Blue & yellow double right-triangle motif -->
+  <g transform="translate(652 138)">
+    <path d="M0 30 L28 2 V30 H0 Z" fill="#c7dcf4" opacity="0.9" />
+    <path d="M8 26 L24 10 V26 H8 Z" fill="#fbedca" opacity="0.95" />
+  </g>
+
+  <!-- Right soft geometric block -->
+  <g opacity="0.65">
+    <rect x="964" y="28" width="44" height="44" rx="10" stroke="#dde0e3" stroke-width="1.2" fill="#ffffff" fill-opacity="0.4" />
+    <rect x="996" y="64" width="22" height="22" rx="6" transform="rotate(14 1007 75)" fill="#dce8f8" opacity="0.85" />
+  </g>
+</svg>

@@ -11,7 +11,7 @@ function closeSearch(): void {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-ivory text-navy">
+  <div class="min-h-screen flex flex-col text-navy">
     <SiteHeader @open-search="openSearch" />
 
     <main class="flex-1 w-full">

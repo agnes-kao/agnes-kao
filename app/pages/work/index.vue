@@ -3,7 +3,8 @@ import {
   WORK_CATEGORIES,
   getStartYear,
   getWorkCategoryMeta,
-  type WorkCategory
+  type WorkCategory,
+  type WorkCategoryOption
 } from '~/utils/site'
 
 useSeoMeta({
@@ -18,8 +19,8 @@ const { data: allWorks } = await useAsyncData('work-list', () =>
   queryCollection('work').order('order', 'ASC').all()
 )
 
-const filteredFeatured = computed(() => {
-  const list = (allWorks.value ?? []).filter(item => item.workFeatured)
+function filterAndSortWorks(isFeatured: boolean) {
+  const list = (allWorks.value ?? []).filter(item => item.workFeatured === isFeatured)
   let filtered = list
 
   if (selectedCategory.value !== 'all') {
@@ -39,30 +40,25 @@ const filteredFeatured = computed(() => {
   })
 
   return sorted
+}
+
+const filteredFeatured = computed(() => filterAndSortWorks(true))
+const timelineItems = computed(() => filterAndSortWorks(false))
+
+const sortArrow = computed(() => {
+  const arrow = sortDirection.value === 'desc' ? '↓' : '↑'
+  return arrow
 })
 
-const timelineItems = computed(() => {
-  const list = (allWorks.value ?? []).filter(item => !item.workFeatured)
-  let filtered = list
+function getCategoryButtonClass(option: WorkCategoryOption): string {
+  let className = 'border-line bg-white text-navy-muted hover:border-navy/30 hover:text-navy'
 
-  if (selectedCategory.value !== 'all') {
-    filtered = list.filter(item => item.category === selectedCategory.value)
+  if (selectedCategory.value === option.value) {
+    className = option.badgeClass
   }
 
-  const sorted = [...filtered].sort((a, b) => {
-    const yearA = getStartYear(a.year)
-    const yearB = getStartYear(b.year)
-    let diff = a.order - b.order
-
-    if (yearA !== yearB) {
-      diff = sortDirection.value === 'desc' ? yearB - yearA : yearA - yearB
-    }
-
-    return diff
-  })
-
-  return sorted
-})
+  return className
+}
 
 function selectCategory(category: WorkCategory): void {
   selectedCategory.value = category
@@ -75,14 +71,23 @@ function toggleSortDirection(): void {
 
 <template>
   <div class="mx-auto max-w-6xl px-6 pb-20 pt-14 md:px-10 md:pt-20">
-    <!-- Page Heading -->
-    <header class="pb-10">
-      <h1 class="text-4xl font-bold tracking-tight text-navy md:text-5xl">
-        Work
-      </h1>
-      <p class="mt-3 text-base text-navy-muted">
-        網站設計、前端開發與個人專案的累積軌跡。
-      </p>
+    <!-- Page Heading with exported SVG background matching work_list.jpeg -->
+    <header class="relative pb-10">
+      <img
+        src="/images/decor/header-bg-work.svg"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-8 left-0 h-44 w-full max-w-6xl select-none object-cover object-left"
+      >
+
+      <div class="relative z-10">
+        <h1 class="text-4xl font-bold tracking-tight text-navy md:text-5xl">
+          Work
+        </h1>
+        <p class="mt-3 text-base text-navy-muted">
+          網頁設計、前端開發與個人專案的累積軌跡。
+        </p>
+      </div>
     </header>
 
     <!-- Filters & Sort -->
@@ -93,9 +98,7 @@ function toggleSortDirection(): void {
           :key="option.value"
           type="button"
           class="rounded-full border px-4 py-1.5 text-xs font-medium transition-all md:text-sm"
-          :class="selectedCategory === option.value
-            ? option.badgeClass
-            : 'border-line bg-white text-navy-muted hover:border-navy/30 hover:text-navy'"
+          :class="getCategoryButtonClass(option)"
           @click="selectCategory(option.value)"
         >
           {{ option.label }}
@@ -108,7 +111,7 @@ function toggleSortDirection(): void {
         @click="toggleSortDirection"
       >
         <span>依時間排序</span>
-        <span aria-hidden="true">{{ sortDirection === 'desc' ? '↓' : '↑' }}</span>
+        <span aria-hidden="true">{{ sortArrow }}</span>
       </button>
     </div>
 
@@ -127,19 +130,13 @@ function toggleSortDirection(): void {
       class="rounded-2xl border border-dashed border-line bg-white/60 px-6 py-12 text-center"
     >
       <p class="text-sm text-navy-muted">
-        此分類目前尚未收錄精選專案。
+        此分類目前尚未收錄精選作品。
       </p>
     </section>
 
     <!-- Timeline (workFeatured: false) -->
     <section v-if="timelineItems.length > 0" class="mt-16">
-      <div class="mb-6 flex items-center gap-3">
-        <span class="h-px w-6 bg-navy/40" aria-hidden="true" />
-        <h2 class="text-lg font-bold text-navy">
-          更多經歷與作品
-          <span class="ml-1.5 text-sm font-normal text-navy-muted">Timeline</span>
-        </h2>
-      </div>
+      <SectionHeading title="更多經歷與作品" subtitle="Timeline" />
 
       <ul class="divide-y divide-line rounded-2xl border border-line bg-white">
         <li

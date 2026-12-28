@@ -1,34 +1,13 @@
 <script setup lang="ts">
-interface TocLink {
-  id: string
-  text: string
-  depth: number
-  children?: TocLink[]
-}
+import { flattenTocLinks, hasEnoughTocLinks, type TocLink } from '~/utils/site'
 
 const props = defineProps<{
   links: TocLink[]
 }>()
 
-const flatLinks = computed(() => {
-  const collected: TocLink[] = []
+const flatLinks = computed(() => flattenTocLinks(props.links))
 
-  for (const item of props.links) {
-    collected.push(item)
-    if (item.children && item.children.length > 0) {
-      for (const child of item.children) {
-        collected.push(child)
-      }
-    }
-  }
-
-  return collected
-})
-
-const shouldRender = computed(() => {
-  const hasEnoughHeadings = flatLinks.value.length >= 3
-  return hasEnoughHeadings
-})
+const shouldRender = computed(() => hasEnoughTocLinks(props.links))
 </script>
 
 <template>
@@ -55,8 +34,8 @@ const shouldRender = computed(() => {
     </details>
 
     <!-- 桌面版：側邊 sticky 目錄 -->
-    <aside class="hidden lg:block lg:w-56 lg:shrink-0">
-      <div class="sticky top-24 rounded-xl border border-line bg-white/80 p-4">
+    <aside class="hidden lg:block lg:w-56 lg:shrink-0 lg:self-stretch">
+      <div class="sticky top-32 rounded-xl border border-line bg-white/80 p-4">
         <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-navy-muted">
           目錄
         </p>
