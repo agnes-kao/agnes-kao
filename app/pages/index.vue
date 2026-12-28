@@ -109,7 +109,7 @@ const contactTopics = [
               href="#services"
               class="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
-              <span>我可以做什麼</span>
+              <span>我擅長做什麼</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
             <a
@@ -135,7 +135,7 @@ const contactTopics = [
 
     <!-- Services -->
     <section id="services" class="mx-auto scroll-mt-24 max-w-6xl px-6 py-10 md:px-10">
-      <SectionHeading title="我可以做什麼" subtitle="Services" />
+      <SectionHeading title="我擅長做什麼" subtitle="What I Do" />
 
       <div class="grid gap-5 md:grid-cols-3">
         <article
@@ -172,7 +172,7 @@ const contactTopics = [
 
     <!-- Process (4-stage timeline with colored dots) -->
     <section id="process" class="mx-auto scroll-mt-24 max-w-6xl px-6 py-12 md:px-10">
-      <SectionHeading title="怎麼一起做" subtitle="Process" margin-class="mb-8" />
+      <SectionHeading title="怎麼一起做" subtitle="How We Work" margin-class="mb-8" />
 
       <div class="relative">
         <div
