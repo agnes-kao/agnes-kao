@@ -9,7 +9,7 @@ export default defineContentConfig({
         title: z.string(),
         slug: z.string(),
         year: z.string(),
-        category: z.enum(['web-design', 'frontend', 'personal-projects']),
+        category: z.enum(['web-design', 'frontend', 'side-projects']),
         homeFeatured: z.boolean().default(false),
         workFeatured: z.boolean().default(false),
         order: z.number().default(99),

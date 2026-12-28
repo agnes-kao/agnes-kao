@@ -1,6 +1,6 @@
 # Agnes Kao.
 
-網頁設計、前端開發、個人專案與技術筆記。
+網頁設計、前端開發、實驗與協作專案與技術筆記。
 
 - **Website**：[agnes-kao.cc](https://agnes-kao.cc)
 - **Email**：[contact@agnes-kao.cc](mailto:contact@agnes-kao.cc)

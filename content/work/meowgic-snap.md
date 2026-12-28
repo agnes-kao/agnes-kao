@@ -2,7 +2,7 @@
 title: "神機喵算 Meowgic Snap"
 slug: "meowgic-snap"
 year: "2026"
-category: "personal-projects"
+category: "side-projects"
 homeFeatured: true
 workFeatured: true
 order: 2

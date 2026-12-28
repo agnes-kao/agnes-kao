@@ -49,8 +49,8 @@ function getProjectLabel(category: string): string {
     label = '01｜Web Design'
   } else if (category === 'frontend') {
     label = '02｜Frontend'
-  } else if (category === 'personal-projects') {
-    label = '03｜Personal Projects'
+  } else if (category === 'side-projects') {
+    label = '03｜Side Projects'
   }
 
   return label

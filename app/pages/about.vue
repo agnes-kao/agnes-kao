@@ -28,10 +28,10 @@ const experienceItems = [
   {
     period: '2024–現在',
     title: '個人產品與 AI 協作',
-    tag: 'Personal Projects',
+    tag: 'Side Projects',
     tagClass: 'bg-soft-yellow text-navy',
     dotClass: 'bg-accent-yellow',
-    summary: '探索需求規劃、原型設計與全端實作，開發 CoverMap、Meowgic Snap 等個人專案，並持續優化 AI 協作工作流。'
+    summary: '探索需求規劃、原型設計與全端實作，開發 CoverMap、Meowgic Snap 等實驗與協作專案，並持續優化 AI 協作工作流。'
   },
   {
     period: '2023–2026',

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useSeoMeta({
   title: 'Agnes Kao.',
-  description: '網頁設計、前端開發、個人專案與技術筆記。'
+  description: '網頁設計、前端開發、實驗與協作專案與技術筆記。'
 })
 
 const { data: featuredWorks } = await useAsyncData('home-featured-works', () =>
