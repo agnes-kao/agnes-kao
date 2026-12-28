@@ -28,23 +28,23 @@ const services = [
     title: '介面設計與設計規範',
     subtitle: 'UI / Design System',
     audience: '適合準備把想法做成產品，或畫面風格分散的團隊。',
-    description: '梳理資訊架構與操作流程，透過 Figma 與 AI 協作收斂色彩、字級與元件規範，減少設計與開發的認知落差。',
+    description: '梳理操作流程與版面層次，透過 AI 協作把色彩、字級與常用元件整理成清楚的規範，讓畫面一致，設計與開發也更好對焦。',
     cardClass: 'bg-explorer-blue/45 border-explorer-blue/80',
     dotClass: 'bg-accent-blue'
   },
   {
-    title: '前端開發與輕量全端部署',
-    subtitle: 'Frontend / BaaS',
+    title: '前端開發與輕量部署',
+    subtitle: 'Frontend / Deployment',
     audience: '適合管理後台、數據介面、形象網站與小型工具上線。',
-    description: '以 Vue / Nuxt 與 TypeScript 實作響應式介面與 API 串接，並可搭配 Supabase 或 Cloudflare Workers 完成輕量後端與自訂網域部署。',
+    description: '實作支援手機與桌機的互動介面並完成資料串接；小型專案也能一併處理基礎資料儲存、登入與網域上線。',
     cardClass: 'bg-soft-green/55 border-soft-green/90',
     dotClass: 'bg-accent-green'
   },
   {
-    title: 'MVP 原型與 AI 協作工作流',
+    title: 'MVP 試做與 AI 協作',
     subtitle: 'Prototype / AI Workflow',
     audience: '適合有初步構想、想先用小範圍驗證或建立開發規範的專案。',
-    description: '先釐清最小可行範圍，透過 AI 協作整理 PRD、Design Tokens 與專案規則（AGENTS.md / Skill），讓產出可追蹤、可交接。',
+    description: '先釐清最核心的功能範圍，搭配 AI 協助整理需求文件、設計規範與專案規則，加快試做速度，也讓後續好維護、好交接。',
     cardClass: 'bg-soft-purple/55 border-soft-purple/90',
     dotClass: 'bg-accent-purple'
   }
