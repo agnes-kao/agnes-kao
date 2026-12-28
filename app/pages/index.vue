@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { SITE_CONTACT_EMAIL } from '~/utils/site'
+
 useSeoMeta({
   title: 'Agnes Kao.',
-  description: '網頁設計、前端開發、實驗與協作專案與技術筆記。'
+  description: '網頁設計、前端開發、輕量全端部署與 AI 協作工作流。'
 })
 
 const { data: featuredWorks } = await useAsyncData('home-featured-works', () =>
@@ -21,40 +23,61 @@ const { data: latestWriting } = await useAsyncData('home-latest-writing', () =>
 const topWorks = computed(() => (featuredWorks.value ?? []).slice(0, 3))
 const recentPosts = computed(() => latestWriting.value ?? [])
 
-const careerStages = [
+const services = [
   {
-    step: '01',
-    title: '網頁設計與視覺設計',
-    description: '多媒體與網頁視覺、品牌網站',
+    title: '介面設計與設計規範',
+    subtitle: 'UI / Design System',
+    audience: '適合準備把想法做成產品，或畫面風格分散的團隊。',
+    description: '梳理資訊架構與操作流程，透過 Figma 與 AI 協作收斂色彩、字級與元件規範，減少設計與開發的認知落差。',
+    cardClass: 'bg-explorer-blue/45 border-explorer-blue/80',
     dotClass: 'bg-accent-blue'
   },
   {
-    step: '02',
-    title: '網頁設計 × 前端開發',
-    description: 'UI 實作、RWD 與前後端串接',
+    title: '前端開發與輕量全端部署',
+    subtitle: 'Frontend / BaaS',
+    audience: '適合管理後台、數據介面、形象網站與小型工具上線。',
+    description: '以 Vue / Nuxt 與 TypeScript 實作響應式介面與 API 串接，並可搭配 Supabase 或 Cloudflare Workers 完成輕量後端與自訂網域部署。',
+    cardClass: 'bg-soft-green/55 border-soft-green/90',
     dotClass: 'bg-accent-green'
   },
   {
-    step: '03',
-    title: '跨領域專案與系統開發',
-    description: '企業後台、TaxBI 與 CodeCert',
-    dotClass: 'bg-accent-yellow'
-  },
-  {
-    step: '04',
-    title: '個人產品與 AI 協作',
-    description: 'Nuxt 全端開發、AI 協作工作流',
+    title: 'MVP 原型與 AI 協作工作流',
+    subtitle: 'Prototype / AI Workflow',
+    audience: '適合有初步構想、想先用小範圍驗證或建立開發規範的專案。',
+    description: '先釐清最小可行範圍，透過 AI 協作整理 PRD、Design Tokens 與專案規則（AGENTS.md / Skill），讓產出可追蹤、可交接。',
+    cardClass: 'bg-soft-purple/55 border-soft-purple/90',
     dotClass: 'bg-accent-purple'
   }
 ]
 
-const aboutSkills = [
-  'Vue / Nuxt',
-  'UI/UX',
-  'AI Workflow',
-  'Design System',
-  'TypeScript',
-  'Tailwind CSS'
+const processSteps = [
+  {
+    title: '釐清問題與範圍',
+    description: '盤點使用者、現有流程與優先順序，確認先做什麼、不做什麼。',
+    dotClass: 'bg-accent-blue'
+  },
+  {
+    title: '設計規範與原型',
+    description: '整理資訊架構、畫面原型與共用規範，動手開發前先對齊共識。',
+    dotClass: 'bg-accent-green'
+  },
+  {
+    title: '開發與整合驗證',
+    description: '依規格實作介面與功能，搭配 AI 協作與自動檢查，邊做邊調整細節。',
+    dotClass: 'bg-accent-yellow'
+  },
+  {
+    title: '交付與文件化',
+    description: '提供可維護的程式碼、規範文件與設計同步，方便團隊或 AI 接手。',
+    dotClass: 'bg-accent-purple'
+  }
+]
+
+const contactTopics = [
+  '介面與設計規範',
+  '網站與後台開發',
+  'MVP 試做與上線',
+  'AI 協作流程'
 ]
 </script>
 
@@ -82,20 +105,20 @@ const aboutSkills = [
             Agnes Kao.
           </h1>
           <div class="mt-9 flex flex-wrap items-center gap-3">
-            <NuxtLink
-              to="/work"
+            <a
+              href="#services"
               class="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
-              <span>探索我的作品</span>
+              <span>我可以做什麼</span>
               <span aria-hidden="true">&rarr;</span>
-            </NuxtLink>
-            <NuxtLink
-              to="/about"
+            </a>
+            <a
+              :href="`mailto:${SITE_CONTACT_EMAIL}`"
               class="inline-flex items-center gap-2 rounded-full border border-navy/30 bg-white/80 px-6 py-2.5 text-sm font-medium text-navy transition-colors hover:border-navy hover:bg-white"
             >
-              <span>關於我</span>
+              <span>我們聊聊</span>
               <span aria-hidden="true">&rarr;</span>
-            </NuxtLink>
+            </a>
           </div>
         </div>
 
@@ -107,6 +130,85 @@ const aboutSkills = [
             class="h-auto w-full max-w-[460px] select-none"
           >
         </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="mx-auto scroll-mt-24 max-w-6xl px-6 py-10 md:px-10">
+      <SectionHeading title="我可以做什麼" subtitle="Services" />
+
+      <div class="grid gap-5 md:grid-cols-3">
+        <article
+          v-for="service in services"
+          :key="service.title"
+          class="flex flex-col rounded-2xl border p-6 transition-all hover:-translate-y-0.5 hover:border-navy/20"
+          :class="service.cardClass"
+        >
+          <div class="flex items-center gap-2">
+            <span
+              class="h-2.5 w-2.5 shrink-0 rounded-full"
+              :class="service.dotClass"
+              aria-hidden="true"
+            />
+            <span class="text-xs font-medium text-navy-muted">
+              {{ service.subtitle }}
+            </span>
+          </div>
+
+          <h3 class="mt-3 text-base font-bold text-navy md:text-lg">
+            {{ service.title }}
+          </h3>
+
+          <p class="mt-2 text-xs font-medium leading-relaxed text-navy/80">
+            {{ service.audience }}
+          </p>
+
+          <p class="mt-2.5 flex-1 text-sm leading-relaxed text-navy-muted">
+            {{ service.description }}
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Process (4-stage timeline with colored dots) -->
+    <section id="process" class="mx-auto scroll-mt-24 max-w-6xl px-6 py-12 md:px-10">
+      <SectionHeading title="怎麼一起做" subtitle="Process" margin-class="mb-8" />
+
+      <div class="relative">
+        <div
+          class="pointer-events-none absolute left-[12.5%] right-[12.5%] top-2.5 hidden h-px bg-line md:block"
+          aria-hidden="true"
+        />
+
+        <ol class="flex flex-col md:grid md:grid-cols-4 md:gap-5">
+          <li
+            v-for="stage in processSteps"
+            :key="stage.title"
+            class="group relative flex items-stretch gap-4 md:flex-col md:items-center md:gap-0 md:text-center"
+          >
+            <div
+              class="flex flex-col items-center md:block"
+              aria-hidden="true"
+            >
+              <div class="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white shadow-xs ring-1 ring-line/80">
+                <span
+                  class="h-2.5 w-2.5 rounded-full"
+                  :class="stage.dotClass"
+                />
+              </div>
+              <span class="w-px flex-1 bg-line group-last:hidden md:hidden" />
+            </div>
+
+            <div class="pb-7 group-last:pb-0 md:pb-0">
+              <h3 class="text-sm font-bold leading-5 text-navy md:mt-4 md:text-[15px]">
+                {{ stage.title }}
+              </h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-navy-muted">
+                {{ stage.description }}
+              </p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -134,52 +236,7 @@ const aboutSkills = [
       </div>
     </section>
 
-    <!-- Career Experience (4-stage horizontal timeline matching home.jpeg) -->
-    <section class="mx-auto max-w-6xl px-6 py-12 md:px-10">
-      <SectionHeading title="工作經歷" subtitle="Career Experience" margin-class="mb-8">
-        <template #action>
-          <NuxtLink
-            to="/about"
-            class="inline-flex items-center gap-1 text-xs font-semibold text-navy-muted transition-colors hover:text-navy md:text-sm"
-          >
-            <span>完整經歷</span>
-            <span aria-hidden="true">&rarr;</span>
-          </NuxtLink>
-        </template>
-      </SectionHeading>
-
-      <div class="relative">
-        <div
-          class="pointer-events-none absolute left-[12.5%] right-[12.5%] top-5 hidden h-px bg-line md:block"
-          aria-hidden="true"
-        />
-
-        <ol class="grid gap-8 md:grid-cols-4 md:gap-5">
-          <li
-            v-for="stage in careerStages"
-            :key="stage.step"
-            class="relative flex flex-col items-start md:items-center md:text-center"
-          >
-            <div class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/90 text-xs font-bold tracking-wider text-navy shadow-xs">
-              {{ stage.step }}
-              <span
-                class="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full"
-                :class="stage.dotClass"
-                aria-hidden="true"
-              />
-            </div>
-            <h3 class="mt-4 text-sm font-bold text-navy md:text-[15px]">
-              {{ stage.title }}
-            </h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-navy-muted">
-              {{ stage.description }}
-            </p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Latest Writing (compact borderless 1x3 cards matching home.jpeg) -->
+    <!-- Latest Writing (compact borderless 1x3 cards) -->
     <section class="mx-auto max-w-6xl px-6 py-10 md:px-10">
       <SectionHeading title="最新文章" subtitle="Latest Writing">
         <template #action>
@@ -211,12 +268,10 @@ const aboutSkills = [
       </div>
     </section>
 
-    <!-- About Preview (translucent airy surface matching home.jpeg) -->
+    <!-- Light Contact CTA -->
     <section class="mx-auto max-w-6xl px-6 pb-20 pt-10 md:px-10">
-      <SectionHeading title="關於我" subtitle="About" />
-
       <div class="relative overflow-hidden rounded-2xl border border-line/70 bg-white/50 p-6 backdrop-blur-[2px] md:p-8">
-        <!-- Geometric pastel accents on far right matching home.jpeg -->
+        <!-- Geometric pastel accents matching site visual system -->
         <div class="pointer-events-none hidden md:block" aria-hidden="true">
           <span class="absolute -bottom-6 right-12 h-16 w-16 rounded-full bg-accent-green-soft/45" />
           <span class="absolute -top-5 right-28 h-12 w-12 rotate-12 rounded-xl bg-accent-blue-soft/45" />
@@ -226,29 +281,32 @@ const aboutSkills = [
 
         <div class="relative z-10 grid gap-6 md:grid-cols-12 md:items-center">
           <div class="md:col-span-5">
-            <p class="text-sm leading-relaxed text-navy-muted md:text-base">
-              從網頁與視覺設計出發，延伸至前端工程與產品開發。喜歡用清晰的架構、柔和的視覺語言，把複雜需求整理成好用的數位工具。
+            <h2 class="text-lg font-bold text-navy md:text-xl">
+              有想做的東西，或卡住的介面？
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-navy-muted">
+              不管是從零試做小工具，還是把現有畫面整理乾淨，不用想得很完整也沒關係，寄信跟我聊聊目前的狀況，再一起看怎麼往下做。
             </p>
           </div>
 
-          <div class="flex flex-wrap gap-2 md:col-span-5">
+          <div class="flex flex-wrap gap-2 md:col-span-4">
             <span
-              v-for="skill in aboutSkills"
-              :key="skill"
+              v-for="topic in contactTopics"
+              :key="topic"
               class="rounded-full border border-line/80 bg-white/75 px-3.5 py-1 text-xs font-medium text-navy"
             >
-              {{ skill }}
+              {{ topic }}
             </span>
           </div>
 
-          <div class="md:col-span-2 md:text-right">
-            <NuxtLink
-              to="/about"
-              class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/85 px-4 py-2 text-xs font-semibold text-navy transition-colors hover:border-navy hover:bg-white"
+          <div class="md:col-span-3 md:text-right">
+            <a
+              :href="`mailto:${SITE_CONTACT_EMAIL}`"
+              class="inline-flex items-center gap-2 rounded-full border border-navy/25 bg-white/90 px-5 py-2.5 text-xs font-semibold text-navy transition-colors hover:border-navy hover:bg-white md:text-sm"
             >
-              <span>了解更多</span>
-              <span aria-hidden="true">&rarr;</span>
-            </NuxtLink>
+              <SocialIcon name="mail" size-class="h-4 w-4 text-navy-muted" />
+              <span>{{ SITE_CONTACT_EMAIL }}</span>
+            </a>
           </div>
         </div>
       </div>
