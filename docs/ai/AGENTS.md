@@ -47,8 +47,9 @@
 - **Writing 詳情 (`/writing/[slug]`)**：不放 Hero Banner；內文寬度 `680–760px`（`max-w-[720px]`）；條件式 TOC（`≥3` 個 H2/H3 才顯示，桌面 sticky 側欄、手機上方折疊；無 TOC 時整欄置中）；程式碼區塊支援橫向捲動、複製按鈕與折行策略。
 - **About (`/about`)**：`AK.` 幾何標誌與個人經歷。
 
-## 開發慣例 Skill
+## 專案 Skill
 
-撰寫或修改程式碼前，請務必參考同資料夾下的 Skill：
+撰寫或修改程式碼與作品文案前，請務必參考同資料夾下的 Skill：
 
 - [coding-conventions](./skills/coding-conventions/SKILL.md)
+- [work-copywriting](./skills/work-copywriting/SKILL.md)（`content/work/*.md` 作品詳情頁四大層面文案方向）

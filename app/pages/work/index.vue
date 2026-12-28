@@ -12,8 +12,30 @@ useSeoMeta({
   description: '網頁設計、前端開發與個人專案的累積軌跡。'
 })
 
-const selectedCategory = ref<WorkCategory>('all')
+const route = useRoute()
+const router = useRouter()
+const lastWorkCategory = useState<WorkCategory>('work-list-category', () => 'all')
+
+function parseCategoryQuery(value: unknown): WorkCategory {
+  let category: WorkCategory = 'all'
+  if (typeof value === 'string' && WORK_CATEGORIES.some(option => option.value === value)) {
+    category = value as WorkCategory
+  }
+  return category
+}
+
+const selectedCategory = ref<WorkCategory>(parseCategoryQuery(route.query.category))
 const sortDirection = ref<'desc' | 'asc'>('desc')
+
+watch(
+  () => route.query.category,
+  (value) => {
+    const parsed = parseCategoryQuery(value)
+    selectedCategory.value = parsed
+    lastWorkCategory.value = parsed
+  },
+  { immediate: true }
+)
 
 const { data: allWorks } = await useAsyncData('work-list', () =>
   queryCollection('work').order('order', 'ASC').all()
@@ -45,6 +67,11 @@ function filterAndSortWorks(isFeatured: boolean) {
 const filteredFeatured = computed(() => filterAndSortWorks(true))
 const timelineItems = computed(() => filterAndSortWorks(false))
 
+const timelineSectionClass = computed(() => {
+  const marginClass = filteredFeatured.value.length > 0 ? 'mt-16' : 'mt-2'
+  return marginClass
+})
+
 const sortArrow = computed(() => {
   const arrow = sortDirection.value === 'desc' ? '↓' : '↑'
   return arrow
@@ -62,6 +89,10 @@ function getCategoryButtonClass(option: WorkCategoryOption): string {
 
 function selectCategory(category: WorkCategory): void {
   selectedCategory.value = category
+  lastWorkCategory.value = category
+  router.replace({
+    query: category === 'all' ? {} : { category }
+  })
 }
 
 function toggleSortDirection(): void {
@@ -126,7 +157,7 @@ function toggleSortDirection(): void {
       </div>
     </section>
     <section
-      v-else
+      v-else-if="timelineItems.length === 0"
       class="rounded-2xl border border-dashed border-line bg-white/60 px-6 py-12 text-center"
     >
       <p class="text-sm text-navy-muted">
@@ -135,7 +166,10 @@ function toggleSortDirection(): void {
     </section>
 
     <!-- Timeline (workFeatured: false) -->
-    <section v-if="timelineItems.length > 0" class="mt-16">
+    <section
+      v-if="timelineItems.length > 0"
+      :class="timelineSectionClass"
+    >
       <SectionHeading title="更多經歷與作品" subtitle="Timeline" />
 
       <ul class="divide-y divide-line rounded-2xl border border-line bg-white">

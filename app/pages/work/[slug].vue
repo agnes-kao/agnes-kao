@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getWorkCategoryMeta, getWorkCoverBgClass } from '~/utils/site'
+import { getWorkCategoryMeta, type WorkCategory } from '~/utils/site'
 
 interface MinimarkSection {
   title: string
@@ -11,6 +11,12 @@ interface MinimarkSection {
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug ?? ''))
+const lastWorkCategory = useState<WorkCategory>('work-list-category', () => 'all')
+const backToWorkPath = computed(() =>
+  lastWorkCategory.value !== 'all'
+    ? `/work?category=${lastWorkCategory.value}`
+    : '/work'
+)
 
 const { data: project } = await useAsyncData(
   () => `work-detail-${slug.value}`,
@@ -45,10 +51,6 @@ const categoryMeta = computed(() =>
   getWorkCategoryMeta(project.value?.category ?? 'all')
 )
 
-const coverBgClass = computed(() =>
-  getWorkCoverBgClass(project.value?.category ?? 'all')
-)
-
 const sectionThemes: Array<{
   accentClass: string
   barClass: string
@@ -75,16 +77,6 @@ const sectionThemes: Array<{
     iconName: 'link'
   }
 ]
-
-const coverFrameClass = computed(() => {
-  let frameClass = `${coverBgClass.value} flex aspect-[16/8] items-center justify-center`
-
-  if (project.value?.cover) {
-    frameClass = 'bg-ivory'
-  }
-
-  return frameClass
-})
 
 function extractNodeText(node: unknown): string {
   let text = ''
@@ -160,29 +152,96 @@ const MAIN_SECTION_INDEX = 1
 // 第四個區塊起屬於補充資訊，橫跨整列放在最下方，避免左欄疊得比右欄長太多
 const FULL_SECTION_START_INDEX = 3
 
-const hasMainSection = computed(() => contentSections.value.length > MAIN_SECTION_INDEX)
-
-// 最後一列用 1fr 吸收右欄多出的高度，避免左欄短卡之間被撐開
-const sectionGridRows = computed(() => {
-  const splitCount = Math.min(contentSections.value.length, FULL_SECTION_START_INDEX)
-  const sideCount = Math.max(splitCount - 1, 1)
-  const rows = [...Array<string>(sideCount - 1).fill('auto'), '1fr'].join(' ')
-  return rows
-})
+const hasMainSection = computed(() => contentSections.value.length > 2)
 
 function getSectionLayoutClass(index: number): string {
-  let layoutClass = 'section-side'
+  let layoutClass = 'section-full'
 
-  if (index === MAIN_SECTION_INDEX) {
+  if (index === 0) {
+    layoutClass = 'section-pair-left'
+  } else if (index === MAIN_SECTION_INDEX) {
     layoutClass = 'section-main'
-  } else if (index >= FULL_SECTION_START_INDEX) {
-    layoutClass = 'section-full'
+  } else if (index === 2) {
+    layoutClass = 'section-pair-right'
   }
 
   return layoutClass
 }
 
 const titleRef = ref<HTMLElement | null>(null)
+
+interface LightboxImage {
+  src: string
+  alt: string
+  caption: string
+}
+
+const lightboxOpen = ref(false)
+const lightboxItems = ref<LightboxImage[]>([])
+const lightboxIndex = ref(0)
+
+const activeLightboxItem = computed(() =>
+  lightboxItems.value[lightboxIndex.value] ?? null
+)
+
+function closeLightbox(): void {
+  lightboxOpen.value = false
+}
+
+function stepLightbox(delta: number): void {
+  const total = lightboxItems.value.length
+  if (total > 1) {
+    lightboxIndex.value = (lightboxIndex.value + delta + total) % total
+  }
+}
+
+function handleContentClick(event: MouseEvent): void {
+  const target = event.target as HTMLElement | null
+  if (!target) return
+
+  const anchor = target.closest('a') as HTMLAnchorElement | null
+  const img = (target.closest('img') ?? anchor?.querySelector('img')) as HTMLImageElement | null
+  if (!img) return
+
+  const href = anchor?.getAttribute('href') ?? img.currentSrc ?? img.src
+  const isImageLink = /\.(jpe?g|png|webp|gif|svg)(\?.*)?$/i.test(href)
+  if (!isImageLink) return
+
+  event.preventDefault()
+
+  const container = event.currentTarget as HTMLElement
+  const allImgs = Array.from(container.querySelectorAll('.section-prose img')) as HTMLImageElement[]
+  const items: LightboxImage[] = allImgs.map((el) => {
+    const parentLink = el.closest('a') as HTMLAnchorElement | null
+    const figure = el.closest('figure')
+    const captionEl = figure?.querySelector('figcaption')
+    return {
+      src: parentLink?.getAttribute('href') ?? el.currentSrc ?? el.src,
+      alt: el.alt || '',
+      caption: captionEl?.textContent?.trim() || el.alt || ''
+    }
+  })
+
+  const clickedIndex = allImgs.indexOf(img)
+  lightboxItems.value = items
+  lightboxIndex.value = clickedIndex >= 0 ? clickedIndex : 0
+  lightboxOpen.value = true
+}
+
+function handleLightboxKeydown(event: KeyboardEvent): void {
+  if (!lightboxOpen.value) return
+  if (event.key === 'Escape') closeLightbox()
+  else if (event.key === 'ArrowRight') stepLightbox(1)
+  else if (event.key === 'ArrowLeft') stepLightbox(-1)
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleLightboxKeydown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleLightboxKeydown)
+})
 
 useSeoMeta({
   title: () => `${project.value?.title ?? 'Work'} — Agnes Kao.`,
@@ -194,7 +253,7 @@ useSeoMeta({
   <div v-if="project">
     <!-- Sticky back bar below SiteHeader when scrolling past H1 -->
     <StickyBackBar
-      to="/work"
+      :to="backToWorkPath"
       label="返回作品列表 Work"
       short-label="Work"
       :title="project.title"
@@ -203,7 +262,7 @@ useSeoMeta({
 
     <article class="relative mx-auto max-w-6xl px-6 pb-20 pt-2 md:px-10 md:pt-4">
       <NuxtLink
-        to="/work"
+        :to="backToWorkPath"
         class="inline-flex items-center gap-1.5 text-sm text-navy-muted transition-colors hover:text-navy"
       >
         <span aria-hidden="true">&larr;</span>
@@ -290,34 +349,38 @@ useSeoMeta({
       </dl>
     </header>
 
-    <!-- Full-width Cover Showcase Frame -->
+    <!-- Full-width Hero Showcase Frame (hidden when both heroVideo and heroImage are empty) -->
     <div
+      v-if="project.heroVideo || project.heroImage"
       class="mt-8 overflow-hidden rounded-2xl border border-line bg-white p-2.5 md:p-3"
     >
-      <div
-        class="overflow-hidden rounded-xl border border-line/60"
-        :class="coverFrameClass"
-      >
+      <div class="overflow-hidden rounded-xl border border-line/60 bg-ivory">
+        <video
+          v-if="project.heroVideo"
+          :src="project.heroVideo"
+          :poster="project.heroPoster || undefined"
+          controls
+          playsinline
+          muted
+          preload="metadata"
+          class="mx-auto block max-h-[560px] w-auto max-w-full"
+        />
         <img
-          v-if="project.cover"
-          :src="project.cover"
+          v-else
+          :src="project.heroImage"
           :alt="project.title"
-          class="w-full object-cover"
+          class="mx-auto object-cover"
         >
-        <div v-else class="relative flex h-24 w-24 items-center justify-center" aria-hidden="true">
-          <span class="absolute -left-5 top-2 h-14 w-14 rounded-full bg-white/80" />
-          <span class="relative h-16 w-16 rounded-2xl border border-navy/15 bg-white/95" />
-          <span class="absolute -bottom-2 -right-4 h-8 w-8 rounded-md bg-navy/15" />
-        </div>
       </div>
     </div>
+
 
     <!-- Modular Case Study Section Cards (desktop: narrow side stack + wide main column) -->
     <section
       v-if="contentSections.length > 0"
-      class="section-grid mt-8 grid items-start gap-6"
+      class="section-grid mt-8 grid items-stretch gap-6"
       :class="{ 'has-main': hasMainSection }"
-      :style="{ '--section-rows': sectionGridRows }"
+      @click="handleContentClick"
     >
       <div
         v-for="(section, index) in contentSections"
@@ -445,6 +508,67 @@ useSeoMeta({
         />
       </div>
     </section>
+
+    <!-- Lightweight Image Lightbox -->
+    <Teleport to="body">
+      <div
+        v-if="lightboxOpen && activeLightboxItem"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-navy/85 p-4 backdrop-blur-sm md:p-8"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="activeLightboxItem.caption || activeLightboxItem.alt || '圖片放大檢視'"
+        @click.self="closeLightbox"
+      >
+        <button
+          type="button"
+          class="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-lg text-white transition-colors hover:bg-white/25"
+          aria-label="關閉預覽"
+          @click="closeLightbox"
+        >
+          ✕
+        </button>
+
+        <button
+          v-if="lightboxItems.length > 1"
+          type="button"
+          class="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-xl text-white transition-colors hover:bg-white/25 md:left-6"
+          aria-label="上一張"
+          @click="stepLightbox(-1)"
+        >
+          ‹
+        </button>
+
+        <figure class="flex max-h-[90vh] max-w-5xl flex-col items-center gap-3">
+          <img
+            :src="activeLightboxItem.src"
+            :alt="activeLightboxItem.alt"
+            class="max-h-[80vh] w-auto max-w-full rounded-xl bg-white object-contain shadow-2xl"
+          >
+          <figcaption
+            v-if="activeLightboxItem.caption"
+            class="text-center text-sm text-white/90"
+          >
+            {{ activeLightboxItem.caption }}
+            <span
+              v-if="lightboxItems.length > 1"
+              class="ml-2 text-xs text-white/60"
+            >
+              ({{ lightboxIndex + 1 }} / {{ lightboxItems.length }})
+            </span>
+          </figcaption>
+        </figure>
+
+        <button
+          v-if="lightboxItems.length > 1"
+          type="button"
+          class="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-xl text-white transition-colors hover:bg-white/25 md:right-6"
+          aria-label="下一張"
+          @click="stepLightbox(1)"
+        >
+          ›
+        </button>
+      </div>
+    </Teleport>
   </article>
   </div>
 </template>
@@ -452,17 +576,22 @@ useSeoMeta({
 <style scoped>
 @media (min-width: 1024px) {
   .section-grid.has-main {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    grid-template-rows: var(--section-rows);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .has-main .section-side {
+  .has-main .section-pair-left {
     grid-column: 1;
+    grid-row: 1;
+  }
+
+  .has-main .section-pair-right {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .has-main .section-main {
-    grid-column: 2;
-    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .has-main .section-full {
@@ -482,10 +611,25 @@ useSeoMeta({
   font-size: 1rem;
   font-weight: 700;
   color: var(--color-navy);
+  scroll-margin-top: 6.5rem;
 }
 
 .section-prose :deep(h3:first-child) {
   margin-top: 0;
+}
+
+.section-prose :deep(p a) {
+  color: #2c5b9e;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(44, 91, 158, 0.45);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.section-prose :deep(p a:hover) {
+  color: var(--color-navy);
+  text-decoration-color: var(--color-navy);
 }
 
 .section-prose :deep(p) {
@@ -533,5 +677,78 @@ useSeoMeta({
 .section-prose :deep(hr) {
   margin: 1rem 0;
   border-color: var(--color-line);
+}
+
+/* 作品圖庫（寫在 scoped CSS 中，避免 Tailwind 未掃描 content/*.md 導致比例與格線失效） */
+.section-prose :deep(.gallery-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .section-prose :deep(.gallery-grid.gallery-2),
+  .section-prose :deep(.gallery-grid.gallery-3),
+  .section-prose :deep(.gallery-grid.gallery-4) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-prose :deep(.gallery-grid.gallery-3) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .section-prose :deep(.gallery-grid.gallery-4) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.section-prose :deep(.gallery-grid figure) {
+  margin: 0;
+}
+
+.section-prose :deep(.gallery-grid figure a) {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-ivory);
+}
+
+.section-prose :deep(.gallery-grid figure img) {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.3s ease;
+}
+
+.section-prose :deep(.gallery-grid.gallery-landscape figure img) {
+  aspect-ratio: 16 / 9;
+}
+
+.section-prose :deep(.gallery-grid.gallery-portrait figure img) {
+  aspect-ratio: 3 / 4;
+}
+
+.section-prose :deep(.gallery-grid figure.gallery-contain a) {
+  background-color: #ffffff;
+}
+
+.section-prose :deep(.gallery-grid figure.gallery-contain img) {
+  object-fit: contain;
+  object-position: center;
+  padding: 0.5rem;
+}
+
+.section-prose :deep(.gallery-grid figure a:hover img) {
+  transform: scale(1.02);
+}
+
+.section-prose :deep(.gallery-grid figcaption) {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-navy-muted);
 }
 </style>
