@@ -5,6 +5,11 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxt/content'],
   css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    public: {
+      gaMeasurementId: 'G-W3PBXX1SCG'
+    }
+  },
   vite: {
     plugins: [tailwindcss()]
   },
