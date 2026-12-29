@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { SITE_CONTACT_EMAIL } from '~/utils/site'
 import { useParallaxScroll, useScrollReveal } from '~/composables/useScrollMotion'
 
 useSeoMeta({
@@ -189,13 +188,10 @@ const interestItems = [
             </svg>
             <span>新北 / 桃園</span>
           </span>
-          <a
-            :href="`mailto:${SITE_CONTACT_EMAIL}`"
-            class="inline-flex items-center gap-1.5 rounded-full border border-line bg-ivory/70 px-3.5 py-1.5 text-xs font-medium text-navy transition-colors hover:border-navy/40 hover:bg-white"
-          >
-            <SocialIcon name="mail" size-class="h-3.5 w-3.5 text-navy-muted" />
-            <span>{{ SITE_CONTACT_EMAIL }}</span>
-          </a>
+          <EmailCopyButton
+            variant="pill"
+            pill-class="border-line bg-ivory/70 px-3.5 py-1.5 text-xs font-medium text-navy hover:border-navy/40 hover:bg-white"
+          />
         </div>
       </div>
 
@@ -355,14 +351,11 @@ const interestItems = [
               <span>{{ item.link.label }}</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a
+            <EmailCopyButton
               v-if="item.emailLabel"
-              :href="`mailto:${SITE_CONTACT_EMAIL}`"
-              class="inline-flex items-center gap-1.5 text-xs font-medium text-navy-muted transition-colors hover:text-navy"
-            >
-              <SocialIcon name="mail" size-class="h-3.5 w-3.5" />
-              <span>{{ item.emailLabel }}</span>
-            </a>
+              variant="inline"
+              :label="item.emailLabel"
+            />
           </div>
         </div>
       </div>

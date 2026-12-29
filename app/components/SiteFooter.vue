@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SITE_CONTACT_EMAIL, SITE_GITHUB_URL } from '~/utils/site'
+import { SITE_GITHUB_URL } from '~/utils/site'
 
 function scrollToTop(): void {
   window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -30,13 +30,7 @@ function scrollToTop(): void {
           <SocialIcon name="github" />
         </a>
 
-        <a
-          :href="`mailto:${SITE_CONTACT_EMAIL}`"
-          class="transition-colors hover:text-navy"
-          :aria-label="SITE_CONTACT_EMAIL"
-        >
-          <SocialIcon name="mail" />
-        </a>
+        <EmailCopyButton variant="icon" />
 
         <button
           type="button"
