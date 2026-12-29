@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { SITE_CONTACT_EMAIL } from '~/utils/site'
+import { useParallaxScroll, useScrollReveal } from '~/composables/useScrollMotion'
 
 useSeoMeta({
   title: 'Agnes Kao.',
   description: '前端開發、網頁設計、輕量部署與 AI 協作工作流。'
 })
+
+useScrollReveal()
+const { getParallaxStyle } = useParallaxScroll(28)
 
 const { data: featuredWorks } = await useAsyncData('home-featured-works', () =>
   queryCollection('work')
@@ -82,13 +86,14 @@ const contactTopics = [
 </script>
 
 <template>
-  <div class="relative isolate overflow-x-clip">
+  <div class="relative isolate overflow-clip">
     <!-- Subtle organic pastel background matching home.jpeg -->
     <img
       src="/images/decor/page-bg-home.svg"
       alt=""
       aria-hidden="true"
       class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-top"
+      :style="getParallaxStyle(0.18, 180)"
     >
 
     <!-- Hero -->
@@ -101,6 +106,7 @@ const contactTopics = [
               alt=""
               aria-hidden="true"
               class="pointer-events-none absolute -left-8 -top-6 h-10 w-10 select-none"
+              :style="getParallaxStyle(-0.16, 64)"
             >
             Agnes Kao.
           </h1>
@@ -128,13 +134,14 @@ const contactTopics = [
             src="/images/decor/hero-visual.svg"
             alt=""
             class="h-auto w-full max-w-[460px] select-none"
+            :style="getParallaxStyle(0.28, 96)"
           >
         </div>
       </div>
     </section>
 
     <!-- Services -->
-    <section id="services" class="mx-auto scroll-mt-24 max-w-6xl px-6 py-10 md:px-10">
+    <section id="services" data-reveal class="mx-auto scroll-mt-24 max-w-6xl px-6 py-10 md:px-10">
       <SectionHeading title="我擅長做什麼" subtitle="What I Do" />
 
       <div class="grid gap-5 md:grid-cols-3">
@@ -171,7 +178,7 @@ const contactTopics = [
     </section>
 
     <!-- Process (4-stage timeline with colored dots) -->
-    <section id="process" class="mx-auto scroll-mt-24 max-w-6xl px-6 py-12 md:px-10">
+    <section id="process" data-reveal class="mx-auto scroll-mt-24 max-w-6xl px-6 py-12 md:px-10">
       <SectionHeading title="怎麼一起做" subtitle="How We Work" margin-class="mb-8" />
 
       <div class="relative">
@@ -213,7 +220,7 @@ const contactTopics = [
     </section>
 
     <!-- Selected Works (1x3 tinted horizontal cards) -->
-    <section class="mx-auto max-w-6xl px-6 py-10 md:px-10">
+    <section data-reveal class="mx-auto max-w-6xl px-6 py-10 md:px-10">
       <SectionHeading title="精選作品" subtitle="Selected Works">
         <template #action>
           <NuxtLink
@@ -237,7 +244,7 @@ const contactTopics = [
     </section>
 
     <!-- Latest Writing (compact borderless 1x3 cards) -->
-    <section class="mx-auto max-w-6xl px-6 py-10 md:px-10">
+    <section data-reveal class="mx-auto max-w-6xl px-6 py-10 md:px-10">
       <SectionHeading title="最新文章" subtitle="Latest Writing">
         <template #action>
           <NuxtLink
@@ -269,13 +276,13 @@ const contactTopics = [
     </section>
 
     <!-- Light Contact CTA -->
-    <section class="mx-auto max-w-6xl px-6 pb-20 pt-10 md:px-10">
+    <section data-reveal class="mx-auto max-w-6xl px-6 pb-20 pt-10 md:px-10">
       <div class="relative overflow-hidden rounded-2xl border border-line/70 bg-white/50 p-6 backdrop-blur-[2px] md:p-8">
         <!-- Geometric pastel accents matching site visual system -->
         <div class="pointer-events-none hidden md:block" aria-hidden="true">
-          <span class="absolute -bottom-6 right-12 h-16 w-16 rounded-full bg-accent-green-soft/45" />
+          <span class="animate-gentle-float-slow absolute -bottom-6 right-12 h-16 w-16 rounded-full bg-accent-green-soft/45" />
           <span class="absolute -top-5 right-28 h-12 w-12 rotate-12 rounded-xl bg-accent-blue-soft/45" />
-          <span class="absolute bottom-3 right-3 h-7 w-7 rounded-full bg-accent-purple/55" />
+          <span class="animate-gentle-float absolute bottom-3 right-3 h-7 w-7 rounded-full bg-accent-purple/55" />
           <span class="absolute right-5 top-4 h-3 w-3 rounded-sm bg-accent-yellow-bright" />
         </div>
 
