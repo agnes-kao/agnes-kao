@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatDisplayDate, getWritingCategoryClass, hasEnoughTocLinks } from '~/utils/site'
+import { SITE_URL, formatDisplayDate, getWritingCategoryClass, hasEnoughTocLinks } from '~/utils/site'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug ?? ''))
@@ -82,7 +82,11 @@ onMounted(() => {
 
 useSeoMeta({
   title: () => `${post.value?.title ?? 'Writing'} — Agnes Kao.`,
-  description: () => post.value?.summary ?? ''
+  description: () => post.value?.summary ?? '',
+  ogTitle: () => `${post.value?.title ?? 'Writing'} — Agnes Kao.`,
+  ogDescription: () => post.value?.summary ?? '',
+  ogType: 'article',
+  ogImage: () => (post.value?.cover ? `${SITE_URL}${post.value.cover}` : undefined)
 })
 </script>
 

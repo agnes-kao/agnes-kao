@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getWorkCategoryMeta, type WorkCategory } from '~/utils/site'
+import { SITE_URL, getWorkCategoryMeta, type WorkCategory } from '~/utils/site'
 
 interface MinimarkSection {
   title: string
@@ -245,7 +245,10 @@ onBeforeUnmount(() => {
 
 useSeoMeta({
   title: () => `${project.value?.title ?? 'Work'} — Agnes Kao.`,
-  description: () => project.value?.summary ?? ''
+  description: () => project.value?.summary ?? '',
+  ogTitle: () => `${project.value?.title ?? 'Work'} — Agnes Kao.`,
+  ogDescription: () => project.value?.summary ?? '',
+  ogImage: () => (project.value?.cover ? `${SITE_URL}${project.value.cover}` : undefined)
 })
 </script>
 

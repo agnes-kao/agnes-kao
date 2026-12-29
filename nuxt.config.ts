@@ -5,6 +5,11 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxt/content'],
   css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    public: {
+      gaMeasurementId: 'G-W3PBXX1SCG'
+    }
+  },
   vite: {
     plugins: [tailwindcss()]
   },
@@ -19,10 +24,15 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
-          content: 'Agnes Kao. — 網頁設計、前端開發、實驗與協作專案與技術筆記。'
-        }
+          content: 'Agnes Kao. — 前端開發、網頁設計、實驗與協作專案與技術筆記。'
+        },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: 'Agnes Kao.' },
+        { property: 'og:locale', content: 'zh_TW' },
+        { name: 'twitter:card', content: 'summary_large_image' }
       ],
       link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         {
           rel: 'preconnect',
@@ -39,7 +49,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/']
+      routes: ['/', '/sitemap.xml']
     }
   },
   content: {
