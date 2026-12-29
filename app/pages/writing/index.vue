@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { WRITING_CATEGORIES, getWritingCategoryMeta } from '~/utils/site'
+import { useParallaxScroll, useScrollReveal } from '~/composables/useScrollMotion'
 
 useSeoMeta({
   title: 'Writing — Agnes Kao.',
   description: 'AI 協作、技術筆記、工具探索與個人隨筆。'
 })
+
+const { refresh } = useScrollReveal()
+const { getParallaxStyle } = useParallaxScroll(28)
 
 const selectedCategory = ref<string>('All')
 const sortDirection = ref<'desc' | 'asc'>('desc')
@@ -87,16 +91,20 @@ function toggleSortDirection(): void {
   sortDirection.value = sortDirection.value === 'desc' ? 'asc' : 'desc'
 }
 
+watch([selectedCategory, sortDirection], () => {
+  refresh()
+})
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-6 pb-20 pt-14 md:px-10 md:pt-20">
+  <div class="mx-auto max-w-6xl overflow-clip px-6 pb-20 pt-14 md:px-10 md:pt-20">
     <header class="relative pb-10">
       <img
         src="/images/decor/header-bg-writing.svg"
         alt=""
         aria-hidden="true"
         class="pointer-events-none absolute -top-8 left-0 h-44 w-full max-w-6xl select-none object-cover object-left"
+        :style="getParallaxStyle(0.18, 64)"
       >
       <div class="relative z-10">
         <h1 class="text-4xl font-bold tracking-tight text-navy md:text-5xl">
@@ -135,7 +143,7 @@ function toggleSortDirection(): void {
 
     <template v-if="filteredPosts.length > 0">
       <!-- Featured Top Card when >= 4 articles -->
-      <section v-if="featuredPost" class="mb-12">
+      <section v-if="featuredPost" data-reveal class="mb-12">
         <WritingCard :item="featuredPost" featured />
       </section>
 
@@ -143,6 +151,7 @@ function toggleSortDirection(): void {
       <section
         v-for="group in groupedByYear"
         :key="group.year"
+        data-reveal
         class="mb-12"
       >
         <h2 class="mb-4 text-sm font-bold tracking-wider text-navy">
@@ -162,6 +171,7 @@ function toggleSortDirection(): void {
 
     <section
       v-else
+      data-reveal
       class="rounded-2xl border border-dashed border-line bg-white/60 px-6 py-16 text-center"
     >
       <p class="text-sm text-navy-muted">

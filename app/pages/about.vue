@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { SITE_CONTACT_EMAIL } from '~/utils/site'
+import { useParallaxScroll, useScrollReveal } from '~/composables/useScrollMotion'
 
 useSeoMeta({
   title: 'About — Agnes Kao.',
   description: '關於 Agnes Kao. 的背景、工作經歷與專業技能。'
 })
+
+useScrollReveal()
+const { getParallaxStyle } = useParallaxScroll(28)
 
 const philosophyItems = [
   {
@@ -131,7 +135,7 @@ const interestItems = [
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-6 pb-20 pt-14 md:px-10 md:pt-20">
+  <div class="mx-auto max-w-6xl overflow-clip px-6 pb-20 pt-14 md:px-10 md:pt-20">
     <!-- Page Heading aligned with Work & Writing (no 01 | Introduction kicker) -->
     <header class="relative pb-10">
       <img
@@ -139,6 +143,7 @@ const interestItems = [
         alt=""
         aria-hidden="true"
         class="pointer-events-none absolute -top-8 left-0 h-48 w-full max-w-6xl select-none object-cover object-left"
+        :style="getParallaxStyle(0.18, 64)"
       >
 
       <div class="relative z-10">
@@ -152,7 +157,7 @@ const interestItems = [
     </header>
 
     <!-- Intro Card (Left Identity + Right Philosophy matching about.jpeg) -->
-    <section class="grid gap-8 rounded-2xl border border-line bg-white p-6 md:grid-cols-12 md:p-8">
+    <section data-reveal class="grid gap-8 rounded-2xl border border-line bg-white p-6 md:grid-cols-12 md:p-8">
       <div class="flex flex-col justify-between md:col-span-5">
         <div>
           <div class="flex items-center gap-4">
@@ -219,7 +224,7 @@ const interestItems = [
     </section>
 
     <!-- 02 Career Journey (open vertical timeline directly on Warm Ivory canvas) -->
-    <section class="mt-14">
+    <section data-reveal class="mt-14">
       <SectionHeading title="職涯歷程" subtitle="Career Journey" />
 
       <div class="mb-8 rounded-2xl border border-accent-yellow/40 bg-soft-yellow/45 px-6 py-5">
@@ -284,7 +289,7 @@ const interestItems = [
     </section>
 
     <!-- 03 Skills & Tools (2x2 Grid) -->
-    <section class="mt-14">
+    <section data-reveal class="mt-14">
       <SectionHeading title="專業技能" subtitle="Skills & Tools" />
 
       <div class="grid gap-5 md:grid-cols-2">
@@ -311,7 +316,7 @@ const interestItems = [
     </section>
 
     <!-- 04 Focus & Interests (3 Columns) -->
-    <section class="mt-14">
+    <section data-reveal class="mt-14">
       <SectionHeading title="關注與探索" subtitle="Interests" />
 
       <div class="grid gap-5 md:grid-cols-3">

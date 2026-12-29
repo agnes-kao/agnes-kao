@@ -6,11 +6,15 @@ import {
   type WorkCategory,
   type WorkCategoryOption
 } from '~/utils/site'
+import { useParallaxScroll, useScrollReveal } from '~/composables/useScrollMotion'
 
 useSeoMeta({
   title: 'Work — Agnes Kao.',
   description: '前端開發、網頁設計，以及實驗與協作專案的累積軌跡。'
 })
+
+const { refresh } = useScrollReveal()
+const { getParallaxStyle } = useParallaxScroll(28)
 
 const route = useRoute()
 const router = useRouter()
@@ -98,10 +102,14 @@ function selectCategory(category: WorkCategory): void {
 function toggleSortDirection(): void {
   sortDirection.value = sortDirection.value === 'desc' ? 'asc' : 'desc'
 }
+
+watch([selectedCategory, sortDirection], () => {
+  refresh()
+})
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-6 pb-20 pt-14 md:px-10 md:pt-20">
+  <div class="mx-auto max-w-6xl overflow-clip px-6 pb-20 pt-14 md:px-10 md:pt-20">
     <!-- Page Heading with exported SVG background matching work_list.jpeg -->
     <header class="relative pb-10">
       <img
@@ -109,6 +117,7 @@ function toggleSortDirection(): void {
         alt=""
         aria-hidden="true"
         class="pointer-events-none absolute -top-8 left-0 h-44 w-full max-w-6xl select-none object-cover object-left"
+        :style="getParallaxStyle(0.18, 64)"
       >
 
       <div class="relative z-10">
@@ -147,7 +156,7 @@ function toggleSortDirection(): void {
     </div>
 
     <!-- Featured Works (2x3) -->
-    <section v-if="filteredFeatured.length > 0">
+    <section v-if="filteredFeatured.length > 0" data-reveal>
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <WorkCard
           v-for="item in filteredFeatured"
@@ -158,6 +167,7 @@ function toggleSortDirection(): void {
     </section>
     <section
       v-else-if="timelineItems.length === 0"
+      data-reveal
       class="rounded-2xl border border-dashed border-line bg-white/60 px-6 py-12 text-center"
     >
       <p class="text-sm text-navy-muted">
@@ -168,6 +178,7 @@ function toggleSortDirection(): void {
     <!-- Timeline (workFeatured: false) -->
     <section
       v-if="timelineItems.length > 0"
+      data-reveal
       :class="timelineSectionClass"
     >
       <SectionHeading title="更多經歷與作品" subtitle="Timeline" />
