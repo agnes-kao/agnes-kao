@@ -119,7 +119,8 @@ const interestItems = [
     title: '重量訓練',
     description: '持續維持重量訓練習慣，2026 年取得初級國民體適能指導員與 CPR+AED 認證。若有運動指導或體適能相關的合作需求，歡迎來信聊聊。',
     dotClass: 'bg-accent-green',
-    location: '新北永和 / 桃園中壢'
+    location: '新北永和 / 桃園中壢',
+    emailLabel: '來信聊聊'
   },
   {
     title: '明信片與郵票',
@@ -328,7 +329,7 @@ const interestItems = [
           <p class="mt-2.5 text-sm leading-relaxed text-navy-muted">
             {{ item.description }}
           </p>
-          <div v-if="item.location || item.link" class="mt-auto pt-4">
+          <div v-if="item.location || item.link || item.emailLabel" class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
             <span
               v-if="item.location"
               class="inline-flex items-center gap-1.5 rounded-full border border-line bg-ivory/70 px-3 py-1 text-xs font-medium text-navy"
@@ -348,6 +349,14 @@ const interestItems = [
             >
               <span>{{ item.link.label }}</span>
               <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              v-if="item.emailLabel"
+              :href="`mailto:${SITE_CONTACT_EMAIL}`"
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-navy-muted transition-colors hover:text-navy"
+            >
+              <SocialIcon name="mail" size-class="h-3.5 w-3.5" />
+              <span>{{ item.emailLabel }}</span>
             </a>
           </div>
         </div>
