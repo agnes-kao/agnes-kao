@@ -46,11 +46,11 @@ function getProjectLabel(category: string): string {
   let label = 'All Projects'
 
   if (category === 'web-design') {
-    label = '01｜Web Design'
+    label = 'Web Design'
   } else if (category === 'frontend') {
-    label = '02｜Frontend'
+    label = 'Frontend'
   } else if (category === 'side-projects') {
-    label = '03｜Side Projects'
+    label = 'Side Projects'
   }
 
   return label

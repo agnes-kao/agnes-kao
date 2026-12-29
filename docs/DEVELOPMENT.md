@@ -54,10 +54,15 @@ agnes-kao/
 │   ├── app.vue
 │   ├── assets/css/main.css                # 設計 token 與 editorial-prose 樣式
 │   ├── layouts/default.vue
-│   ├── utils/site.ts                      # 共用常數、分類對照與工具函式
+│   ├── utils/site.ts                      # 共用常數（含 SITE_URL）、分類對照與工具函式
+│   ├── plugins/
+│   │   └── ga.client.ts                   # GA4（僅於正式網域載入並追蹤 SPA page_view）
 │   ├── components/
 │   │   ├── SiteHeader.vue
 │   │   ├── SiteFooter.vue
+│   │   ├── SectionHeading.vue
+│   │   ├── SocialIcon.vue
+│   │   ├── StickyBackBar.vue
 │   │   ├── SearchModal.vue
 │   │   ├── WorkCard.vue
 │   │   ├── WritingCard.vue
@@ -71,11 +76,17 @@ agnes-kao/
 │       └── writing/
 │           ├── index.vue                  # Writing 列表（年份分組）
 │           └── [slug].vue                 # Writing 內頁（條件式 TOC）
+├── server/
+│   └── routes/
+│       └── sitemap.xml.ts                 # 靜態 prerender sitemap.xml
 ├── content/
 │   ├── work/                              # 作品集 Markdown
-│   └── writing/                           # 文章 Markdown（待新增）
+│   └── writing/                           # 文章 Markdown
 ├── public/
+│   ├── favicon.svg                        # 品牌幾何 favicon（AK.）
+│   ├── robots.txt                         # 爬蟲規則與 sitemap 指標
 │   └── images/
+│       ├── decor/                         # 頁面幾何裝飾 SVG
 │       ├── projects/                      # 作品封面圖（對應 frontmatter cover）
 │       └── writing/                       # 文章封面圖（僅用於列表卡片）
 └── docs/
@@ -83,12 +94,20 @@ agnes-kao/
     ├── ai/
     │   ├── AGENTS.md                      # AI 協作總指引
     │   └── skills/
-    │       └── coding-conventions/
-    │           └── SKILL.md               # 開發慣例與排版規則
+    │       ├── coding-conventions/
+    │       │   └── SKILL.md               # 開發慣例與排版規則
+    │       └── work-copywriting/
+    │           └── SKILL.md               # 作品詳情頁文案規範
     ├── design/                            # 6 頁品牌與視覺排版參考圖
     └── templates/
         └── work-template.md               # 作品集 Markdown 範本
 ```
+
+## SEO 與 GA4
+
+- **Canonical 與 Open Graph**：全域 `canonical`、`og:url` 設定於 `app/app.vue`（使用 `app/utils/site.ts` 的 `SITE_URL`）；作品與文章內頁各自帶入 `ogTitle`、`ogDescription`、`ogImage`（文章頁另設 `ogType: 'article'`）。
+- **Sitemap 與爬蟲**：`nuxt.config.ts` 的 `nitro.prerender.routes` 包含 `'/sitemap.xml'`，`npm run generate` 會自動 prerender `sitemap.xml`。合併上線後至 Google Search Console 提交 `sitemap.xml`。
+- **GA4**：評估 ID 設於 `nuxt.config.ts` 的 `runtimeConfig.public.gaMeasurementId`，並由 `app/plugins/ga.client.ts` 限制僅在 `hostname === 'agnes-kao.cc'` 時啟用，避免本機開發或 Preview 部署汙染流量。
 
 ## 作品集 Frontmatter 規則
 
