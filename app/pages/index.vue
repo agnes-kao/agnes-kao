@@ -3,7 +3,7 @@ import { SITE_CONTACT_EMAIL } from '~/utils/site'
 
 useSeoMeta({
   title: 'Agnes Kao.',
-  description: '網頁設計、前端開發、輕量全端部署與 AI 協作工作流。'
+  description: '前端開發、網頁設計、輕量部署與 AI 協作工作流。'
 })
 
 const { data: featuredWorks } = await useAsyncData('home-featured-works', () =>
@@ -53,7 +53,7 @@ const services = [
 const processSteps = [
   {
     title: '釐清問題與範圍',
-    description: '盤點使用者、現有流程與優先順序，確認先做什麼、不做什麼。',
+    description: '一起盤點使用者、現有流程與優先順序，先釐清要做什麼、暫時不做什麼。',
     dotClass: 'bg-accent-blue'
   },
   {
@@ -68,7 +68,7 @@ const processSteps = [
   },
   {
     title: '交付與文件化',
-    description: '提供可維護的程式碼、規範文件與設計同步，方便團隊或 AI 接手。',
+    description: '交付可維護的程式碼與規範文件，確保團隊、合作方或 AI 都能接手維護。',
     dotClass: 'bg-accent-purple'
   }
 ]

@@ -25,8 +25,8 @@ const philosophyItems = [
 ]
 
 const sideProjectHighlight = {
-  title: '實驗與協作專案與 AI 協作',
-  tag: 'Side Projects',
+  title: '實驗與協作專案',
+  tag: 'Side Projects × AI',
   tagClass: 'bg-white/80 text-navy border border-accent-yellow/40',
   summary: '將 AI 工具（Claude、Copilot 等）導入 Side Projects，建立從需求釐清、規格擬定、原型驗證到上線部署的工作流，開發保障圖鑑 CoverMap、神機喵算 Meowgic Snap 與預約簿 Bookdex。'
 }
@@ -145,7 +145,7 @@ const interestItems = [
           About
         </h1>
         <p class="mt-3 max-w-2xl text-base text-navy-muted">
-          從設計思維出發，在程式與日常中實踐細緻、穩固的數位產品。
+          前端開發與網頁設計背景，整理我的工作方式、經歷與日常。
         </p>
       </div>
     </header>
