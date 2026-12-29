@@ -13,6 +13,7 @@ export interface WritingCategoryMeta {
   coverBgClass: string
 }
 
+export const SITE_URL = 'https://agnes-kao.cc'
 export const SITE_CONTACT_EMAIL = 'contact@agnes-kao.cc'
 export const SITE_GITHUB_URL = 'https://github.com/agnes-kao'
 export const SITE_TITLE = 'Agnes Kao.'
