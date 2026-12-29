@@ -92,9 +92,20 @@ const contactTopics = [
       src="/images/decor/page-bg-home.svg"
       alt=""
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-top"
+      class="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full object-cover object-top md:block"
       :style="getParallaxStyle(0.18, 180)"
     >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 overflow-hidden md:hidden"
+      :style="getParallaxStyle(0.14, 120)"
+    >
+      <span class="absolute -right-24 top-16 h-64 w-64 rounded-full bg-soft-yellow/55" />
+      <span class="absolute -left-24 top-[22%] h-56 w-56 rounded-full bg-coral/40" />
+      <span class="absolute -right-20 top-[44%] h-64 w-64 rounded-full bg-explorer-blue/50" />
+      <span class="absolute -left-20 top-[68%] h-60 w-60 rounded-full bg-soft-green/55" />
+      <span class="absolute -right-24 bottom-12 h-64 w-64 rounded-full bg-soft-purple/50" />
+    </div>
 
     <!-- Hero -->
     <section class="mx-auto max-w-6xl px-6 pb-14 pt-14 md:px-10 md:pb-20 md:pt-20">

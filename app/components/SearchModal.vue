@@ -85,12 +85,12 @@ function handleClose(): void {
             v-model="keyword"
             type="text"
             placeholder="搜尋作品、文章、標籤..."
-            class="w-full bg-transparent text-sm text-navy outline-none placeholder:text-navy-muted/70"
+            class="min-w-0 flex-1 bg-transparent text-sm text-navy outline-none placeholder:text-navy-muted/70"
             autofocus
           >
           <button
             type="button"
-            class="rounded-md px-2 py-1 text-xs text-navy-muted transition-colors hover:bg-ivory hover:text-navy"
+            class="shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-xs text-navy-muted transition-colors hover:bg-ivory hover:text-navy"
             @click="handleClose"
           >
             關閉

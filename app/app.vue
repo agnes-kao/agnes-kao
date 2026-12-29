@@ -13,8 +13,12 @@ useHead({
   ]
 })
 
+const defaultOgImage = `${SITE_URL}/images/og-default.png`
+
 useSeoMeta({
-  ogUrl: canonicalUrl
+  ogUrl: canonicalUrl,
+  ogImage: defaultOgImage,
+  twitterImage: defaultOgImage
 })
 </script>
 

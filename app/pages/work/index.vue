@@ -116,7 +116,7 @@ watch([selectedCategory, sortDirection], () => {
         src="/images/decor/header-bg-work.svg"
         alt=""
         aria-hidden="true"
-        class="pointer-events-none absolute -top-8 left-0 h-44 w-full max-w-6xl select-none object-cover object-left"
+        class="pointer-events-none absolute -top-8 left-0 h-44 w-full max-w-6xl select-none object-cover object-right md:object-left"
         :style="getParallaxStyle(0.18, 64)"
       >
 
