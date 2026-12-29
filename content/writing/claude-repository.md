@@ -4,7 +4,7 @@ slug: "claude-repository"
 date: "2026-08-21"
 category: "AI 協作"
 readingTime: "4 分鐘"
-summary: "面對這個全新的專案，我沒有急著去翻程式碼，而是決定先請 AI 幫我做第一件事。"
+summary: "接手夥伴用 AI 建立的新專案時，先請 Claude Code 以新人工程師視角整理導覽指南，釐清商業邏輯、資料流與前後端分工，再開始實作。"
 cover: ""
 tags: ["Claude CLI", "Side Project"]
 externalUrl: ""

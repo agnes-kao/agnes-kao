@@ -4,7 +4,7 @@ slug: "static-pages"
 date: "2026-08-29"
 category: "工具探索"
 readingTime: "4 分鐘"
-summary: "分享首次使用 Cloudflare Pages 的契機，並紀錄如何利用 Jekyll 多設定檔機制，讓 GitHub Pages 與 Cloudflare Pages 同時並存並各自擁有獨立的 Sitemap。"
+summary: "分享首次使用 Cloudflare Pages 的契機，並記錄如何利用 Jekyll 多設定檔機制，讓 GitHub Pages 與 Cloudflare Pages 同時並存並各自擁有獨立的 Sitemap。"
 cover: ""
 tags: ["職涯", "隨筆", "生活心得", "Cloudflare Pages", "GitHubPages"]
 externalUrl: ""
