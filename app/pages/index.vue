@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { SITE_CONTACT_EMAIL } from '~/utils/site'
 import { useParallaxScroll, useScrollReveal } from '~/composables/useScrollMotion'
 
 useSeoMeta({
@@ -130,7 +129,7 @@ const contactTopics = [
               <span aria-hidden="true">&rarr;</span>
             </a>
             <a
-              :href="`mailto:${SITE_CONTACT_EMAIL}`"
+              href="#contact"
               class="inline-flex items-center gap-2 rounded-full border border-navy/30 bg-white/80 px-6 py-2.5 text-sm font-medium text-navy transition-colors hover:border-navy hover:bg-white"
             >
               <span>我們聊聊</span>
@@ -287,7 +286,7 @@ const contactTopics = [
     </section>
 
     <!-- Light Contact CTA -->
-    <section data-reveal class="mx-auto max-w-6xl px-6 pb-20 pt-10 md:px-10">
+    <section id="contact" data-reveal class="mx-auto scroll-mt-24 max-w-6xl px-6 pb-20 pt-10 md:px-10">
       <div class="relative overflow-hidden rounded-2xl border border-line/70 bg-white/50 p-6 backdrop-blur-[2px] md:p-8">
         <!-- Geometric pastel accents matching site visual system -->
         <div class="pointer-events-none hidden md:block" aria-hidden="true">
@@ -297,8 +296,8 @@ const contactTopics = [
           <span class="absolute right-5 top-4 h-3 w-3 rounded-sm bg-accent-yellow-bright" />
         </div>
 
-        <div class="relative z-10 grid gap-6 md:grid-cols-12 md:items-center">
-          <div class="md:col-span-5">
+        <div class="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-md lg:flex-1">
             <h2 class="text-lg font-bold text-navy md:text-xl">
               有想做的東西，或卡住的介面？
             </h2>
@@ -307,7 +306,7 @@ const contactTopics = [
             </p>
           </div>
 
-          <div class="flex flex-wrap gap-2 md:col-span-4">
+          <div class="flex flex-wrap gap-2 lg:max-w-xs">
             <span
               v-for="topic in contactTopics"
               :key="topic"
@@ -317,14 +316,8 @@ const contactTopics = [
             </span>
           </div>
 
-          <div class="md:col-span-3 md:text-right">
-            <a
-              :href="`mailto:${SITE_CONTACT_EMAIL}`"
-              class="inline-flex items-center gap-2 rounded-full border border-navy/25 bg-white/90 px-5 py-2.5 text-xs font-semibold text-navy transition-colors hover:border-navy hover:bg-white md:text-sm"
-            >
-              <SocialIcon name="mail" size-class="h-4 w-4 text-navy-muted" />
-              <span>{{ SITE_CONTACT_EMAIL }}</span>
-            </a>
+          <div class="shrink-0">
+            <EmailCopyButton variant="pill" />
           </div>
         </div>
       </div>
