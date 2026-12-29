@@ -4,7 +4,7 @@ slug: "claude-subagents"
 date: "2026-08-22"
 category: "AI 協作"
 readingTime: "5 分鐘"
-summary: "當我準備讓 Claude Code 動手時，我面臨了一次相對複雜且多面向的需求。"
+summary: "面對多面向的複雜需求，讓三個 Claude Subagent 分頭整理設計規範、版型規則與儀表板規格，先產出文件對齊共識，再進入開發。"
 cover: ""
 tags: ["Claude CLI", "Claude Code", "Claude Design", "Subagent", "Side Project"]
 externalUrl: ""

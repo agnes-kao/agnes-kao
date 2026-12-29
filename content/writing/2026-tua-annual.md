@@ -4,7 +4,7 @@ slug: "2026-tua-annual"
 date: "2026-08-23"
 category: "個人隨筆"
 readingTime: "6 分鐘"
-summary: "紀錄在大型醫學年會（TUA）擔任簡報播放組時，面對高壓、突發檔案缺失等危機時刻的現場處置與團隊補位過程。"
+summary: "記錄在大型醫學年會（TUA）擔任簡報播放組時，面對高壓、突發檔案缺失等危機時刻的現場處置與團隊補位過程。"
 cover: ""
 tags: ["職涯", "隨筆", "生活心得", "Career", "Essays"]
 externalUrl: ""

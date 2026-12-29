@@ -4,7 +4,7 @@ slug: "co-project-migration-conflict"
 date: "2026-09-09"
 category: "技術筆記"
 readingTime: "6 分鐘"
-summary: "共同開發時遇到後端容器崩潰及資料庫 Migration 衝突，並記錄透過 AI 釐清 Alembic 版本控制原理，並建立專案除錯直覺。"
+summary: "共同開發時遇到後端容器崩潰與資料庫 Migration 衝突，透過 AI 釐清 Alembic 版本控制原理，進而建立單一 Head 自動檢查與除錯直覺。"
 cover: ""
 tags: ["Claude", "Side Project", "Docker", "Alembic", "Migration"]
 externalUrl: ""
