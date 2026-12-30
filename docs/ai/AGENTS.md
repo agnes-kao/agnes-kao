@@ -51,7 +51,7 @@
 - **Work 詳情 (`/work/[slug]`)**：`hasDetail: true` 時可進入，呈現年份、角色、技術棧、狀態、封面圖、內文 `##` 區塊（標題不加數字編號；桌面版左窄右寬約 1:2，第二個區塊固定為架構／核心貢獻並置於右側寬欄，第一、三個區塊疊於左欄，第四個起橫跨整列置於下方；`<1024px` 為單欄）與預留的 `relatedWriting`。
 - **Writing 列表 (`/writing`)**：分類 `All`、`AI 協作`、`技術筆記`、`工具探索`、`個人隨筆`；年份分組垂直列表、無分頁；自適應排版（`≤3` 篇大卡片，`≥4` 篇頂部置頂精選卡）；封面圖僅限列表卡片。
 - **Writing 詳情 (`/writing/[slug]`)**：不放 Hero Banner；內文寬度 `680–760px`（`max-w-[720px]`）；條件式 TOC（`≥3` 個 H2/H3 才顯示，桌面 sticky 側欄、手機上方折疊；無 TOC 時整欄置中）；程式碼區塊支援橫向捲動、複製按鈕與折行策略。
-- **About (`/about`)**：`AK.` 幾何標誌（與 `Agnes Kao.` 橫排）＋「關於我的工作方式」（AI 協作 × 前端 × 設計）→ 職涯歷程（`Side Projects × AI` 獨立卡片置於上方，正職經歷以 `YYYY/MM` 時間軸排列）→ 專業技能（2×2）→ 關注與探索（生活面向三欄，純文字無貓咪插畫或 emoji）。
+- **About (`/about`)**：`AK.` 幾何標誌（與 `Agnes Kao.` 橫排）＋「關於我的工作方式」（AI 協作 × 前端 × 設計）→ 職涯歷程（`Side Projects × AI` 獨立卡片置於上方，正職經歷以 `YYYY/MM` 時間軸排列）→ 專業技能（2×2）→ 關注與探索（生活面向 2×2，純文字無貓咪插畫或 emoji）。
 
 ## SEO 與分析（GA4）
 
@@ -61,7 +61,8 @@
 
 ## 專案 Skill
 
-撰寫或修改程式碼與作品文案前，請務必參考同資料夾下的 Skill：
+撰寫或修改程式碼、作品或文章內容前，請務必參考同資料夾下的 Skill：
 
 - [coding-conventions](./skills/coding-conventions/SKILL.md)
 - [work-copywriting](./skills/work-copywriting/SKILL.md)（`content/work/*.md` 作品詳情頁四大層面文案方向）
+- [writing-style](./skills/writing-style/SKILL.md)（`content/writing/*.md` 文章寫作、社群貼文與封面圖風格規範）
