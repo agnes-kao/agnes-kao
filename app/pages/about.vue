@@ -119,6 +119,11 @@ const interestItems = [
     }
   },
   {
+    title: '安靜的慢時光',
+    description: '喜歡蒐集明信片與郵票、玩 Postcrossing，逢年過節或旅行時寄出親手寫的祝福；有靈感時也會設計水晶串珠，仔細地排列配色與細節。珍惜這些碰得到、留有心意的日常小物。',
+    dotClass: 'bg-accent-purple'
+  },
+  {
     title: '重量訓練',
     description: '持續維持重量訓練習慣，2026 年取得初級國民體適能指導員與 CPR+AED 認證。若有運動指導或體適能相關的合作需求，歡迎來信聊聊。',
     dotClass: 'bg-accent-green',
@@ -126,9 +131,11 @@ const interestItems = [
     emailLabel: '來信聊聊'
   },
   {
-    title: '明信片與郵票',
-    description: '喜歡蒐集明信片與郵票、玩 Postcrossing，逢年過節或旅行時也會寄明信片給親友，珍惜實體質感與人之間的溫度。',
-    dotClass: 'bg-accent-purple'
+    title: '深坑農作',
+    description: '依季節與種子或幼苗彈性施作；春季可能參與稻米插秧與夏收，也照料深坑三寶之一的綠竹筍（夏秋採收、秋冬整地與移除老筍頭）。若有農作體驗合作需求，歡迎來信聊聊。',
+    dotClass: 'bg-accent-coral-soft',
+    location: '新北深坑',
+    emailLabel: '來信聊聊'
   }
 ]
 </script>
@@ -311,11 +318,11 @@ const interestItems = [
       </div>
     </section>
 
-    <!-- 04 Focus & Interests (3 Columns) -->
+    <!-- 04 Focus & Interests (2x2 Grid) -->
     <section data-reveal class="mt-14">
       <SectionHeading title="關注與探索" subtitle="Interests" />
 
-      <div class="grid gap-5 md:grid-cols-3">
+      <div class="grid gap-5 md:grid-cols-2">
         <div
           v-for="item in interestItems"
           :key="item.title"
