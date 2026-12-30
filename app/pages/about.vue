@@ -120,7 +120,7 @@ const interestItems = [
   },
   {
     title: '安靜的慢時光',
-    description: '喜歡蒐集明信片與郵票、玩 Postcrossing，逢年過節或旅行時寄出親手寫的祝福；有靈感時也會設計水晶串珠，安靜地排列配色與細節。珍惜這些碰得到、留有心意的日常小物。',
+    description: '喜歡蒐集明信片與郵票、玩 Postcrossing，逢年過節或旅行時寄出親手寫的祝福；有靈感時也會設計水晶串珠，仔細地排列配色與細節。珍惜這些碰得到、留有心意的日常小物。',
     dotClass: 'bg-accent-purple'
   },
   {
