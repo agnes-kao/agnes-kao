@@ -64,5 +64,6 @@
 撰寫或修改程式碼、作品或文章內容前，請務必參考同資料夾下的 Skill：
 
 - [coding-conventions](./skills/coding-conventions/SKILL.md)
+- [code-review](./skills/code-review/SKILL.md)（程式碼完成後、commit 前必經的子代理人檢查規範）
 - [work-copywriting](./skills/work-copywriting/SKILL.md)（`content/work/*.md` 作品詳情頁四大層面文案方向）
 - [writing-style](./skills/writing-style/SKILL.md)（`content/writing/*.md` 文章寫作、社群貼文與封面圖風格規範）
