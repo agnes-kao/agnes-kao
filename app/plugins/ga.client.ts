@@ -12,8 +12,10 @@ export default defineNuxtPlugin(() => {
   if (measurementId && isProductionHost) {
     const gaWindow = window as GaWindow
     gaWindow.dataLayer = gaWindow.dataLayer ?? []
-    gaWindow.gtag = function gtag(...args: unknown[]): void {
-      gaWindow.dataLayer?.push(args)
+    gaWindow.gtag = function gtag(..._args: unknown[]): void {
+      // gtag.js only accepts the Arguments object, not a plain Array from rest params
+      // eslint-disable-next-line prefer-rest-params
+      gaWindow.dataLayer?.push(arguments)
     }
 
     const script = document.createElement('script')
@@ -27,12 +29,17 @@ export default defineNuxtPlugin(() => {
     })
 
     const router = useRouter()
+    let lastTrackedPath = ''
+
     const sendPageView = (path: string): void => {
-      gaWindow.gtag?.('event', 'page_view', {
-        page_path: path,
-        page_title: document.title,
-        page_location: window.location.href
-      })
+      if (path !== lastTrackedPath) {
+        lastTrackedPath = path
+        gaWindow.gtag?.('event', 'page_view', {
+          page_path: path,
+          page_title: document.title,
+          page_location: window.location.href
+        })
+      }
     }
 
     sendPageView(router.currentRoute.value.fullPath)
