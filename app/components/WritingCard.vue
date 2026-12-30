@@ -253,7 +253,7 @@ const bodyMarginClass = computed(() => {
             v-if="props.item.cover"
             :src="props.item.cover"
             :alt="props.item.title"
-            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
             loading="lazy"
           >
           <div v-else class="relative flex h-16 w-16 items-center justify-center" aria-hidden="true">
